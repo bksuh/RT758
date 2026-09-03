@@ -1,14 +1,15 @@
 """Drive the omy_f3m arm from the omni stylus, both shown in one RViz2.
 
-The two robots keep their own namespaces so that ``joint_states`` and
-``robot_description`` do not collide; their TF frame names are already
-distinct, and a static transform parents the omni base to the omy world so
-that both trees show up in a single RViz view.
+Supports:
+- mode:=joint (Default, 1:1 direct joint mapping, zero IK singularity/reachability errors)
+- mode:=cartesian (End-effector pose teleop using KDL IK solver)
+- use_omni_gui:=true/false (Launch joint_state_publisher_gui)
 """
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
-from launch.substitutions import Command, LaunchConfiguration, PathJoinSubstitution
+from launch.conditions import IfCondition, UnlessCondition
+from launch.substitutions import Command, EqualsSubstitution, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
@@ -21,16 +22,28 @@ def generate_launch_description():
 
     position_scale = LaunchConfiguration('position_scale')
     rviz_config = LaunchConfiguration('rviz_config')
+    mode = LaunchConfiguration('mode')
+    use_omni_gui = LaunchConfiguration('use_omni_gui')
 
+    declare_mode = DeclareLaunchArgument(
+        'mode',
+        default_value='ui',
+        description='Teleop mapping mode: "ui" (managed by control_ui), "joint" (1:1 direct joint), or "cartesian" (standalone KDL IK).',
+    )
     declare_scale = DeclareLaunchArgument(
         'position_scale',
-        default_value='5.0',
-        description='How much the omni stylus travel is magnified on omy_f3m.',
+        default_value='2.0',
+        description='Magnification scale for master motion.',
     )
     declare_rviz = DeclareLaunchArgument(
         'rviz_config',
         default_value=PathJoinSubstitution([teleop_share, 'rviz', 'teleop.rviz']),
         description='Absolute path to the RViz2 config file.',
+    )
+    declare_omni_gui = DeclareLaunchArgument(
+        'use_omni_gui',
+        default_value='true',
+        description='Launch standard joint_state_publisher_gui for Omni',
     )
 
     omni_description = ParameterValue(
@@ -52,6 +65,7 @@ def generate_launch_description():
         package='joint_state_publisher_gui',
         executable='joint_state_publisher_gui',
         namespace='omni',
+        condition=IfCondition(use_omni_gui),
     )
 
     # --- target robot: omy_f3m, driven by the teleop node ----------------
@@ -63,12 +77,23 @@ def generate_launch_description():
         parameters=[{'robot_description': omy_description}],
     )
 
-    teleop = Node(
+    # Mode 1: Joint-to-Joint mapping node (Default)
+    joint_teleop_node = Node(
         package='teleop',
-        executable='omni_to_omy',
-        name='omni_to_omy_teleop',
+        executable='joint_teleop',
+        name='joint_teleop_node',
+        output='screen',
+        condition=IfCondition(EqualsSubstitution(mode, 'joint')),
+    )
+
+    # Mode 2: Cartesian IK delta teleop node
+    cartesian_teleop_node = Node(
+        package='teleop',
+        executable='cartesian_teleop',
+        name='cartesian_teleop_node',
         output='screen',
         parameters=[{'position_scale': position_scale}],
+        condition=IfCondition(EqualsSubstitution(mode, 'cartesian')),
     )
 
     # Park the omni beside the omy so both trees share one fixed frame.
@@ -89,12 +114,15 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        declare_mode,
         declare_scale,
         declare_rviz,
+        declare_omni_gui,
         omni_rsp,
         omni_gui,
         omy_rsp,
-        teleop,
+        joint_teleop_node,
+        cartesian_teleop_node,
         bridge_tf,
         rviz,
     ])

@@ -1,5 +1,4 @@
 from glob import glob
-
 from setuptools import find_packages, setup
 
 package_name = 'teleop'
@@ -19,7 +18,7 @@ setup(
     zip_safe=True,
     maintainer='bksuh',
     maintainer_email='162313703+bksuh@users.noreply.github.com',
-    description='Teleoperate omy_f3m with the omni end-effector',
+    description='Teleoperate omy_f3m with the omni device',
     license='Apache-2.0',
     extras_require={
         'test': [
@@ -29,6 +28,9 @@ setup(
     entry_points={
         'console_scripts': [
             'omni_to_omy = teleop.omni_to_omy:main',
+            'joint_teleop = teleop.joint_teleop:main',
+            'cartesian_teleop = teleop.cartesian_teleop:main',
+            'control_ui = teleop.control_ui:main',
         ],
     },
 )
