@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>omy_description</name>
+  <version>0.0.0</version>
+  <description>Standalone omy_f3m URDF and meshes (from ROBOTIS open_manipulator)</description>
+  <maintainer email="162313703+bksuh@users.noreply.github.com">bksuh</maintainer>
+  <license>Apache-2.0</license>
+
+  <depend>urdf</depend>
+  <depend>xacro</depend>
+  <depend>realsense2_description</depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
