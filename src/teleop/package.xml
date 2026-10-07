@@ -10,6 +10,10 @@
   <depend>rclpy</depend>
   <depend>sensor_msgs</depend>
   <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>joint_state_publisher</depend>
+  <depend>python_qt_binding</depend>
   <depend>python_orocos_kdl_vendor</depend>
   <depend>robot_state_publisher</depend>
   <depend>joint_state_publisher_gui</depend>

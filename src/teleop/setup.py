@@ -31,6 +31,8 @@ setup(
             'joint_teleop = teleop.joint_teleop:main',
             'cartesian_teleop = teleop.cartesian_teleop:main',
             'control_ui = teleop.control_ui:main',
+            'master_gui = teleop.master_gui:main',
+            'camera_control = teleop.camera_control:main',
         ],
     },
 )

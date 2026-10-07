@@ -483,10 +483,6 @@ class TeleopControlUI(QMainWindow):
         self.omni_fk = None
         self.omni_ik = None
 
-        # Terminate any duplicate background teleop nodes to prevent topic conflicts
-        subprocess.run(['pkill', '-f', 'cartesian_teleop'], stderr=subprocess.DEVNULL)
-        subprocess.run(['pkill', '-f', 'joint_teleop'], stderr=subprocess.DEVNULL)
-
         self.omy_chain = None
         self.omy_names = None
         self.omy_fk = None
@@ -1118,9 +1114,9 @@ class TeleopControlUI(QMainWindow):
 
     def launch_rviz(self, mode="dual"):
         env = os.environ.copy()
-        env['DISPLAY'] = ':1'
         if mode == "dual":
-            cmd = ["ros2", "launch", "teleop", "teleop.launch.py", "use_omni_gui:=false"]
+            cmd = ["ros2", "launch", "teleop", "teleop.launch.py",
+                   "use_omni_gui:=false", "mode:=ui"]
         elif mode == "omy":
             cmd = ["ros2", "launch", "omy_f3m", "display.launch.py"]
         else:
@@ -1138,9 +1134,6 @@ class TeleopControlUI(QMainWindow):
                 except Exception:
                     pass
         self.rviz_procs.clear()
-        subprocess.run(['pkill', '-9', '-f', 'rviz2'])
-        subprocess.run(['pkill', '-9', '-f', 'robot_state_publisher'])
-        subprocess.run(['pkill', '-9', '-f', 'static_transform_publisher'])
         self.statusBar().showMessage("Closed all RViz2 visualization processes", 4000)
 
     def on_master_slider_changed(self):

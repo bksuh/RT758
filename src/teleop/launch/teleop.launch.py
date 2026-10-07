@@ -1,15 +1,17 @@
 """Drive the omy_f3m arm from the omni stylus, both shown in one RViz2.
 
 Supports:
-- mode:=joint (Default, 1:1 direct joint mapping, zero IK singularity/reachability errors)
-- mode:=cartesian (End-effector pose teleop using KDL IK solver)
-- use_omni_gui:=true/false (Launch joint_state_publisher_gui)
+- mode:=joint (legacy direct joint mapping)
+- mode:=cartesian (default: end-effector pose teleop using KDL IK)
+- use_omni_gui:=true/false (master sliders; Cartesian mode adds clutch controls)
 """
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
-from launch.conditions import IfCondition, UnlessCondition
-from launch.substitutions import Command, EqualsSubstitution, LaunchConfiguration, PathJoinSubstitution
+from launch.conditions import IfCondition
+from launch.substitutions import (
+    Command, EqualsSubstitution, LaunchConfiguration, PathJoinSubstitution, PythonExpression,
+)
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
@@ -27,12 +29,12 @@ def generate_launch_description():
 
     declare_mode = DeclareLaunchArgument(
         'mode',
-        default_value='ui',
+        default_value='cartesian',
         description='Teleop mapping mode: "ui" (managed by control_ui), "joint" (1:1 direct joint), or "cartesian" (standalone KDL IK).',
     )
     declare_scale = DeclareLaunchArgument(
         'position_scale',
-        default_value='2.0',
+        default_value='1.5',
         description='Magnification scale for master motion.',
     )
     declare_rviz = DeclareLaunchArgument(
@@ -62,10 +64,25 @@ def generate_launch_description():
         parameters=[{'robot_description': omni_description}],
     )
     omni_gui = Node(
+        package='teleop',
+        executable='master_gui',
+        parameters=[{'position_scale': ParameterValue(position_scale, value_type=float)}],
+        remappings=[('clutch', '/teleop/clutch'), ('reanchor', '/teleop/reanchor'),
+                    ('gripper', '/teleop/gripper'), ('scale', '/teleop/scale'),
+                    ('status', '/teleop/status')],
+        namespace='omni',
+        condition=IfCondition(PythonExpression([
+            "'", mode, "' == 'cartesian' and '", use_omni_gui, "'.lower() == 'true'"
+        ])),
+    )
+
+    omni_plain_gui = Node(
         package='joint_state_publisher_gui',
         executable='joint_state_publisher_gui',
         namespace='omni',
-        condition=IfCondition(use_omni_gui),
+        condition=IfCondition(PythonExpression([
+            "'", mode, "' != 'cartesian' and '", use_omni_gui, "'.lower() == 'true'"
+        ])),
     )
 
     # --- target robot: omy_f3m, driven by the teleop node ----------------
@@ -77,7 +94,7 @@ def generate_launch_description():
         parameters=[{'robot_description': omy_description}],
     )
 
-    # Mode 1: Joint-to-Joint mapping node (Default)
+    # Mode 1: Legacy joint-to-joint mapping node
     joint_teleop_node = Node(
         package='teleop',
         executable='joint_teleop',
@@ -92,7 +109,7 @@ def generate_launch_description():
         executable='cartesian_teleop',
         name='cartesian_teleop_node',
         output='screen',
-        parameters=[{'position_scale': position_scale}],
+        parameters=[{'position_scale': ParameterValue(position_scale, value_type=float)}],
         condition=IfCondition(EqualsSubstitution(mode, 'cartesian')),
     )
 
@@ -120,6 +137,7 @@ def generate_launch_description():
         declare_omni_gui,
         omni_rsp,
         omni_gui,
+        omni_plain_gui,
         omy_rsp,
         joint_teleop_node,
         cartesian_teleop_node,
