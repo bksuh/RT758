@@ -19,6 +19,12 @@ so no `ros2_control` stack or physical hardware is required.
 
 ---
 
+## HW4 / HW5
+
+- `ros2 launch teleop hw4.launch.py`: one Omni/OMY pair, Cartesian mapping and clutch GUI.
+- `ros2 launch teleop hw5.launch.py`: two pairs with camera-aware mapping and camera controls.
+- [실행 방법, 클러치 버튼, HW5 요구사항과 검증](docs/HOMEWORK.md)
+
 ## Quick reference
 
 Every session starts with these three lines — sourcing the workspace, and pinning
@@ -52,13 +58,13 @@ Then, from a second terminal (re-run the three lines above there too):
 
 ```bash
 # clutch off: reposition the Omni without moving OMY-F3M
-ros2 topic pub --once /omni_to_omy_teleop/clutch std_msgs/Bool "{data: false}"
+ros2 topic pub --once /teleop/clutch std_msgs/Bool "{data: false}"
 
 # clutch on: re-anchor and start following again
-ros2 topic pub --once /omni_to_omy_teleop/clutch std_msgs/Bool "{data: true}"
+ros2 topic pub --once /teleop/clutch std_msgs/Bool "{data: true}"
 
 # gripper: 0.0 (open) .. 1.135 rad (closed)
-ros2 topic pub --once /omni_to_omy_teleop/gripper std_msgs/Float64 "{data: 0.9}"
+ros2 topic pub --once /teleop/gripper std_msgs/Float64 "{data: 0.9}"
 ```
 
 Details and available launch arguments are in [3. Run](#3-run).
@@ -174,7 +180,7 @@ Both accept `gui:=false` (plain `joint_state_publisher` instead of the sliders),
 ### Teleop — Omni drives OMY-F3M
 
 ```bash
-ros2 launch teleop teleop.launch.py          # position_scale:=5.0 by default
+ros2 launch teleop teleop.launch.py          # position_scale:=1.5 by default
 ```
 
 Move the Omni sliders and the OMY-F3M end-effector follows, magnified by
@@ -186,15 +192,16 @@ The gripper has no counterpart on the Omni, so it is driven separately:
 
 ```bash
 # clutch: release to reposition the Omni without moving OMY-F3M, then re-engage
-ros2 topic pub --once /omni_to_omy_teleop/clutch std_msgs/Bool "{data: false}"
-ros2 topic pub --once /omni_to_omy_teleop/clutch std_msgs/Bool "{data: true}"
+ros2 topic pub --once /teleop/clutch std_msgs/Bool "{data: false}"
+ros2 topic pub --once /teleop/clutch std_msgs/Bool "{data: true}"
 
 # gripper: 0.0 (open) .. 1.135 rad (closed)
-ros2 topic pub --once /omni_to_omy_teleop/gripper std_msgs/Float64 "{data: 0.9}"
+ros2 topic pub --once /teleop/gripper std_msgs/Float64 "{data: 0.9}"
 ```
 
-Teleop parameters: `position_scale`, `orientation_enabled` (set `false` to follow
-position only), `ik_position_tolerance`, `target_home`.
+HW launch arguments: `position_scale`, `orientation_mode` (`absolute` or `fixed`),
+`use_omni_gui`, `rviz`. Controller parameters also include `ik_tolerance`,
+`ik_rotation_tolerance`, `target_home`, `workspace_min/max`, and `input_timeout`.
 
 ---
 

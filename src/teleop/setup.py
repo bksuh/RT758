@@ -44,6 +44,8 @@ setup(
             'kinematics_profiler = teleop.kinematics_profiler:main',
             'latency_benchmark = teleop.latency_benchmark:main',
             'web_dashboard = teleop.web_dashboard:main',
+            'master_gui = teleop.master_gui:main',
+            'camera_control = teleop.camera_control:main',
         ],
     },
 )
