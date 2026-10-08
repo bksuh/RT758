@@ -3,6 +3,8 @@
   ros2 launch teleop eval.launch.py            # real instructor inputs
   ros2 launch teleop eval.launch.py sim:=true  # desk test: GUI sliders act as the masters
 """
+from typing import List
+
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.conditions import IfCondition
@@ -27,6 +29,8 @@ def generate_launch_description():
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('position_scale', default_value='1.5'),
+        DeclareLaunchArgument('camera_z', default_value='1.0',
+                              description='Initial camera height above world z=0 [m]'),
         DeclareLaunchArgument('spacing', default_value='0.8',
                               description='Distance between the two OMY (and Omni) models [m]'),
         DeclareLaunchArgument('yaw_deg', default_value='90.0',
@@ -49,12 +53,16 @@ def generate_launch_description():
                 name=child.replace('/', '_') + '_anchor',
                 arguments=['--x', str(x), '--y', offset, '--z', '0', '--yaw', yaw,
                            '--frame-id', 'world', '--child-frame-id', child]))
+    camera_initial = ParameterValue(
+        PythonExpression(['[0.0, -1.5, ', LaunchConfiguration('camera_z'), ', 0.0, 0.0, 0.0]']),
+        value_type=List[float])
     yaw_param = ParameterValue(yaw, value_type=float)
     spacing_param = ParameterValue(LaunchConfiguration('spacing'), value_type=float)
     actions.append(Node(
         package='teleop', executable='teleop', name='teleop', output='screen',
         parameters=[{'master_urdf': master_xml, 'slave_urdf': slave_xml,
                      'base_yaw': yaw_param, 'spacing': spacing_param,
+                     'camera_initial': camera_initial,
                      'position_scale': ParameterValue(
                          LaunchConfiguration('position_scale'), value_type=float)}]))
     actions.append(Node(

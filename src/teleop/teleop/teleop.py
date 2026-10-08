@@ -201,7 +201,7 @@ class Teleop(Node):
             'master_urdf': '', 'slave_urdf': '',
             'position_scale': 1.5, 'rate': 100.0, 'input_timeout': 0.5,
             'camera_position_scale': 2.0, 'camera_rotation_scale': 1.0,
-            'camera_initial': [0.0, -1.5, 0.8, 0.0, 0.0, 0.0],
+            'camera_initial': [0.0, -1.5, 1.0, 0.0, 0.0, 0.0],
             'home': [0.0, -0.6, 1.2, 0.0, 0.9, 0.0],
             'workspace_min': [-0.65, -0.65, 0.05], 'workspace_max': [0.65, 0.65, 0.95],
             'ik_tolerance': 0.002, 'ik_rotation_tolerance': 0.02,

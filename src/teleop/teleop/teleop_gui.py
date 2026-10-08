@@ -165,7 +165,7 @@ class MapView(QWidget):
     def __init__(self):
         super().__init__()
         self.setMinimumSize(300, 260)
-        self.cam = {'pos': [0.0, -1.5, 0.8], 'rpy': [0.0, 0.0, 0.0]}
+        self.cam = {'pos': [0.0, -1.5, 1.0], 'rpy': [0.0, 0.0, 0.0]}
         self.states = ['NO INPUT', 'NO INPUT']
         self.bases = BASES
 
