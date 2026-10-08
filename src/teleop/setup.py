@@ -1,4 +1,5 @@
 from glob import glob
+
 from setuptools import find_packages, setup
 
 package_name = 'teleop'
@@ -23,14 +24,26 @@ setup(
     extras_require={
         'test': [
             'pytest',
+            'numpy',
         ],
     },
+    package_data={
+        package_name: [
+            'web/templates/*',
+            'web/static/css/*',
+            'web/static/js/*',
+        ],
+    },
+    include_package_data=True,
     entry_points={
         'console_scripts': [
             'omni_to_omy = teleop.omni_to_omy:main',
             'joint_teleop = teleop.joint_teleop:main',
             'cartesian_teleop = teleop.cartesian_teleop:main',
             'control_ui = teleop.control_ui:main',
+            'kinematics_profiler = teleop.kinematics_profiler:main',
+            'latency_benchmark = teleop.latency_benchmark:main',
+            'web_dashboard = teleop.web_dashboard:main',
         ],
     },
 )

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RT758 Dual-Robot Teleoperation Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-title">
+            <h1>RT758 Dual-Robot Teleoperation Dashboard</h1>
+            <p>Sensable Phantom Omni & ROBOTIS OMY-F3M · Real-Time Web Telemetry</p>
+        </div>
+        <div id="conn_badge" class="badge badge-offline">○ Connecting...</div>
+    </header>
+
+    <div class="container">
+        <!-- HUD Metrics Row (5 Cards) -->
+        <div class="hud-grid">
+            <div class="hud-card">
+                <h4>Master End-Effector</h4>
+                <div id="val_master_ee" class="hud-val">X:+0.000 Y:+0.197 Z:+0.056 m</div>
+            </div>
+            <div class="hud-card">
+                <h4>Slave End-Effector</h4>
+                <div id="val_slave_ee" class="hud-val">X:+0.207 Y:-0.265 Z:+0.544 m</div>
+            </div>
+            <div class="hud-card">
+                <h4>Streaming Rate</h4>
+                <div id="val_rate" class="hud-val">50.0 Hz</div>
+            </div>
+            <div class="hud-card">
+                <h4>Transport Latency</h4>
+                <div id="val_latency" class="hud-val">0.25 ms</div>
+            </div>
+            <div class="hud-card">
+                <h4>Inter-Arrival Jitter</h4>
+                <div id="val_jitter" class="hud-val">0.12 ms</div>
+            </div>
+        </div>
+
+        <!-- Telemetry Rolling Chart Card -->
+        <div class="telemetry-chart-card">
+            <div class="chart-header">
+                <div class="chart-title-group">
+                    <h3>Live Teleoperation Telemetry (50-Point Rolling Window)</h3>
+                    <span class="chart-subtitle">Real-time packet transport latency and inter-arrival jitter at 50 Hz</span>
+                </div>
+                <div class="chart-legend">
+                    <span class="legend-badge latency"><span class="badge-dot dot-latency"></span> Latency: <strong id="chart_stat_lat">0.00 ms</strong></span>
+                    <span class="legend-badge jitter"><span class="badge-dot dot-jitter"></span> Jitter: <strong id="chart_stat_jit">0.00 ms</strong></span>
+                    <span class="legend-badge stat">P95: <strong id="chart_stat_p95">-- ms</strong></span>
+                    <span class="legend-badge stat">RMS: <strong id="chart_stat_rms">-- ms</strong></span>
+                </div>
+            </div>
+            <div class="chart-canvas-wrapper">
+                <canvas id="telemetryChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Trajectory Control Panel Card -->
+        <div class="traj-card">
+            <div class="traj-header">
+                <div class="traj-title-group">
+                    <h3>Trajectory Control & Dataset Export</h3>
+                    <span class="traj-subtitle">50 Hz Real-Time Recorder, Playback Streamer & Offline Dataset Exporter</span>
+                </div>
+                <div id="traj_badge" class="badge badge-idle">● IDLE</div>
+            </div>
+            <div class="traj-body">
+                <!-- Recording Group -->
+                <div class="traj-section">
+                    <div class="traj-section-label">Recording</div>
+                    <div class="btn-group">
+                        <button id="btn_record" class="btn btn-record" onclick="handleStartRecord()">
+                            <span class="btn-dot"></span> Record
+                        </button>
+                        <button id="btn_stop_record" class="btn btn-secondary" onclick="handleStopRecord()" disabled>
+                            ■ Stop
+                        </button>
+                    </div>
+                    <div class="traj-stats-row">
+                        <div class="traj-stat">
+                            <span class="traj-stat-label">Duration:</span>
+                            <span id="rec_duration" class="traj-stat-val">00:00.0</span>
+                        </div>
+                        <div class="traj-stat">
+                            <span class="traj-stat-label">Samples:</span>
+                            <span id="rec_samples" class="traj-stat-val">0 pts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Playback Group -->
+                <div class="traj-section traj-section-grow">
+                    <div class="traj-section-label">50 Hz Playback Simulation</div>
+                    <div class="btn-group">
+                        <button id="btn_playback" class="btn btn-play" onclick="handleStartPlayback()" disabled>
+                            ▶ Play
+                        </button>
+                        <button id="btn_stop_playback" class="btn btn-secondary" onclick="handleStopPlayback()" disabled>
+                            ⏸ Stop
+                        </button>
+                    </div>
+                    <div class="playback-progress-container">
+                        <div class="progress-bar-bg playback-bar">
+                            <div id="playback_progress_bar" class="progress-bar-fill playback-fill"></div>
+                        </div>
+                        <span id="playback_progress_text" class="traj-stat-val">0%</span>
+                    </div>
+                </div>
+
+                <!-- Export Group -->
+                <div class="traj-section">
+                    <div class="traj-section-label">Dataset Export</div>
+                    <div class="btn-group">
+                        <button id="btn_export_csv" class="btn btn-action" onclick="handleExportCSV()" disabled>
+                            ⬇ CSV
+                        </button>
+                        <button id="btn_export_json" class="btn btn-action" onclick="handleExportJSON()" disabled>
+                            ⬇ JSON
+                        </button>
+                        <button id="btn_clear_traj" class="btn btn-clear" onclick="handleClearTrajectory()" disabled>
+                            ✕ Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-grid">
+            <!-- 3D Viewport Card -->
+            <div class="viewport-card">
+                <h3>Interactive 3D Articulated Robot Pose Viewport (Omni: Blue · OMY: Green · Drag to Orbit · Scroll to Zoom)</h3>
+                <div id="viewport3d"></div>
+            </div>
+
+            <!-- Master Panel -->
+            <div class="robot-panel">
+                <h3>
+                    <span>Master: Phantom Omni</span>
+                    <span style="font-weight: 400; font-size: 11px; color: #8E8E93;">6-DOF Haptic</span>
+                </h3>
+                <div class="joint-row"><span class="joint-name">Waist</span><div class="progress-bar-bg"><div id="omni_waist_bar" class="progress-bar-fill"></div></div><span id="omni_waist_val" class="joint-val">+0.0° (0.00 rad)</span></div>
+                <div class="joint-row"><span class="joint-name">Shoulder</span><div class="progress-bar-bg"><div id="omni_shoulder_bar" class="progress-bar-fill"></div></div><span id="omni_shoulder_val" class="joint-val">+20.1° (0.35 rad)</span></div>
+                <div class="joint-row"><span class="joint-name">Elbow</span><div class="progress-bar-bg"><div id="omni_elbow_bar" class="progress-bar-fill"></div></div><span id="omni_elbow_val" class="joint-val">+20.1° (0.35 rad)</span></div>
+                <div class="joint-row"><span class="joint-name">Yaw</span><div class="progress-bar-bg"><div id="omni_yaw_bar" class="progress-bar-fill"></div></div><span id="omni_yaw_val" class="joint-val">+360.0° (6.28 rad)</span></div>
+                <div class="joint-row"><span class="joint-name">Pitch</span><div class="progress-bar-bg"><div id="omni_pitch_bar" class="progress-bar-fill"></div></div><span id="omni_pitch_val" class="joint-val">+0.0° (0.00 rad)</span></div>
+                <div class="joint-row"><span class="joint-name">Roll</span><div class="progress-bar-bg"><div id="omni_roll_bar" class="progress-bar-fill"></div></div><span id="omni_roll_val" class="joint-val">+0.0° (0.00 rad)</span></div>
+            </div>
+
+            <!-- Slave Panel -->
+            <div class="robot-panel">
+                <h3>
+                    <span>Slave: ROBOTIS OMY-F3M</span>
+                    <span style="font-weight: 400; font-size: 11px; color: #8E8E93;">6-DOF + Parallel Gripper</span>
+                </h3>
+                <div class="joint-row"><span class="joint-name">Joint 1</span><div class="progress-bar-bg"><div id="omy_joint1_bar" class="progress-bar-fill slave"></div></div><span id="omy_joint1_val" class="joint-val">+0.0° (0.00 rad)</span></div>
+                <div class="joint-row"><span class="joint-name">Joint 2</span><div class="progress-bar-bg"><div id="omy_joint2_bar" class="progress-bar-fill slave"></div></div><span id="omy_joint2_val" class="joint-val">-34.4° (-0.60 rad)</span></div>
+                <div class="joint-row"><span class="joint-name">Joint 3</span><div class="progress-bar-bg"><div id="omy_joint3_bar" class="progress-bar-fill slave"></div></div><span id="omy_joint3_val" class="joint-val">+68.8° (1.20 rad)</span></div>
+                <div class="joint-row"><span class="joint-name">Joint 4</span><div class="progress-bar-bg"><div id="omy_joint4_bar" class="progress-bar-fill slave"></div></div><span id="omy_joint4_val" class="joint-val">+0.0° (0.00 rad)</span></div>
+                <div class="joint-row"><span class="joint-name">Joint 5</span><div class="progress-bar-bg"><div id="omy_joint5_bar" class="progress-bar-fill slave"></div></div><span id="omy_joint5_val" class="joint-val">+51.6° (0.90 rad)</span></div>
+                <div class="joint-row"><span class="joint-name">Joint 6</span><div class="progress-bar-bg"><div id="omy_joint6_bar" class="progress-bar-fill slave"></div></div><span id="omy_joint6_val" class="joint-val">+0.0° (0.00 rad)</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/three.min.js"></script>
+    <script src="/static/js/canvas3d.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
