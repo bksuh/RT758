@@ -208,6 +208,7 @@ class Teleop(Node):
             'max_joint_step': 0.35, 'sigma_min': 0.006,
             'gripper_input_range': [0.0, 1.0],
             'state_rate': 10.0,
+            'base_yaw': 0.0, 'spacing': 1.2,
         }
         for key, value in defaults.items():
             self.declare_parameter(key, value)
@@ -230,6 +231,10 @@ class Teleop(Node):
         self.camera_clutch = False
         init = list(p('camera_initial'))
         self.camera = kdl.Frame(kdl.Rotation.RPY(*init[3:]), kdl.Vector(*init[:3]))
+        # Slave bases are turned by base_yaw about world z; the camera lives in world,
+        # so its rotation is re-expressed in the slave base frame for the mapping.
+        self.base_inv = kdl.Rotation.RotZ(-float(p('base_yaw')))
+        self.spacing = float(p('spacing'))
         self.cam_ref = None
         self.cam_scale = (float(p('camera_position_scale')), float(p('camera_rotation_scale')))
         self.counts = {}
@@ -316,7 +321,7 @@ class Teleop(Node):
 
     def _apply_camera(self):
         for arm in self.arms:
-            arm.mapper.set_camera(self.camera.M)        # re-indexes on change: no jump
+            arm.mapper.set_camera(self.base_inv * self.camera.M)  # re-indexes on change: no jump
         stamp = self.get_clock().now().to_msg()
         pose = PoseStamped()
         pose.header.frame_id, pose.header.stamp = 'world', stamp
@@ -367,7 +372,7 @@ class Teleop(Node):
         cam = self.camera
         state = {
             'robot_clutch': self.robot_clutch, 'camera_clutch': self.camera_clutch,
-            'rates': self.rates,
+            'rates': self.rates, 'spacing': self.spacing,
             'camera': {'pos': list(cam.p), 'rpy': rpy_of(cam)},
             'arms': [{
                 'name': a.name, 'state': a.state, 'gripper': a.gripper,

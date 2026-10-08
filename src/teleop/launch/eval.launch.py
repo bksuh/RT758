@@ -6,7 +6,9 @@
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.conditions import IfCondition
-from launch.substitutions import Command, LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import (
+    Command, LaunchConfiguration, PathJoinSubstitution, PythonExpression,
+)
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
@@ -25,10 +27,16 @@ def generate_launch_description():
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('position_scale', default_value='1.5'),
+        DeclareLaunchArgument('spacing', default_value='0.8',
+                              description='Distance between the two OMY (and Omni) models [m]'),
+        DeclareLaunchArgument('yaw_deg', default_value='90.0',
+                              description='Yaw of every model base about world z [deg]'),
     ]
+    yaw = PythonExpression(['3.141592653589793 / 180.0 * ', LaunchConfiguration('yaw_deg')])
     # Visualisation: RViz TF uses lower-case prefixes, topics follow the spec names.
     for index in (0, 1):
-        n, offset = index + 1, (index - 0.5) * 1.2
+        n = index + 1
+        offset = PythonExpression([str(index - 0.5), ' * ', LaunchConfiguration('spacing')])
         for ns, tf_prefix, xml_param in [(f'OMY{n}', f'omy{n}/', slave_xml),
                                          (f'omni{n}', f'omni{n}/', master_xml)]:
             actions.append(Node(
@@ -39,11 +47,14 @@ def generate_launch_description():
             actions.append(Node(
                 package='tf2_ros', executable='static_transform_publisher', output='log',
                 name=child.replace('/', '_') + '_anchor',
-                arguments=['--x', str(x), '--y', str(offset), '--z', '0',
+                arguments=['--x', str(x), '--y', offset, '--z', '0', '--yaw', yaw,
                            '--frame-id', 'world', '--child-frame-id', child]))
+    yaw_param = ParameterValue(yaw, value_type=float)
+    spacing_param = ParameterValue(LaunchConfiguration('spacing'), value_type=float)
     actions.append(Node(
         package='teleop', executable='teleop', name='teleop', output='screen',
         parameters=[{'master_urdf': master_xml, 'slave_urdf': slave_xml,
+                     'base_yaw': yaw_param, 'spacing': spacing_param,
                      'position_scale': ParameterValue(
                          LaunchConfiguration('position_scale'), value_type=float)}]))
     actions.append(Node(

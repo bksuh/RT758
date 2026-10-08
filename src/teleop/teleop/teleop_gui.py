@@ -33,7 +33,7 @@ INPUTS = [('omni1', 'L master'), ('omni2', 'R master'), ('grip1', 'L gripper'),
           ('clutch_camera', 'camera clutch')]
 EXPECTED_HZ = {'omni1': 500, 'omni2': 500, 'grip1': 100, 'grip2': 100,
                'clutch_robot': 100, 'clutch_camera': 100}
-BASES = [(0.0, -0.6), (0.0, 0.6)]          # OMY1 / OMY2 bases in world (launch offsets)
+BASES = [(0.0, -0.4), (0.0, 0.4)]          # OMY1 / OMY2 bases in world (default layout)
 
 QSS = f"""
 QWidget {{ background: {BG}; color: {TEXT}; font-family: 'Inter','Segoe UI','Ubuntu',sans-serif; font-size: 13px; }}
@@ -167,9 +167,11 @@ class MapView(QWidget):
         self.setMinimumSize(300, 260)
         self.cam = {'pos': [0.0, -1.5, 0.8], 'rpy': [0.0, 0.0, 0.0]}
         self.states = ['NO INPUT', 'NO INPUT']
+        self.bases = BASES
 
-    def set_data(self, cam, arms):
+    def set_data(self, cam, arms, spacing=0.8):
         self.cam = cam
+        self.bases = [(0.0, -spacing / 2), (0.0, spacing / 2)]
         self.states = [a['state'] for a in arms]
         self.update()
 
@@ -188,7 +190,7 @@ class MapView(QWidget):
         for g in range(-1, 2):
             p.drawLine(pt(g, -1.7), pt(g, 1.5))
             p.drawLine(pt(-1.7, g), pt(1.7, g))
-        for (bx, by), state in zip(BASES, self.states):
+        for (bx, by), state in zip(self.bases, self.states):
             color = QColor(STATE_COLOR.get(state, GREY))
             fill = QColor(color)
             fill.setAlpha(30)
@@ -216,8 +218,8 @@ class MapView(QWidget):
         p.drawEllipse(pt(x, y), 6, 6)
         p.setPen(QColor(MUTED))
         p.setFont(QFont('Sans', 8))
-        p.drawText(pt(BASES[0][0] + 0.1, BASES[0][1] + 0.05), 'OMY1')
-        p.drawText(pt(BASES[1][0] + 0.1, BASES[1][1] + 0.05), 'OMY2')
+        p.drawText(pt(self.bases[0][0] + 0.1, self.bases[0][1] + 0.05), 'OMY1')
+        p.drawText(pt(self.bases[1][0] + 0.1, self.bases[1][1] + 0.05), 'OMY2')
         p.drawText(pt(x + 0.1, y - 0.12), 'camera')
         p.drawText(10, 16, 'TOP VIEW · world')
 
@@ -302,7 +304,7 @@ class Gui(QWidget):
         for c, arm in zip(self.cards, s['arms']):
             c.update_arm(arm)
         cam = s['camera']
-        self.map.set_data(cam, s['arms'])
+        self.map.set_data(cam, s['arms'], s.get('spacing', 0.8))
         deg = [math.degrees(v) for v in cam['rpy']]
         self.cam_text.setText(
             'xyz  ' + '  '.join(f'{v:+.2f}' for v in cam['pos']) + ' m\n' +
