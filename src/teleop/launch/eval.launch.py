@@ -28,6 +28,8 @@ def generate_launch_description():
         DeclareLaunchArgument('sim', default_value='false'),
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('gui', default_value='true'),
+        DeclareLaunchArgument('render', default_value='true',
+                              description='Publish /camera/image_raw from the virtual camera'),
         DeclareLaunchArgument('position_scale', default_value='1.5'),
         DeclareLaunchArgument('camera_z', default_value='1.0',
                               description='Initial camera height above world z=0 [m]'),
@@ -36,6 +38,9 @@ def generate_launch_description():
         DeclareLaunchArgument('yaw_deg', default_value='90.0',
                               description='Yaw of every model base about world z [deg]'),
     ]
+    rig_xml = ParameterValue(Command([
+        'xacro ', PathJoinSubstitution([FindPackageShare('teleop'), 'urdf', 'camera_rig.urdf.xacro'])]),
+        value_type=str)
     yaw = PythonExpression(['3.141592653589793 / 180.0 * ', LaunchConfiguration('yaw_deg')])
     # Visualisation: RViz TF uses lower-case prefixes, topics follow the spec names.
     for index in (0, 1):
@@ -65,6 +70,13 @@ def generate_launch_description():
                      'camera_initial': camera_initial,
                      'position_scale': ParameterValue(
                          LaunchConfiguration('position_scale'), value_type=float)}]))
+    actions.append(Node(
+        package='robot_state_publisher', executable='robot_state_publisher',
+        namespace='camera_rig', output='log', parameters=[{'robot_description': rig_xml}]))
+    actions.append(Node(
+        package='teleop', executable='camera_render', output='screen',
+        condition=IfCondition(LaunchConfiguration('render')),
+        parameters=[{'slave_urdf': slave_xml}]))
     actions.append(Node(
         package='teleop', executable='teleop_gui', output='screen',
         condition=IfCondition(LaunchConfiguration('gui')),

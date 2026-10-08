@@ -11,7 +11,7 @@ import sys
 
 from ament_index_python.packages import get_package_share_directory
 from python_qt_binding.QtCore import QPointF, QRectF, Qt, QTimer
-from python_qt_binding.QtGui import QColor, QFont, QPainter, QPen, QPolygonF
+from python_qt_binding.QtGui import QColor, QFont, QImage, QPainter, QPen, QPixmap, QPolygonF
 from python_qt_binding.QtWidgets import (
     QApplication, QFrame, QGridLayout, QHBoxLayout, QLabel, QProgressBar,
     QPushButton, QSlider, QVBoxLayout, QWidget,
@@ -19,7 +19,7 @@ from python_qt_binding.QtWidgets import (
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Vector3
-from sensor_msgs.msg import JointState
+from sensor_msgs.msg import Image, JointState
 from std_msgs.msg import Bool, String
 
 from teleop.urdf_kdl import UrdfModel
@@ -165,7 +165,7 @@ class MapView(QWidget):
 
     def __init__(self):
         super().__init__()
-        self.setMinimumSize(300, 260)
+        self.setMinimumSize(300, 220)
         self.cam = {'pos': [0.0, -1.5, 1.0], 'rpy': [0.0, 0.0, 0.0]}
         self.states = ['NO INPUT', 'NO INPUT']
         self.bases = BASES
@@ -262,7 +262,11 @@ class Gui(QWidget):
         body.addWidget(self.cards[0], 3)
         self.map = MapView()
         self.cam_text = label('', 'mono')
-        cam_frame, cam_box = card(label('VIRTUAL CAMERA', 'h'), self.map, self.cam_text)
+        self.view = QLabel('camera view: waiting for /camera/image_raw')
+        self.view.setAlignment(Qt.AlignCenter)
+        self.view.setMinimumHeight(150)
+        self.view.setStyleSheet(f'background: {BG}; border-radius: 8px; color: {MUTED};')
+        cam_frame, cam_box = card(label('VIRTUAL CAMERA', 'h'), self.map, self.view, self.cam_text)
         if sim:
             cam_box.addLayout(self._camera_sliders())
         body.addWidget(cam_frame, 4)
@@ -271,7 +275,7 @@ class Gui(QWidget):
 
         if sim:
             root.addWidget(self._sim_panel())
-        self.resize(1180, 840 if sim else 560)
+        self.resize(1180, 960 if sim else 700)
         self._refresh_clutch(False, False)
 
         timer = QTimer(self)
@@ -279,6 +283,13 @@ class Gui(QWidget):
         timer.start(50)
 
     # --------------------------------------------------------------- state
+    def on_image(self, msg):
+        if msg.encoding != 'rgb8':
+            return
+        image = QImage(bytes(msg.data), msg.width, msg.height, msg.step, QImage.Format_RGB888)
+        self.view.setPixmap(QPixmap.fromImage(image).scaledToWidth(
+            max(200, self.view.width() - 8), Qt.SmoothTransformation))
+
     def on_state(self, msg):
         self.state = json.loads(msg.data)
 
@@ -427,6 +438,7 @@ def main(args=None):
     node = GuiNode()
     gui = Gui(node, node.sim)
     node.create_subscription(String, '/teleop/state', gui.on_state, 10)
+    node.create_subscription(Image, '/camera/image_raw', gui.on_image, 1)
     spin = QTimer()
     spin.timeout.connect(lambda: rclpy.spin_once(node, timeout_sec=0.0))
     spin.start(5)

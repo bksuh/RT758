@@ -164,6 +164,37 @@ Visualization Manager:
     Reference Frame: teleop_camera
     Length: 0.2
     Radius: 0.01
+  - Alpha: 1
+    Class: rviz_default_plugins/RobotModel
+    Collision Enabled: false
+    Description File: ''
+    Description Source: Topic
+    Description Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /camera_rig/robot_description
+    Enabled: true
+    Name: Camera rig (RealSense D435)
+    TF Prefix: ''
+    Update Interval: 0
+    Value: true
+    Visual Enabled: true
+  - Class: rviz_default_plugins/Image
+    Enabled: true
+    Max Value: 1
+    Median window: 5
+    Min Value: 0
+    Name: Camera view
+    Normalize Range: true
+    Topic:
+      Depth: 1
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /camera/image_raw
+    Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48

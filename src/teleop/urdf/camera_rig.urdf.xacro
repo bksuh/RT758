@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- RealSense D435 mounted on the virtual camera frame `teleop_camera`.
+     teleop_camera: x right, y forward (view), z up.  camera_link: x forward,
+     y left, z up -> a +90 deg yaw puts the lens along teleop_camera +y. -->
+<robot name="camera_rig" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:include filename="$(find realsense2_description)/urdf/_d435.urdf.xacro" />
+  <link name="teleop_camera" />
+  <xacro:sensor_d435 parent="teleop_camera" name="camera">
+    <origin xyz="0 0 0" rpy="0 0 1.5707963267948966" />
+  </xacro:sensor_d435>
+</robot>

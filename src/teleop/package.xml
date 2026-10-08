@@ -22,6 +22,7 @@
   <depend>xacro</depend>
   <depend>launch</depend>
   <depend>launch_ros</depend>
+  <depend>realsense2_description</depend>
   <depend>omni_description</depend>
   <depend>omy_description</depend>
   <depend>python3-numpy</depend>
