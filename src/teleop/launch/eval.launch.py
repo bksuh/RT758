@@ -31,7 +31,7 @@ def generate_launch_description():
         DeclareLaunchArgument('render', default_value='true',
                               description='Publish /camera/image_raw from the virtual camera'),
         DeclareLaunchArgument('position_scale', default_value='1.5'),
-        DeclareLaunchArgument('camera_z', default_value='1.0',
+        DeclareLaunchArgument('camera_z', default_value='0.5',
                               description='Initial camera height above world z=0 [m]'),
         DeclareLaunchArgument('spacing', default_value='0.8',
                               description='Distance between the two OMY (and Omni) models [m]'),
@@ -59,7 +59,7 @@ def generate_launch_description():
                 arguments=['--x', str(x), '--y', offset, '--z', '0', '--yaw', yaw,
                            '--frame-id', 'world', '--child-frame-id', child]))
     camera_initial = ParameterValue(
-        PythonExpression(['[0.0, -1.5, ', LaunchConfiguration('camera_z'), ', 0.0, 0.0, 0.0]']),
+        PythonExpression(['[-0.3, 0.0, ', LaunchConfiguration('camera_z'), ', 0.0, 0.0, -1.5707963267948966]']),
         value_type=List[float])
     yaw_param = ParameterValue(yaw, value_type=float)
     spacing_param = ParameterValue(LaunchConfiguration('spacing'), value_type=float)
