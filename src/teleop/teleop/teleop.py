@@ -263,6 +263,7 @@ class Teleop(Node):
         self.tf = TransformBroadcaster(self)
         self.create_timer(1.0 / float(p('rate')), self._tick)
         self.create_timer(1.0 / float(p('state_rate')), self._publish_state)
+        self.create_timer(0.05, self._broadcast_camera_tf)    # TF goes stale if sent once
         self._apply_camera()
         self.get_logger().info('teleop ready: waiting for /omni1,2 and /clutch inputs')
 
@@ -328,6 +329,15 @@ class Teleop(Node):
         self.camera = self.camera * kdl.Frame(d_m, d_p)  # T_cam <- T_cam * dT
         self._apply_camera()
 
+    def _broadcast_camera_tf(self):
+        tfm = TransformStamped()
+        tfm.header.frame_id, tfm.header.stamp = 'world', self.get_clock().now().to_msg()
+        tfm.child_frame_id = 'teleop_camera'
+        t, r = tfm.transform.translation, tfm.transform.rotation
+        t.x, t.y, t.z = list(self.camera.p)
+        r.x, r.y, r.z, r.w = self.camera.M.GetQuaternion()
+        self.tf.sendTransform(tfm)
+
     def _apply_camera(self):
         for arm in self.arms:
             arm.mapper.set_camera(self.base_inv * self.camera.M)  # re-indexes on change: no jump
@@ -338,13 +348,6 @@ class Teleop(Node):
         (pose.pose.orientation.x, pose.pose.orientation.y,
          pose.pose.orientation.z, pose.pose.orientation.w) = self.camera.M.GetQuaternion()
         self.pub_cam.publish(pose)
-        tfm = TransformStamped()
-        tfm.header = pose.header
-        tfm.child_frame_id = 'teleop_camera'
-        tfm.transform.translation.x, tfm.transform.translation.y, tfm.transform.translation.z = (
-            pose.pose.position.x, pose.pose.position.y, pose.pose.position.z)
-        tfm.transform.rotation = pose.pose.orientation
-        self.tf.sendTransform(tfm)
         marker = Marker()
         marker.header, marker.ns, marker.id = pose.header, 'camera', 0
         marker.type, marker.action, marker.pose = Marker.LINE_LIST, Marker.ADD, pose.pose
