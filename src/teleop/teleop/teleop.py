@@ -244,8 +244,10 @@ class Teleop(Node):
             self.create_subscription(
                 JointState, f'/omni{n}/gripper/joint_states',
                 lambda m, a=arm, k=f'grip{n}': self._on_gripper(a, m, k), qos_profile_sensor_data)
-        self.create_subscription(Bool, '/clutch/robot', self._on_robot_clutch, 10)
-        self.create_subscription(Bool, '/clutch/camera', self._on_camera_clutch, 10)
+        self.create_subscription(Bool, '/clutch/robot', self._on_robot_clutch,
+                                 qos_profile_sensor_data)
+        self.create_subscription(Bool, '/clutch/camera', self._on_camera_clutch,
+                                 qos_profile_sensor_data)
         self.create_subscription(Float64, '/teleop/scale', self._on_scale, 10)
         self.pubs = [self.create_publisher(JointState, f'/OMY{i + 1}/joint_states', 10)
                      for i in range(2)]
