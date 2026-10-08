@@ -1,0 +1,57 @@
+"""Midterm check: teleop.py + two OMY visualisations + masters + cockpit GUI.
+
+  ros2 launch teleop eval.launch.py            # real instructor inputs
+  ros2 launch teleop eval.launch.py sim:=true  # desk test: GUI sliders act as the masters
+"""
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.conditions import IfCondition
+from launch.substitutions import Command, LaunchConfiguration, PathJoinSubstitution
+from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
+from launch_ros.substitutions import FindPackageShare
+
+
+def generate_launch_description():
+    def xml(package, filename):
+        return ParameterValue(Command([
+            'xacro ', PathJoinSubstitution([FindPackageShare(package), 'urdf', filename])]),
+            value_type=str)
+
+    master_xml = xml('omni_description', 'omni.urdf')
+    slave_xml = xml('omy_description', 'omy_f3m.urdf.xacro')
+    actions = [
+        DeclareLaunchArgument('sim', default_value='false'),
+        DeclareLaunchArgument('rviz', default_value='true'),
+        DeclareLaunchArgument('gui', default_value='true'),
+        DeclareLaunchArgument('position_scale', default_value='1.5'),
+    ]
+    # Visualisation: RViz TF uses lower-case prefixes, topics follow the spec names.
+    for index in (0, 1):
+        n, offset = index + 1, (index - 0.5) * 1.2
+        for ns, tf_prefix, xml_param in [(f'OMY{n}', f'omy{n}/', slave_xml),
+                                         (f'omni{n}', f'omni{n}/', master_xml)]:
+            actions.append(Node(
+                package='robot_state_publisher', executable='robot_state_publisher',
+                namespace=ns, output='log',
+                parameters=[{'robot_description': xml_param, 'frame_prefix': tf_prefix}]))
+        for child, x in [(f'omni{n}/base', -0.85), (f'omy{n}/world', 0.0)]:
+            actions.append(Node(
+                package='tf2_ros', executable='static_transform_publisher', output='log',
+                name=child.replace('/', '_') + '_anchor',
+                arguments=['--x', str(x), '--y', str(offset), '--z', '0',
+                           '--frame-id', 'world', '--child-frame-id', child]))
+    actions.append(Node(
+        package='teleop', executable='teleop', name='teleop', output='screen',
+        parameters=[{'master_urdf': master_xml, 'slave_urdf': slave_xml,
+                     'position_scale': ParameterValue(
+                         LaunchConfiguration('position_scale'), value_type=float)}]))
+    actions.append(Node(
+        package='teleop', executable='teleop_gui', output='screen',
+        condition=IfCondition(LaunchConfiguration('gui')),
+        parameters=[{'sim': ParameterValue(LaunchConfiguration('sim'), value_type=bool)}]))
+    actions.append(Node(
+        package='rviz2', executable='rviz2', output='log',
+        condition=IfCondition(LaunchConfiguration('rviz')),
+        arguments=['-d', PathJoinSubstitution([FindPackageShare('teleop'), 'rviz', 'eval.rviz'])]))
+    return LaunchDescription(actions)

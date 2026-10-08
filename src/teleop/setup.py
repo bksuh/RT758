@@ -46,6 +46,8 @@ setup(
             'web_dashboard = teleop.web_dashboard:main',
             'master_gui = teleop.master_gui:main',
             'camera_control = teleop.camera_control:main',
+            'teleop = teleop.teleop:main',
+            'teleop_gui = teleop.teleop_gui:main',
         ],
     },
 )
