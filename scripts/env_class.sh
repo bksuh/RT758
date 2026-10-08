@@ -1,0 +1,4 @@
+# source scripts/env_class.sh : 수업 평가용 (Wi-Fi RT758 연결 후)
+export ROS_DOMAIN_ID=87
+export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET
+echo "ROS_DOMAIN_ID=$ROS_DOMAIN_ID, DISCOVERY=$ROS_AUTOMATIC_DISCOVERY_RANGE (class)"

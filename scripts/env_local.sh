@@ -1,0 +1,4 @@
+# source scripts/env_local.sh : 내 PC 단독 시뮬레이션용
+export ROS_DOMAIN_ID=42
+export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+echo "ROS_DOMAIN_ID=$ROS_DOMAIN_ID, DISCOVERY=$ROS_AUTOMATIC_DISCOVERY_RANGE (local)"
