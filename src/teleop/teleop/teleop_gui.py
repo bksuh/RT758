@@ -18,6 +18,7 @@ from python_qt_binding.QtWidgets import (
 )
 import rclpy
 from rclpy.node import Node
+from geometry_msgs.msg import Vector3
 from sensor_msgs.msg import JointState
 from std_msgs.msg import Bool, String
 
@@ -261,14 +262,16 @@ class Gui(QWidget):
         body.addWidget(self.cards[0], 3)
         self.map = MapView()
         self.cam_text = label('', 'mono')
-        cam_frame, _ = card(label('VIRTUAL CAMERA', 'h'), self.map, self.cam_text)
+        cam_frame, cam_box = card(label('VIRTUAL CAMERA', 'h'), self.map, self.cam_text)
+        if sim:
+            cam_box.addLayout(self._camera_sliders())
         body.addWidget(cam_frame, 4)
         body.addWidget(self.cards[1], 3)
         root.addLayout(body, 1)
 
         if sim:
             root.addWidget(self._sim_panel())
-        self.resize(1180, 760 if sim else 560)
+        self.resize(1180, 840 if sim else 560)
         self._refresh_clutch(False, False)
 
         timer = QTimer(self)
@@ -305,10 +308,46 @@ class Gui(QWidget):
             c.update_arm(arm)
         cam = s['camera']
         self.map.set_data(cam, s['arms'], s.get('spacing', 0.8))
+        if self.sim:
+            self._follow_camera(cam['rpy'])
         deg = [math.degrees(v) for v in cam['rpy']]
         self.cam_text.setText(
             'xyz  ' + '  '.join(f'{v:+.2f}' for v in cam['pos']) + ' m\n' +
             'rpy  ' + '  '.join(f'{v:+.0f}' for v in deg) + ' °')
+
+    # -------------------------------------------------------------- camera
+    def _camera_sliders(self):
+        """Roll / pitch / yaw of the virtual camera, independent of the right master."""
+        grid = QGridLayout()
+        self.rpy_sliders, self.rpy_values = [], []
+        for row, (name, limit) in enumerate((('roll', 180), ('pitch', 89), ('yaw', 180))):
+            slider = QSlider(Qt.Horizontal)
+            slider.setRange(-limit, limit)
+            value = label('0°', 'mono')
+            value.setMinimumWidth(48)
+            slider.valueChanged.connect(lambda v, k=row: self._send_rpy(k, v))
+            grid.addWidget(label(name.upper(), 'h'), row, 0)
+            grid.addWidget(slider, row, 1)
+            grid.addWidget(value, row, 2)
+            self.rpy_sliders.append(slider)
+            self.rpy_values.append(value)
+        return grid
+
+    def _send_rpy(self, _, __):
+        deg = [s.value() for s in self.rpy_sliders]
+        for lab, v in zip(self.rpy_values, deg):
+            lab.setText(f'{v}°')
+        self.node.camera_rpy.publish(Vector3(
+            x=math.radians(deg[0]), y=math.radians(deg[1]), z=math.radians(deg[2])))
+
+    def _follow_camera(self, rpy):
+        """Keep the sliders in step with hand-driven camera motion."""
+        for slider, lab, v in zip(self.rpy_sliders, self.rpy_values, rpy):
+            if not slider.isSliderDown():
+                slider.blockSignals(True)
+                slider.setValue(int(round(math.degrees(v))))
+                slider.blockSignals(False)
+                lab.setText(f'{slider.value()}°')
 
     # ----------------------------------------------------------------- sim
     def _sim_panel(self):
@@ -379,6 +418,7 @@ class GuiNode(Node):
                           for i in (1, 2)] if self.sim else []
         self.clutch_robot = self.create_publisher(Bool, '/clutch/robot', 10) if self.sim else None
         self.clutch_camera = self.create_publisher(Bool, '/clutch/camera', 10) if self.sim else None
+        self.camera_rpy = self.create_publisher(Vector3, '/camera/set_rpy', 10) if self.sim else None
 
 
 def main(args=None):

@@ -16,7 +16,7 @@ import json
 import math
 import time
 
-from geometry_msgs.msg import Point, PoseStamped, TransformStamped
+from geometry_msgs.msg import Point, PoseStamped, TransformStamped, Vector3
 import numpy as np
 import PyKDL as kdl
 import rclpy
@@ -254,6 +254,7 @@ class Teleop(Node):
         self.create_subscription(Bool, '/clutch/camera', self._on_camera_clutch,
                                  qos_profile_sensor_data)
         self.create_subscription(Float64, '/teleop/scale', self._on_scale, 10)
+        self.create_subscription(Vector3, '/camera/set_rpy', self._on_set_rpy, 10)
         self.pubs = [self.create_publisher(JointState, f'/OMY{i + 1}/joint_states', 10)
                      for i in range(2)]
         self.pub_cam = self.create_publisher(PoseStamped, '/camera/pose', LATCHED)
@@ -299,6 +300,14 @@ class Teleop(Node):
                 self.get_logger().warning(str(error))
 
     # -------------------------------------------------------------- camera
+    def _on_set_rpy(self, msg):
+        """Desk-test override: set the camera orientation (roll, pitch, yaw in rad)."""
+        if not finite([msg.x, msg.y, msg.z]):
+            return
+        self.camera = kdl.Frame(kdl.Rotation.RPY(msg.x, msg.y, msg.z), self.camera.p)
+        self.cam_ref = None
+        self._apply_camera()
+
     def _camera_step(self, arm):
         """Apply the right-master FK increment on the right of the camera pose."""
         if arm.q_master is None:
