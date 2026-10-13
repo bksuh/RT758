@@ -190,3 +190,54 @@ def test_invalid_camera_quaternion_is_rejected():
         frame_from_pose([0.0] * 3, [0.0] * 4)
     with pytest.raises(ValueError):
         frame_from_pose([float('nan'), 0.0, 0.0], [0.0, 0.0, 0.0, 1.0])
+
+
+def test_camera_master_holds_arm_and_reanchors_after_interruptions(controller):
+    node = controller
+    camera = SimpleNamespace(engaged=True,
+                             frame=kdl.Frame(kdl.Rotation.RPY(0.3, -0.4, 0.5)),
+                             _publish=lambda: None)
+    node.pub_camera = SimpleNamespace(publish=lambda msg: CameraControl._on_delta(camera, msg))
+    q = [0.0] * 6
+    feed(node, q)
+    held = list(node.q_dst)
+    node._on_camera_clutch(Bool(data=True))
+    feed(node, q)
+    start = kdl.Frame(camera.frame)
+    master0 = node._fk(node.src[1], q)
+    # Camera control works even with robot clutch released, including rotation.
+    node._on_clutch(Bool(data=False))
+    for i in range(1, 4):
+        node._on_camera_clutch(Bool(data=True))
+        q[0], q[5] = 0.01 * i, 0.02 * i
+        feed(node, q)
+    master = node._fk(node.src[1], q)
+    expected = start * kdl.Frame(master.M * master0.M.Inverse(),
+                                 node.mapper.scale * (master.p - master0.p))
+    assert max(distance(camera.frame, expected)) < 1e-8
+    assert node.q_dst == held
+    node._on_gripper(Float64(data=0.5))
+    assert node.gripper == 0.0
+    saved = kdl.Frame(camera.frame)
+    for _ in range(3):
+        feed(node, q)
+    assert max(distance(camera.frame, saved)) < 1e-8
+    for interruption in ('invalid', 'timeout', 'scale'):
+        if interruption == 'invalid':
+            feed(node, [float('nan')] * 6)
+        elif interruption == 'timeout':
+            node.last_input -= 10
+            node._tick()
+        else:
+            node._on_scale(Float64(data=0.8))
+        q[0] += 0.01
+        feed(node, q)
+        assert max(distance(camera.frame, saved)) < 1e-8
+    node._on_camera_clutch(Bool(data=False))
+    node._on_clutch(Bool(data=True))
+    feed(node, q)
+    assert node.q_dst == held
+    q[0] += 0.005
+    feed(node, q)
+    assert node.q_dst != held
+    assert max(distance(camera.frame, saved)) < 1e-8

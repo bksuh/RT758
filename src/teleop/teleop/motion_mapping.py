@@ -22,27 +22,35 @@ def frame_from_pose(position, quaternion):
 class MotionMapping:
     """Relative position and absolute orientation with an indexing offset.
 
-    R_target = R_camera * R_master * R_offset. R_offset stays constant
-    during an engagement, and is calibrated on clutch/camera/scale changes.
+    R_target = R_camera * R_alignment * R_master * R_offset.
+    R_alignment lets tool orientation use its own calibrated input frame,
+    independently of the position-displacement basis. A supplied orientation_offset
+    is a fixed frame calibration, independent of clutch or workspace indexing.
+    With no supplied offset, preserve the legacy clutch-relative orientation.
     All positions and camera rotations are expressed in the slave base frame.
     """
 
-    def __init__(self, scale=1.5, orientation=True):
+    def __init__(self, scale=1.5, orientation=True, orientation_offset=None,
+                 orientation_alignment=None):
         self.scale = scale
         self.orientation = orientation
+        self.fixed_offset = orientation_offset
+        self.orientation_alignment = (orientation_alignment if orientation_alignment is not None
+                                      else kdl.Rotation.Identity())
         self.camera = kdl.Rotation.Identity()
         self.anchor = None
 
     def reindex(self, master, slave):
         self.anchor = (kdl.Frame(master), kdl.Frame(slave))
-        self.offset = (self.camera * master.M).Inverse() * slave.M
+        self.offset = (self.fixed_offset if self.fixed_offset is not None else
+                       (self.camera * self.orientation_alignment * master.M).Inverse() * slave.M)
 
     def target(self, master, slave):
         if self.anchor is None:
             self.reindex(master, slave)
         master0, slave0 = self.anchor
         position = slave0.p + self.scale * (self.camera * (master.p - master0.p))
-        rotation = (self.camera * master.M * self.offset
+        rotation = (self.camera * self.orientation_alignment * master.M * self.offset
                     if self.orientation else slave0.M)
         return kdl.Frame(rotation, position)
 

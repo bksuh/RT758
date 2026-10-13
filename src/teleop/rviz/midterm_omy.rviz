@@ -1,0 +1,193 @@
+Panels:
+- Class: rviz_common/Displays
+  Help Height: 78
+  Name: Displays
+  Property Tree Widget:
+    Expanded:
+    - /Global Options1
+    - /RobotModel1
+    Splitter Ratio: 0.5
+  Tree Height: 617
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Alpha: 0.5
+    Cell Size: 0.2
+    Class: rviz_default_plugins/Grid
+    Color: 160; 160; 164
+    Enabled: true
+    Line Style:
+      Line Width: 0.029999999329447746
+      Value: Lines
+    Name: Grid
+    Normal Cell Count: 0
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0
+    Plane: XY
+    Plane Cell Count: 20
+    Reference Frame: world
+    Value: true
+  - Class: rviz_default_plugins/Axes
+    Name: World axes
+    Enabled: true
+    Reference Frame: world
+    Length: 0.2
+    Radius: 0.00625
+  - Class: rviz_default_plugins/Axes
+    Name: OMY1 base axes
+    Enabled: true
+    Reference Frame: OMY1/world
+    Length: 0.2
+    Radius: 0.00625
+  - Class: rviz_default_plugins/Axes
+    Name: OMY2 base axes
+    Enabled: true
+    Reference Frame: OMY2/world
+    Length: 0.2
+    Radius: 0.00625
+  - Class: rviz_default_plugins/Axes
+    Name: OMY1 EE axes
+    Enabled: true
+    Reference Frame: OMY1/end_effector_link
+    Length: 0.12
+    Radius: 0.00375
+  - Class: rviz_default_plugins/Axes
+    Name: OMY2 EE axes
+    Enabled: true
+    Reference Frame: OMY2/end_effector_link
+    Length: 0.12
+    Radius: 0.00375
+  - Alpha: 1
+    Class: rviz_default_plugins/RobotModel
+    Collision Enabled: false
+    Description File: ''
+    Description Source: Topic
+    Description Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /OMY1/robot_description
+    Enabled: true
+    Links:
+      All Links Enabled: true
+      Expand Joint Details: false
+      Expand Link Details: false
+      Expand Tree: false
+      Link Tree Style: Links in Alphabetic Order
+    Mass Properties:
+      Inertia: false
+      Mass: false
+    Name: OMY1
+    TF Prefix: OMY1
+    Update Interval: 0
+    Value: true
+    Visual Enabled: true
+  - Alpha: 1
+    Class: rviz_default_plugins/RobotModel
+    Collision Enabled: false
+    Description File: ''
+    Description Source: Topic
+    Description Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /OMY2/robot_description
+    Enabled: true
+    Links:
+      All Links Enabled: true
+      Expand Joint Details: false
+      Expand Link Details: false
+      Expand Tree: false
+      Link Tree Style: Links in Alphabetic Order
+    Mass Properties:
+      Inertia: false
+      Mass: false
+    Name: OMY2
+    TF Prefix: OMY2
+    Update Interval: 0
+    Value: true
+    Visual Enabled: true
+  - Class: rviz_default_plugins/Marker
+    Name: Movable camera
+    Enabled: true
+    Topic:
+      Value: /camera/marker
+      Depth: 5
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+  - Class: rviz_default_plugins/Axes
+    Name: Camera axes
+    Enabled: true
+    Reference Frame: teleop_camera
+    Length: 0.12
+    Radius: 0.005
+  - Class: rviz_default_plugins/Camera
+    Name: Virtual Camera View
+    Enabled: true
+    Topic:
+      Value: /midterm/virtual_camera/image_raw
+      Depth: 5
+      Durability Policy: Volatile
+      Reliability Policy: Reliable
+      History Policy: Keep Last
+    Image Rendering: background
+    Overlay Alpha: 0.0
+    Zoom Factor: 2.4
+    Far Plane Distance: 100.0
+    Visibility:
+      World axes: false
+      OMY1 base axes: false
+      OMY2 base axes: false
+      OMY1 EE axes: true
+      OMY2 EE axes: true
+      Movable camera: false
+      Camera axes: false
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: world
+    Frame Rate: 30
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 2.7
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: 0
+        Y: -0.2
+        Z: 0.3
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05000000074505806
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Pitch: 0.25
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz)
+      Yaw: 1.5707963267948966
+    Saved: null
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 900
+  Hide Left Dock: false
+  Hide Right Dock: true
+  Width: 960
+  X: 960
+  Y: 40

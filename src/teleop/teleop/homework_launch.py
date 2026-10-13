@@ -43,7 +43,7 @@ def homework_launch(dual=False):
             package='teleop', executable='master_gui', namespace=master,
             condition=IfCondition(LaunchConfiguration('use_omni_gui')),
             parameters=[{'robot_description': master_xml, 'rate': 50,
-                         'show_camera_controls': dual and index == 0,
+                         'show_camera_controls': dual and index == 1,
                          'position_scale': scale}],
             remappings=[('clutch', clutch), ('status', f'{control}/status'),
                         ('reanchor', f'{control}/reanchor'),
@@ -53,6 +53,7 @@ def homework_launch(dual=False):
             package='teleop', executable='cartesian_teleop', name=f'cartesian_teleop{suffix}',
             output='screen',
             parameters=[{'position_scale': scale, 'camera_enabled': dual,
+                         'camera_master': dual and index == 1,
                          'orientation_mode': LaunchConfiguration('orientation_mode')}],
             remappings=[('/omni/joint_states', f'/{master}/joint_states'),
                         ('/omni/robot_description', f'/{master}/robot_description'),
@@ -73,7 +74,24 @@ def homework_launch(dual=False):
                 arguments=['--x', str(x), '--y', str(y), '--z', '0',
                            '--frame-id', 'world', '--child-frame-id', child]))
     if dual:
-        actions.append(Node(package='teleop', executable='camera_control', output='screen'))
+        actions.extend([
+            DeclareLaunchArgument('camera_view', default_value=LaunchConfiguration('rviz'),
+                                  description='Open the virtual camera RViz window'),
+            Node(package='teleop', executable='camera_control', output='screen',
+                 parameters=[{'initial_position': [0.0, 0.0, 3.0],
+                              'initial_rpy': [3.141592653589793, 0.0, 0.0]}]),
+            # Optical camera: +Z forward, +X right, +Y down. RViz's frame
+            # view uses +X forward, +Y left, +Z up instead.
+            Node(package='tf2_ros', executable='static_transform_publisher',
+                 name='camera_view_axes',
+                 arguments=['--qx', '0.5', '--qy', '-0.5', '--qz', '0.5', '--qw', '0.5',
+                            '--frame-id', 'teleop_camera',
+                            '--child-frame-id', 'teleop_camera_view']),
+            Node(package='rviz2', executable='rviz2', name='virtual_camera_view',
+                 output='screen', condition=IfCondition(LaunchConfiguration('camera_view')),
+                 arguments=['-d', PathJoinSubstitution([
+                     FindPackageShare('teleop'), 'rviz', 'camera_view.rviz'])]),
+        ])
     actions.append(Node(
         package='rviz2', executable='rviz2', output='screen',
         condition=IfCondition(LaunchConfiguration('rviz')),

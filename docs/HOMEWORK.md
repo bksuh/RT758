@@ -66,20 +66,55 @@ ros2 launch teleop hw5.launch.py
 기준점을 계속 초기화하지 않습니다. Scale, re-index, gripper, status는
 각각 `/teleop1/...`, `/teleop2/...`로 독립되어 있습니다.
 
-첫 번째 마스터 GUI에 카메라 조작부가 있습니다.
+두 번째 마스터 GUI(Omni2)에 카메라 클러치가 있습니다.
 
-1. `Camera clutch OFF` 버튼을 눌러 ON으로 전환합니다.
-2. X/Y/Z ±는 현재 카메라 축 기준 2 cm, Roll/Pitch/Yaw ±는 5도씩 이동합니다.
-3. RViz의 노란 카메라 모양과 축이 움직이고 OMY는 그대로 있어야 합니다.
-4. 이후 마스터를 움직이면 새 카메라 방향으로 변환된 움직임을 따릅니다.
-5. Camera clutch를 OFF로 바꾸면 이후 camera delta 입력을 무시합니다.
+HW5는 전체 장면과 **가상 카메라 시점**을 별도의 RViz 창으로 엽니다.
+카메라는 `(0, 0, 3.0)` m에서 아래를 바라보며 시작합니다.
+카메라 축은 +Z가 시선 방향, +X가 화면 오른쪽, +Y가 화면 아래쪽입니다.
+카메라 창은 위치와 회전을 모두 추종하며 마우스 조작은 잠겨 있습니다.
+전체 장면 창의 orbit 조작은 기존처럼 사용할 수 있습니다.
+이 기능은 RViz 장면을 렌더링하는 뷰이며 `sensor_msgs/Image` 토픽이나
+Gazebo 센서 영상은 생성하지 않습니다.
+
+```bash
+# 전체 장면만 표시
+ros2 launch teleop hw5.launch.py camera_view:=false
+# 카메라 시점만 표시
+ros2 launch teleop hw5.launch.py rviz:=false camera_view:=true
+# 두 RViz 창 모두 끄기
+ros2 launch teleop hw5.launch.py rviz:=false
+```
+
+`camera_view`의 기본값은 `rviz`를 따릅니다. 카메라 창의 fixed frame은
+`teleop_camera_view`이며, optical 축을 RViz의 +X 전방/+Z 위쪽 축으로
+변환하는 고정 TF입니다. 장면을 이 좌표계로 변환하므로 카메라의 회전도
+영상에 반영됩니다. Grid는 `world`에 고정됩니다.
+
+1. Omni2 GUI의 `Camera clutch OFF` 버튼을 눌러 ON으로 전환합니다.
+2. Omni2의 위치와 방향을 바꾸면 가상 카메라가 따라갑니다. GUI에서는 Omni2 관절
+   슬라이더로 입력하고, 외부 장치는 `/omni2/joint_states`를 발행합니다.
+3. 카메라 클러치가 ON인 동안 OMY2와 그리퍼는 정지합니다. Robot clutch가 OFF여도
+   카메라 조작은 가능합니다. Omni1은 기존 robot clutch 규칙을 따릅니다.
+4. Camera clutch를 OFF로 바꾸면 카메라를 유지하고 Omni2가 OMY2 제어로 복귀합니다.
+   전환 시 현재 위치를 기준으로 재색인하므로 로봇이나 카메라가 튀지 않습니다.
+5. Omni2의 Motion scale은 카메라 평행이동에도 적용됩니다. 회전은 1:1입니다.
+   카메라 제어 중 Re-index, scale 변경, 잘못된 입력 또는 통신 끊김 후 복구도
+   현재 카메라 위치에서 다시 시작합니다.
+
+카메라 입력은 클러치를 켠 시점의 카메라 축을 기준으로 매핑합니다.
+Omni2의 기준 자세를 `(p0, R0)`, 현재 자세를 `(p, R)`라 하면,
+`C0_T_C = Frame(R * R0^-1, scale * (p - p0))`입니다.
+클러치를 켜고 첫 유효 샘플에서 기준을 잡으며 반복 ON 입력은 기준을 바꾸지 않습니다.
+카메라가 회전해도 같은 engagement 동안 입력 기준축은 유지됩니다.
+이 매핑을 연속 delta로 변환하여 기존 `/camera/delta_pose` 경로에 전달합니다.
+수동 step 버튼은 제거했으며 외부 delta 토픽 입력은 계속 지원합니다.
 
 카메라는 `W_T_C_next = W_T_C * C_delta_T`로 누적합니다. 위치 이동량은
 현재 카메라 회전으로 slave 좌표에 변환합니다. 카메라 평행이동은
 마스터 변위의 방향을 바꾸지 않습니다. 카메라 회전이 변경되면 현재 master/slave
 자세로 재색인하여 카메라 이동만으로 slave가 움직이지 않게 합니다.
 RViz 마우스 orbit은 관찰 화면 조작이며 `/camera/pose`를 변경하지 않습니다.
-과제의 가상 카메라 조작은 위 GUI 버튼 또는 ROS delta 토픽을 사용합니다.
+과제의 가상 카메라 조작은 Omni2 입력 또는 ROS delta 토픽을 사용합니다.
 
 마스터 관절 이름은 `waist, shoulder, elbow, yaw, pitch, roll`이며 메시지의
 name 필드로 순서를 맞춥니다. TF에는 `omni1/`, `omni2/`, `omy1/`, `omy2/`
@@ -128,5 +163,5 @@ RUN_ROS_INTEGRATION=1 QT_QPA_PLATFORM=offscreen \
 
 검사항목: 기본 launch의 제어 노드 존재, 반복 클러치 입력, 실제 Cartesian 추종,
 절대 방향 매핑, OFF 유지/ON 무점프 재개, scale/camera 변경 시 무이동,
-경계 복귀, 잘못된 입력/통신 끊김, camera delta 우측 곱, GUI 버튼 및 슬라이더,
+경계 복귀, 잘못된 입력/통신 끊김, camera delta 우측 곱, Omni2 카메라/로봇 전환 및 무점프 복귀, GUI 버튼 및 슬라이더,
 HW4/HW5 launch를 통한 ROS 입출력, 두 팔의 독립성, slave publisher 단일성.

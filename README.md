@@ -19,10 +19,32 @@ so no `ros2_control` stack or physical hardware is required.
 
 ---
 
+## Midterm (revised evaluation)
+
+```bash
+ros2 launch teleop midterm.launch.py play_bag:=true
+```
+
+Uses `ros_bag/midterm_bag`, publishes `/OMY1/joint_states`, `/OMY2/joint_states`,
+and clutch-relative `/camera/delta_cmd`. Opens Omni and OMY RViz windows with
+moving master grippers, a virtual-camera panel, and read-only clutch ON/OFF indicators.
+The camera is generated from Omni2 + camera clutch by default; `camera_source:=pose`
+selects recorded reference replay for comparison.
+Robot translation remains 1.2. Absolute orientation has its own tool-frame
+alignment and uses camera rotation relative to the initial view. The full bag
+passes inter-arm visual-mesh clearance checks with separation OFF; conservative
+workspace separation remains opt-in (`robot_separation:=true`). Exact reference
+trajectory equivalence remains unverified with the available Omni model.
+[실행 방법, 평가 항목별 구현, 모델 차이와 검증](docs/MIDTERM.md)
+
 ## HW4 / HW5
 
 - `ros2 launch teleop hw4.launch.py`: one Omni/OMY pair, Cartesian mapping and clutch GUI.
-- `ros2 launch teleop hw5.launch.py`: two pairs with camera-aware mapping and camera controls.
+- `ros2 launch teleop hw5.launch.py`: two pairs with camera-aware mapping, camera controls,
+  and a second RViz window showing the virtual camera's view.
+- Enable **Camera clutch** in the Omni2 GUI, then move/rotate Omni2
+  to control the camera while OMY2 holds. Release it to control OMY2 again. The camera starts above the robots,
+  looking down. Use `camera_view:=false` to hide its window.
 - [실행 방법, 클러치 버튼, HW5 요구사항과 검증](docs/HOMEWORK.md)
 
 ## Quick reference

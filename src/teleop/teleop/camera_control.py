@@ -15,8 +15,8 @@ from visualization_msgs.msg import Marker
 class CameraControl(Node):
     """Apply W_T_C_next = W_T_C * C_delta_T only when camera clutch is ON."""
 
-    def __init__(self):
-        super().__init__('camera_control')
+    def __init__(self, **kwargs):
+        super().__init__('camera_control', **kwargs)
         self.declare_parameter('initial_position', [0.0, 0.0, 1.0])
         self.declare_parameter('initial_rpy', [0.0, 0.0, 0.0])
         self.declare_parameter('clutch_engaged', False)
@@ -29,7 +29,8 @@ class CameraControl(Node):
         self.pose_pub = self.create_publisher(PoseStamped, '/camera/pose', LATCHED)
         self.marker_pub = self.create_publisher(Marker, '/camera/marker', LATCHED)
         self.tf = TransformBroadcaster(self)
-        self.create_subscription(Transform, '/camera/delta_pose', self._on_delta, 10)
+        self.delta_subscription = self.create_subscription(
+            Transform, '/camera/delta_pose', self._on_delta, 10)
         self.create_subscription(Bool, '/clutch/camera', self._on_clutch, 10)
         self.create_timer(0.05, self._publish)
 

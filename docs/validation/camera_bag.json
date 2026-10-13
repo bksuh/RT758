@@ -1,0 +1,35 @@
+{
+  "bag": "ros_bag/midterm_bag",
+  "master_samples": 78390,
+  "invalid_master_samples": 0,
+  "camera_clutch_intervals": 15,
+  "alignment": "recording order; latest prediction; no reference resets or fitting",
+  "all": {
+    "samples": 19377,
+    "position_rmse_m": 0.006115726420541078,
+    "position_max_m": 0.00971708780847533,
+    "rotation_rmse_deg": 0.4628777156877894,
+    "rotation_max_deg": 0.8773096651284333
+  },
+  "before_100_seconds": {
+    "samples": 11613,
+    "position_rmse_m": 0.006973769697509822,
+    "position_max_m": 0.00799974532511317,
+    "rotation_rmse_deg": 0.30261435911711226,
+    "rotation_max_deg": 0.5897930456038689
+  },
+  "from_100_seconds": {
+    "samples": 7764,
+    "position_rmse_m": 0.004539032499474997,
+    "position_max_m": 0.00971708780847533,
+    "rotation_rmse_deg": 0.6306780754726349,
+    "rotation_max_deg": 0.8773096651284333
+  },
+  "date": "2026-10-13",
+  "previous_100hz_mapping": {
+    "position_rmse_m": 0.13319811499803835,
+    "position_max_m": 0.24999473389304486,
+    "rotation_rmse_deg": 37.58688524502826,
+    "rotation_max_deg": 119.03745973989818
+  }
+}

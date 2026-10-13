@@ -96,6 +96,26 @@ def test_homework_launch_data_flow(dual, tmp_path):
             assert camera_poses[-1].pose == before.pose, 'Camera clutch OFF ignored'
             camera_clutch.publish(Bool(data=True))
             pump()
+            assert camera_poses[-1].pose == before.pose, 'Camera engagement jumped'
+            q[1][0] += 0.01
+            q[1][5] += 0.02
+            wait_for(lambda: camera_poses[-1].pose != before.pose)
+            pump()
+            assert received == held, 'Omni2 camera motion moved a slave'
+            moved = camera_poses[-1].pose
+            assert moved.position != before.pose.position
+            assert moved.orientation != before.pose.orientation
+            camera_clutch.publish(Bool(data=False))
+            pump()
+            assert received == held, 'Camera release jumped the slave'
+            q[1][0] += 0.005
+            wait_for(lambda: received[1] != held[1])
+            assert camera_poses[-1].pose == moved, 'Camera moved while clutch OFF'
+            pump()
+            held = {arm: list(values) for arm, values in received.items()}
+            before = camera_poses[-1]
+            camera_clutch.publish(Bool(data=True))
+            pump()
             camera_delta.publish(delta)
             wait_for(lambda: camera_poses[-1].pose != before.pose)
             pump()

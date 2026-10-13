@@ -1,0 +1,286 @@
+{
+  "configuration": {
+    "position_scale": 1.2,
+    "publish_rate": 100.0,
+    "max_joint_step": 0.048,
+    "rate_limited_tracking": true,
+    "max_ik_branch_step": 0.5,
+    "ik_rotation_weight": 0.3,
+    "max_position_step": 0.004,
+    "max_rotation_step": 0.03,
+    "reindex_orientation": false,
+    "orientation_mode": "absolute",
+    "orientation_alignment_rpy": [
+      2.6828250878053477,
+      -0.0,
+      3.141592653589793
+    ],
+    "orientation_offset_rpy": [
+      0.0,
+      3.141592653589793,
+      0.0
+    ],
+    "source_joint_signs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      -1.0
+    ],
+    "source_tip_offset": [
+      0.0,
+      -0.0525,
+      0.0
+    ],
+    "source_limit_tolerance": 0.01,
+    "camera_enabled": true,
+    "hold_on_camera_clutch": true,
+    "clutch_engaged": false,
+    "master_to_camera_rpy": [
+      1.5707963267948966,
+      0.0,
+      0.0
+    ]
+  },
+  "robot_separation_default": false,
+  "offline_full_bag": [
+    {
+      "camera_source": "pose",
+      "separation_enabled": false,
+      "minimum_ee_distance_m": 0.1146665685714451,
+      "minimum_ee_x_gap_m": 0.10237893605550258,
+      "minimum_visual_mesh_clearance_m": 0.03751908615231514,
+      "visual_mesh_samples": 15730,
+      "minimum_guard_clearance_m": [
+        null,
+        null
+      ],
+      "messages": {
+        "/camera/pose_cmd": 19377,
+        "/omni1/gripper/joint_states": 78521,
+        "/clutch/camera": 78494,
+        "/clutch/robot": 78469,
+        "/omni1/joint_states": 78442,
+        "/omni2/gripper/joint_states": 78417,
+        "/omni2/joint_states": 78390,
+        "/virtual_camera/camera_info": 4702
+      },
+      "moving_ticks": [
+        6804,
+        6803
+      ],
+      "max_joint_step_rad": [
+        0.04800000000000004,
+        0.04800000000000004
+      ],
+      "gripper_ranges": [
+        [
+          0.0,
+          1.13514578304
+        ],
+        [
+          0.0,
+          1.0727127649728
+        ]
+      ],
+      "camera_deltas_checked": 23265,
+      "status_ticks": [
+        {
+          "waiting for robot descriptions / master input": 30,
+          "clutch OFF: holding slave": 5009,
+          "tracking": 6817,
+          "camera control: holding OMY": 3874
+        },
+        {
+          "waiting for robot descriptions / master input": 41,
+          "clutch OFF: holding slave": 4998,
+          "tracking": 6817,
+          "camera control: holding OMY": 3874
+        }
+      ]
+    },
+    {
+      "camera_source": "master",
+      "separation_enabled": false,
+      "minimum_ee_distance_m": 0.11448340153524085,
+      "minimum_ee_x_gap_m": 0.10283391762176114,
+      "minimum_visual_mesh_clearance_m": 0.03662729263305664,
+      "visual_mesh_samples": 15730,
+      "minimum_guard_clearance_m": [
+        null,
+        null
+      ],
+      "messages": {
+        "/camera/pose_cmd": 19377,
+        "/omni1/gripper/joint_states": 78521,
+        "/clutch/camera": 78494,
+        "/clutch/robot": 78469,
+        "/omni1/joint_states": 78442,
+        "/omni2/gripper/joint_states": 78417,
+        "/omni2/joint_states": 78390,
+        "/virtual_camera/camera_info": 4702
+      },
+      "moving_ticks": [
+        6804,
+        6803
+      ],
+      "max_joint_step_rad": [
+        0.04800000000000004,
+        0.04800000000000004
+      ],
+      "gripper_ranges": [
+        [
+          0.0,
+          1.13514578304
+        ],
+        [
+          0.0,
+          1.0727127649728
+        ]
+      ],
+      "camera_deltas_checked": 23265,
+      "status_ticks": [
+        {
+          "waiting for robot descriptions / master input": 30,
+          "clutch OFF: holding slave": 5009,
+          "tracking": 6817,
+          "camera control: holding OMY": 3874
+        },
+        {
+          "waiting for robot descriptions / master input": 41,
+          "clutch OFF: holding slave": 4998,
+          "tracking": 6817,
+          "camera control: holding OMY": 3874
+        }
+      ]
+    },
+    {
+      "camera_source": "master",
+      "separation_enabled": true,
+      "minimum_ee_distance_m": 0.2249009236586716,
+      "minimum_ee_x_gap_m": 0.2146029088238146,
+      "minimum_visual_mesh_clearance_m": 0.13413791358470917,
+      "visual_mesh_samples": 15730,
+      "minimum_guard_clearance_m": [
+        2.9506278514945805e-07,
+        2.2768741669842996e-08
+      ],
+      "messages": {
+        "/camera/pose_cmd": 19377,
+        "/omni1/gripper/joint_states": 78521,
+        "/clutch/camera": 78494,
+        "/clutch/robot": 78469,
+        "/omni1/joint_states": 78442,
+        "/omni2/gripper/joint_states": 78417,
+        "/omni2/joint_states": 78390,
+        "/virtual_camera/camera_info": 4702
+      },
+      "moving_ticks": [
+        5638,
+        6199
+      ],
+      "max_joint_step_rad": [
+        0.04800000000000004,
+        0.04800000000000004
+      ],
+      "gripper_ranges": [
+        [
+          0.0,
+          1.13514578304
+        ],
+        [
+          0.0,
+          1.0727127649728
+        ]
+      ],
+      "camera_deltas_checked": 23265,
+      "status_ticks": [
+        {
+          "waiting for robot descriptions / master input": 30,
+          "clutch OFF: holding slave": 5009,
+          "tracking": 5597,
+          "workspace / IK boundary: re-indexed for recovery": 1220,
+          "camera control: holding OMY": 3874
+        },
+        {
+          "waiting for robot descriptions / master input": 41,
+          "clutch OFF: holding slave": 4998,
+          "tracking": 6193,
+          "workspace / IK boundary: re-indexed for recovery": 624,
+          "camera control: holding OMY": 3874
+        }
+      ]
+    }
+  ],
+  "live_rviz_full_bag": {
+    "matched_joint_samples": 15663,
+    "minimum_ee_distance_m": 0.11448340144565658,
+    "minimum_ee_x_gap_m": 0.1028339175497876,
+    "minimum_visual_mesh_clearance_m": 0.03662729263305664,
+    "visual_mesh_minimum": [
+      140.96009182929993,
+      0.03662729263305664,
+      "rh_p12_rn_r2",
+      "rh_p12_rn_l2"
+    ],
+    "penetrating_samples": 0,
+    "camera_matches": 783,
+    "camera_position_rmse_mm": 6.122941636134954,
+    "camera_rotation_rmse_deg": 0.4645406688985952,
+    "runtime": "Completed full playback and final screenshot. OMY RViz aborted during SIGINT cleanup in Xvfb after playback; robot/camera nodes exited cleanly."
+  },
+  "previous_unguarded_replay": {
+    "configuration": {
+      "position_scale": 1.2,
+      "publish_rate": 100.0,
+      "max_joint_step": 0.048,
+      "rate_limited_tracking": true,
+      "max_ik_branch_step": 0.5,
+      "ik_rotation_weight": 0.3,
+      "max_position_step": 0.004,
+      "max_rotation_step": 0.03,
+      "reindex_orientation": false,
+      "orientation_mode": "absolute",
+      "source_joint_signs": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        -1.0
+      ],
+      "source_tip_offset": [
+        0.0,
+        -0.0525,
+        0.0
+      ],
+      "source_limit_tolerance": 0.01,
+      "camera_enabled": true,
+      "hold_on_camera_clutch": true,
+      "clutch_engaged": false,
+      "master_to_camera_rpy": [
+        1.5707963267948966,
+        0.0,
+        0.0
+      ]
+    },
+    "visual_mesh_diagnostic": {
+      "method": "Bullet GJK/EPA on convex hulls of URDF visual meshes; sampled every ten command ticks, not a swept/continuous test",
+      "samples": 1550,
+      "minimum": [
+        18.330090761184692,
+        -0.09484793990850449,
+        "link5",
+        "link5"
+      ],
+      "penetrating_samples": 769
+    }
+  },
+  "method": "Bullet GJK/EPA on convex envelopes of URDF visual meshes, with actual gripper/mimic joints; independent URDF transform tree. Offline every 100 Hz tick; live nearest joint-message stamps within 12 ms. Not a swept or self-collision test.",
+  "remaining_limitations": [
+    "Reference-video numerical trajectory equivalence is not established; repo Omni joint/control-point calibration remains approximate.",
+    "Positive clearance is validated for sampled poses of this bag, not arbitrary inputs or continuous hardware motion.",
+    "Opt-in separation uses conservative collision-shape bounds and is not a general collision planner."
+  ]
+}

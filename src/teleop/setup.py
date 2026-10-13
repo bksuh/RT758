@@ -33,6 +33,10 @@ setup(
             'control_ui = teleop.control_ui:main',
             'master_gui = teleop.master_gui:main',
             'camera_control = teleop.camera_control:main',
+            'midterm_inputs = teleop.midterm_inputs:main',
+            'midterm_camera = teleop.midterm_camera:main',
+            'clutch_status = teleop.clutch_status:main',
+            'compare_camera_bag = teleop.compare_camera_bag:main',
         ],
     },
 )

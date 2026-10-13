@@ -1,12 +1,9 @@
 """Standard joint-state publisher sliders with clutch and HW5 camera controls."""
-import math
 import signal
 import sys
 
-from geometry_msgs.msg import Transform
 from joint_state_publisher.joint_state_publisher import JointStatePublisher
 from joint_state_publisher_gui.joint_state_publisher_gui import JointStatePublisherGui
-import PyKDL as kdl
 from python_qt_binding.QtCore import QTimer
 from python_qt_binding.QtWidgets import (
     QApplication, QDoubleSpinBox, QHBoxLayout, QLabel, QPushButton,
@@ -75,7 +72,8 @@ class MasterGui(JointStatePublisherGui):
             'background: #238636; color: white; padding: 10px;' if msg.data
             else 'background: #a65f00; color: white; padding: 10px;')
         if hasattr(self, 'gripper'):
-            self.gripper.setEnabled(msg.data)
+            self.gripper.setEnabled(msg.data and not (hasattr(self, 'camera_button') and
+                                                      self.camera_button.isChecked()))
 
     def _toggle_clutch(self, enabled):
         msg = Bool(data=enabled)
@@ -83,7 +81,6 @@ class MasterGui(JointStatePublisherGui):
         self.clutch_pub.publish(msg)
 
     def _add_camera_controls(self):
-        self.camera_pub = self.jsp.create_publisher(Transform, '/camera/delta_pose', 10)
         self.camera_clutch_pub = self.jsp.create_publisher(Bool, '/clutch/camera', 10)
         self.camera_button = QPushButton('Camera clutch OFF')
         self.camera_button.setCheckable(True)
@@ -91,32 +88,16 @@ class MasterGui(JointStatePublisherGui):
             lambda on: self.camera_clutch_pub.publish(Bool(data=on)))
         self.jsp.create_subscription(Bool, '/clutch/camera', self._camera_clutch_state, 10)
         self.main_layout.addWidget(self.camera_button)
-        self.main_layout.addWidget(QLabel('Camera-local steps: 2 cm / 5 degrees'))
-        for rotation, labels in [(False, ('X', 'Y', 'Z')), (True, ('Roll', 'Pitch', 'Yaw'))]:
-            row = QHBoxLayout()
-            for axis, label in enumerate(labels):
-                for sign in (-1, 1):
-                    button = QPushButton(f'{label} {"+" if sign > 0 else "-"}')
-                    button.clicked.connect(
-                        lambda _, a=axis, s=sign, r=rotation: self._camera_step(a, s, r))
-                    row.addWidget(button)
-            self.main_layout.addLayout(row)
+        hint = QLabel('Camera clutch ON: move Omni2 to move/rotate the camera; OMY2 holds. '
+                      'OFF: Omni2 controls OMY2 using the robot clutch.')
+        hint.setWordWrap(True)
+        self.main_layout.addWidget(hint)
 
     def _camera_clutch_state(self, msg):
         self.camera_button.setChecked(msg.data)
-        self.camera_button.setText('Camera clutch ON' if msg.data else 'Camera clutch OFF')
-
-    def _camera_step(self, axis, sign, rotation):
-        delta = Transform()
-        delta.rotation.w = 1.0
-        if rotation:
-            angles = [0.0, 0.0, 0.0]
-            angles[axis] = sign * math.radians(5)
-            q = kdl.Rotation.RPY(*angles).GetQuaternion()
-            delta.rotation.x, delta.rotation.y, delta.rotation.z, delta.rotation.w = q
-        else:
-            setattr(delta.translation, ('x', 'y', 'z')[axis], sign * 0.02)
-        self.camera_pub.publish(delta)
+        self.camera_button.setText('Camera clutch ON - Omni2 controls camera' if msg.data
+                                   else 'Camera clutch OFF - Omni2 controls OMY2')
+        self.gripper.setEnabled(self.clutch_button.isChecked() and not msg.data)
 
 
 def main(args=None):
