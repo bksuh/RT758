@@ -1,0 +1,168 @@
+{
+  "source": "runs/serial_20_summary.json",
+  "seed_count": 20,
+  "official_successful_pairs": 26,
+  "official_success_with_interface_error_gt_5deg": [
+    {
+      "seed": 6,
+      "shape": "keyed",
+      "interface_rotation_deg": 9.27554917991875
+    },
+    {
+      "seed": 12,
+      "shape": "d_flat",
+      "interface_rotation_deg": 10.039910716303693
+    },
+    {
+      "seed": 23,
+      "shape": "d_flat",
+      "interface_rotation_deg": 17.568257953411216
+    }
+  ],
+  "official_success_interface_error_median_deg": 0.047348044486903614,
+  "official_success_interface_error_max_deg": 17.568257953411216,
+  "ordinary_confident_pick_plans": 91,
+  "ordinary_pick_axis_error_over_15deg": 5,
+  "rows": [
+    {
+      "seed": 1,
+      "ordinary_confident_pick_plans": 5,
+      "axis_error_over_15deg": 0,
+      "interface_error_over_15deg": 0,
+      "raw_body_error_over_15deg": 2
+    },
+    {
+      "seed": 2,
+      "ordinary_confident_pick_plans": 4,
+      "axis_error_over_15deg": 0,
+      "interface_error_over_15deg": 0,
+      "raw_body_error_over_15deg": 1
+    },
+    {
+      "seed": 3,
+      "ordinary_confident_pick_plans": 7,
+      "axis_error_over_15deg": 2,
+      "interface_error_over_15deg": 2,
+      "raw_body_error_over_15deg": 3
+    },
+    {
+      "seed": 4,
+      "ordinary_confident_pick_plans": 5,
+      "axis_error_over_15deg": 0,
+      "interface_error_over_15deg": 3,
+      "raw_body_error_over_15deg": 4
+    },
+    {
+      "seed": 5,
+      "ordinary_confident_pick_plans": 5,
+      "axis_error_over_15deg": 0,
+      "interface_error_over_15deg": 0,
+      "raw_body_error_over_15deg": 1
+    },
+    {
+      "seed": 6,
+      "ordinary_confident_pick_plans": 3,
+      "axis_error_over_15deg": 0,
+      "interface_error_over_15deg": 0,
+      "raw_body_error_over_15deg": 1
+    },
+    {
+      "seed": 7,
+      "ordinary_confident_pick_plans": 4,
+      "axis_error_over_15deg": 0,
+      "interface_error_over_15deg": 1,
+      "raw_body_error_over_15deg": 3
+    },
+    {
+      "seed": 8,
+      "ordinary_confident_pick_plans": 2,
+      "axis_error_over_15deg": 0,
+      "interface_error_over_15deg": 0,
+      "raw_body_error_over_15deg": 1
+    },
+    {
+      "seed": 9,
+      "ordinary_confident_pick_plans": 4,
+      "axis_error_over_15deg": 0,
+      "interface_error_over_15deg": 0,
+      "raw_body_error_over_15deg": 1
+    },
+    {
+      "seed": 10,
+      "ordinary_confident_pick_plans": 6,
+      "axis_error_over_15deg": 0,
+      "interface_error_over_15deg": 0,
+      "raw_body_error_over_15deg": 2
+    },
+    {
+      "seed": 11,
+      "ordinary_confident_pick_plans": 6,
+      "axis_error_over_15deg": 2,
+      "interface_error_over_15deg": 2,
+      "raw_body_error_over_15deg": 5
+    },
+    {
+      "seed": 12,
+      "ordinary_confident_pick_plans": 4,
+      "axis_error_over_15deg": 0,
+      "interface_error_over_15deg": 0,
+      "raw_body_error_over_15deg": 0
+    },
+    {
+      "seed": 13,
+      "ordinary_confident_pick_plans": 4,
+      "axis_error_over_15deg": 1,
+      "interface_error_over_15deg": 1,
+      "raw_body_error_over_15deg": 1
+    },
+    {
+      "seed": 14,
+      "ordinary_confident_pick_plans": 6,
+      "axis_error_over_15deg": 0,
+      "interface_error_over_15deg": 0,
+      "raw_body_error_over_15deg": 0
+    },
+    {
+      "seed": 15,
+      "ordinary_confident_pick_plans": 9,
+      "axis_error_over_15deg": 0,
+      "interface_error_over_15deg": 0,
+      "raw_body_error_over_15deg": 8
+    },
+    {
+      "seed": 16,
+      "ordinary_confident_pick_plans": 2,
+      "axis_error_over_15deg": 0,
+      "interface_error_over_15deg": 0,
+      "raw_body_error_over_15deg": 0
+    },
+    {
+      "seed": 17,
+      "ordinary_confident_pick_plans": 3,
+      "axis_error_over_15deg": 0,
+      "interface_error_over_15deg": 1,
+      "raw_body_error_over_15deg": 1
+    },
+    {
+      "seed": 18,
+      "ordinary_confident_pick_plans": 5,
+      "axis_error_over_15deg": 0,
+      "interface_error_over_15deg": 0,
+      "raw_body_error_over_15deg": 2
+    },
+    {
+      "seed": 19,
+      "ordinary_confident_pick_plans": 3,
+      "axis_error_over_15deg": 0,
+      "interface_error_over_15deg": 0,
+      "raw_body_error_over_15deg": 3
+    },
+    {
+      "seed": 23,
+      "ordinary_confident_pick_plans": 4,
+      "axis_error_over_15deg": 0,
+      "interface_error_over_15deg": 0,
+      "raw_body_error_over_15deg": 0
+    }
+  ]
+}

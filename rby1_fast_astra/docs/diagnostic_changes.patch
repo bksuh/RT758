@@ -1,0 +1,436 @@
+--- a/tests/test_pose_metrics.py
++++ b/tests/test_pose_metrics.py
+@@ -0,0 +1,65 @@
++from pathlib import Path
++import sys
++import unittest
++
++import numpy as np
++from scipy.spatial.transform import Rotation
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
++from pose_metrics import pose_errors
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'sim'))
++from mating import peg_target_pose
++
++
++class InterfaceSymmetryTests(unittest.TestCase):
++    @staticmethod
++    def pose(rotation):
++        out = np.eye(4)
++        out[:3, :3] = rotation
++        return out
++
++    def test_equivalent_twists_preserve_body_error(self):
++        # Use a tilted world frame: symmetry belongs to the LOCAL mating axis.
++        world = Rotation.from_euler('xyz', [22, -31, 17], degrees=True).as_matrix()
++        truth = self.pose(world)
++        for shape, angles in [('round', [-179, -73, 11, 91, 169]),
++                              ('square', [-180, -90, 90, 180, 270])]:
++            for angle in angles:
++                with self.subTest(shape=shape, angle=angle):
++                    estimate = self.pose(world @ Rotation.from_euler('z', angle, degrees=True).as_matrix())
++                    errors = pose_errors(estimate, truth, shape)
++                    self.assertAlmostEqual(errors['interface_rotation_deg'], 0., delta=2e-6)
++                    self.assertGreater(errors['rotation_deg'], 1.)
++        diagonal = self.pose(world @ Rotation.from_euler('z', 45, degrees=True).as_matrix())
++        self.assertAlmostEqual(pose_errors(diagonal, truth, 'square')['interface_rotation_deg'], 45.)
++
++    def test_symmetry_does_not_hide_lean_or_upside_down(self):
++        for shape in ('round', 'square'):
++            for tilt in (8., 180.):
++                estimate = self.pose(Rotation.from_euler('x', tilt, degrees=True).as_matrix()
++                                     @ Rotation.from_euler('z', 90, degrees=True).as_matrix())
++                result = pose_errors(estimate, np.eye(4), shape)
++                self.assertAlmostEqual(result['axis_deg'], tilt)
++                self.assertAlmostEqual(result['interface_rotation_deg'], tilt)
++
++    def test_asymmetric_parts_and_tcp_keep_full_orientation(self):
++        estimate = self.pose(Rotation.from_euler('z', 90, degrees=True).as_matrix())
++        for shape in ('d_flat', 'keyed', 'dual'):
++            self.assertAlmostEqual(pose_errors(estimate, np.eye(4), shape)['interface_rotation_deg'], 90.)
++        tcp = pose_errors(estimate, np.eye(4))
++        self.assertNotIn('interface_rotation_deg', tcp)
++        self.assertAlmostEqual(tcp['rotation_deg'], 90.)
++
++    def test_actual_mating_target_accepts_only_interface_equivalent_twists(self):
++        socket = self.pose(Rotation.from_euler('xyz', [8, -3, 27], degrees=True).as_matrix())
++        for shape, angles in [('round', [-149., 13.7, 45., 98.2, 271.]),
++                              ('square', [0., 90., 180., 270.])]:
++            for angle in angles:
++                peg = peg_target_pose(socket, shape, twist_rad=np.deg2rad(angle))
++                self.assertAlmostEqual(float(peg[:3, 2] @ socket[:3, 2]), -1.)
++        with self.assertRaises(ValueError):
++            peg_target_pose(socket, 'square', twist_rad=np.deg2rad(45.))
++
++
++if __name__ == '__main__':
++    unittest.main()
+--- a/tools/analyze_gt.py
++++ b/tools/analyze_gt.py
+@@ -13,10 +13,12 @@
+ import numpy as np
+ from scipy.optimize import linear_sum_assignment
+ from scipy.spatial.transform import Rotation, Slerp
++from pose_metrics import pose_errors as errors
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sim"))
+ from fast_assembly.kinematics import tcp_pose
+ from fast_assembly.grasp_library import contact_quality
++from mating import peg_target_pose
+ 
+ 
+ def pose(value):
+@@ -25,13 +27,6 @@
+     q = value['quat_wxyz']
+     T[:3, :3] = Rotation.from_quat([q[1], q[2], q[3], q[0]]).as_matrix()
+     return T
+-
+-
+-def errors(estimate, truth):
+-    a, b = np.asarray(estimate), np.asarray(truth)
+-    return dict(position_mm=float(np.linalg.norm(a[:3, 3] - b[:3, 3])*1000),
+-                rotation_deg=float(np.degrees(Rotation.from_matrix(a[:3, :3].T @ b[:3, :3]).magnitude())),
+-                axis_deg=float(np.degrees(np.arccos(np.clip(a[:3, 2] @ b[:3, 2], -1, 1)))))
+ 
+ 
+ def analyze(run):
+@@ -69,21 +64,22 @@
+                 for i, j in zip(rows, cols):
+                     d, n = detections[i], names[j]
+                     records.append(dict(base, part=n, detected_label=d['label'], detected_state=d['state'],
+-                                        label_correct=d['label']==n.rsplit('_', 1)[0], **errors(d['T'], parts[n])))
++                                        label_correct=d['label']==n.rsplit('_', 1)[0],
++                                        **errors(d['T'], parts[n], n.rsplit('_', 1)[0])))
+             continue
+         if e['event'] == 'pick_plan':
+             role = 'peg' if e['side'] == 'right' else 'socket'
+             n = min((n for n in parts if n.endswith('_'+role)),
+                     key=lambda n: np.linalg.norm(parts[n][:3, 3]-np.array(e['T_part'])[:3, 3]))
+             held[e['side']] = n
+-            err = errors(e['T_part'], parts[n])
++            err = errors(e['T_part'], parts[n], n.rsplit('_', 1)[0])
+             records.append(dict(base, part=n, association_confident=err['position_mm'] < 50, **err))
+         elif e['event'] in ('pick_closed', 'pick_lifted') and e['side'] in held:
+             n, side = held[e['side']], e['side']
+             real_tcp = tcp_pose(side, e['q'], truth['bias'])
+             local = np.linalg.inv(real_tcp) @ parts[n]
+             prediction = np.array(e['T_part']) if 'T_part' in e else np.array(e['T_tcp']) @ np.array(e['T_tcp_part'])
+-            row = dict(base, part=n, gap_mm=e['gap']*1000, **errors(prediction, parts[n]),
++            row = dict(base, part=n, gap_mm=e['gap']*1000, **errors(prediction, parts[n], n.rsplit('_', 1)[0]),
+                        tcp_error=errors(e['T_tcp'], real_tcp), true_T_tcp_part=local.tolist())
+             if side == 'right':
+                 row['contact'] = contact_quality(local)
+@@ -95,24 +91,38 @@
+         elif e['event'] in ('insert_start', 'insert_hover'):
+             name = e['shape']+'_peg'
+             prediction = np.array(e['T_tcp']) @ np.array(e['T_tcp_part'])
+-            records.append(dict(base, part=name, **errors(prediction, parts[name]),
+-                                socket_error=errors(e['T_socket'], parts[e['shape']+'_socket'])))
++            records.append(dict(base, part=name, **errors(prediction, parts[name], e['shape']),
++                                socket_error=errors(e['T_socket'], parts[e['shape']+'_socket'], e['shape'])))
+         elif e['event'] == 'pad_pose':
+             names = [n for n in parts if n.endswith('_'+e['role'])]
+             if e.get('shape'):
+                 names = [e['shape']+'_'+e['role']]
+             name = min(names, key=lambda n: np.linalg.norm(parts[n][:3,3]-np.array(e['T_part'])[:3,3]))
+-            records.append(dict(base, part=name, rest=e['rest'], **errors(e['T_part'], parts[name])))
+-    result = dict(seed=truth['seed'], score=truth['score'], score_deadline=truth.get('score_deadline'), events=records)
++            records.append(dict(base, part=name, rest=e['rest'],
++                                **errors(e['T_part'], parts[name], name.rsplit('_', 1)[0])))
++    deadline_mating = {}
++    if 'parts_deadline' in truth:
++        for shape, official in truth['pair_scores_deadline'].items():
++            socket = pose(truth['parts_deadline'][shape+'_socket'])
++            peg = pose(truth['parts_deadline'][shape+'_peg'])
++            nominal = peg_target_pose(socket, shape)
++            deadline_mating[shape] = dict(errors(peg, nominal, shape), official_success=official['success'])
++    result = dict(seed=truth['seed'], score=truth['score'], score_deadline=truth.get('score_deadline'),
++                  deadline_mating=deadline_mating,
++                  rotation_metric_notes={
++                      'rotation_deg': 'Full CAD-body rotation; retained for grasp and slip diagnosis.',
++                      'interface_rotation_deg': 'Minimum over CAD mating twists; round continuous, square90deg.',
++                      'axis_deg': 'Directed insertion-axis error; tilt and upside-down poses remain errors.',
++                  }, events=records)
+     (run / 'gt_audit.json').write_text(json.dumps(result, indent=2)+'\n')
+     print(f"{run.name}: {truth['score']}/5")
+     for r in records:
+         if r['event'] == 'scan':
+             continue
+-        extra = ''
++        extra = f" body_rot={r['rotation_deg']:.1f}deg interface_rot={r['interface_rotation_deg']:.1f}deg"
+         if 'contact' in r:
+             c = r['contact']
+-            extra = f" pad={c['area_mm2']:.0f}mm2 face={c['face_angle_deg']:.1f}deg"
++            extra += f" pad={c['area_mm2']:.0f}mm2 face={c['face_angle_deg']:.1f}deg"
+         if 'slip_since_close' in r:
+             s = r['slip_since_close']
+             extra += f" slip={s['position_mm']:.1f}mm/{s['axis_deg']:.1f}deg"
+--- a/tools/compare_benchmark_sets.py
++++ b/tools/compare_benchmark_sets.py
+@@ -0,0 +1,54 @@
++#!/usr/bin/env python3
++"""Compare complete, matched-seed aggregates without mixing different seed sets."""
++import argparse
++import json
++from pathlib import Path
++import statistics
++
++
++def main():
++    ap = argparse.ArgumentParser(description=__doc__)
++    ap.add_argument('before', type=Path)
++    ap.add_argument('after', type=Path)
++    ap.add_argument('--out', type=Path, required=True)
++    args = ap.parse_args()
++    before, after = (json.loads(p.read_text()) for p in (args.before, args.after))
++    if not before['complete'] or not after['complete']:
++        ap.error('both seed sets must be complete')
++    if set(before['requested_seeds']) != set(after['requested_seeds']):
++        ap.error('seed sets must match exactly')
++    if before['wall_limit_s'] != after['wall_limit_s']:
++        ap.error('time limits must match')
++    old = {r['seed']: r for r in before['rows']}
++    new = {r['seed']: r for r in after['rows']}
++    rows = []
++    for seed in before['requested_seeds']:
++        a, b = old[seed], new[seed]
++        common = sorted(set(a['completion_log_wall_s']) & set(b['completion_log_wall_s']))
++        rows.append({'seed': seed, 'before': a['score_deadline'], 'after': b['score_deadline'],
++                     'delta_pairs': b['score_deadline']-a['score_deadline'],
++                     'before_shapes': a['successful_shapes'], 'after_shapes': b['successful_shapes'],
++                     'common_shape_completion_delta_s': {
++                         s: b['completion_log_wall_s'][s]-a['completion_log_wall_s'][s] for s in common},
++                     'before_rtf': a['rtf'], 'after_rtf': b['rtf']})
++    deltas = [r['delta_pairs'] for r in rows]
++    result = {'before_source': str(args.before), 'after_source': str(args.after),
++              'before_policy_sha256': before['policy_sha256'],
++              'after_policy_sha256': after['policy_sha256'],
++              'seed_count': len(rows), 'wall_limit_s': before['wall_limit_s'],
++              'successful_pairs': {'before': before['successful_pairs'], 'after': after['successful_pairs']},
++              'possible_pairs': len(rows)*5, 'mean_delta_pairs': statistics.mean(deltas),
++              'seed_comparison': {'improved': sum(d>0 for d in deltas),
++                                  'tied': deltas.count(0), 'regressed': sum(d<0 for d in deltas)},
++              'median_rtf': {'before': before['median_rtf'], 'after': after['median_rtf']},
++              'rows': rows,
++              'limitations': ['One run per seed and policy; contact and wall-time variation remain.',
++                              'Completion times refer to delivery logs only for GT-successful shapes at deadline.',
++                              'Timing differences include changed action sequences, not just thread speed.']}
++    args.out.parent.mkdir(parents=True, exist_ok=True)
++    args.out.write_text(json.dumps(result,indent=2)+'\n')
++    print(json.dumps({k:v for k,v in result.items() if k != 'rows'}))
++
++
++if __name__ == '__main__':
++    main()
+--- a/tools/pose_metrics.py
++++ b/tools/pose_metrics.py
+@@ -0,0 +1,38 @@
++"""Offline pose diagnostics: body orientation and mating-interface equivalence.
++
++Interface symmetry must never hide a bad grasp of the rectangular body. Keep
++the full body rotation error alongside this additional assembly-only metric.
++"""
++from functools import lru_cache
++import json
++from pathlib import Path
++
++import numpy as np
++from scipy.spatial.transform import Rotation
++
++
++@lru_cache(maxsize=None)
++def _interface_rotation(shape):
++    path = Path(__file__).resolve().parents[1]/'sim/blocks/mating_frames.json'
++    return json.loads(path.read_text())['pairs'][shape]['rotation']
++
++
++def pose_errors(estimate, truth, shape=None):
++    a, b = np.asarray(estimate), np.asarray(truth)
++    axis = float(np.degrees(np.arccos(np.clip(a[:3, 2] @ b[:3, 2], -1, 1))))
++    full = float(np.degrees(Rotation.from_matrix(a[:3, :3].T @ b[:3, :3]).magnitude()))
++    result = dict(position_mm=float(np.linalg.norm(a[:3, 3]-b[:3, 3])*1000),
++                  rotation_deg=full, axis_deg=axis)
++    if shape is not None:
++        symmetry = _interface_rotation(shape)
++        if symmetry['kind'] == 'continuous':
++            # Minimizing over all twists about the local insertion axis leaves
++            # precisely the directed axis angle. A 180-degree flip is NOT free.
++            equivalent = axis
++        else:
++            angles = np.asarray(symmetry['equivalent_twists_deg'], dtype=float).reshape(-1, 1)
++            twists = Rotation.from_euler('z', angles, degrees=True).as_matrix()
++            relative = np.swapaxes(a[:3, :3] @ twists, -1, -2) @ b[:3, :3]
++            equivalent = float(np.degrees(Rotation.from_matrix(relative).magnitude()).min())
++        result['interface_rotation_deg'] = equivalent
++    return result
+--- a/tools/summarize_benchmark_set.py
++++ b/tools/summarize_benchmark_set.py
+@@ -0,0 +1,81 @@
++#!/usr/bin/env python3
++"""Aggregate one frozen policy across multiple sequential benchmark batches."""
++import argparse
++import json
++from pathlib import Path
++import re
++import statistics
++
++
++def main():
++    ap = argparse.ArgumentParser(description=__doc__)
++    ap.add_argument('--tags', nargs='+', required=True)
++    ap.add_argument('--seeds', nargs='+', type=int, required=True)
++    ap.add_argument('--out', type=Path, required=True)
++    args = ap.parse_args()
++    if len(args.seeds) != len(set(args.seeds)):
++        ap.error('seeds must be unique')
++    root = Path(__file__).resolve().parents[1]
++    rows = {}
++    for tag in args.tags:
++        path = root/'runs'/f'{tag}_summary.json'
++        if not path.exists(): continue
++        try: batch = json.loads(path.read_text())
++        except json.JSONDecodeError: continue  # Writer may be between truncation and write.
++        for row in batch:
++            seed = row['seed']
++            if seed not in args.seeds: continue
++            if seed in rows: raise ValueError(f'Duplicate seed {seed}')
++            if row['exit_code'] != 0: raise RuntimeError(f'{tag} seed{seed}: nonzero exit')
++            run = root/'runs'/f'{tag}_s{seed}'
++            truth = json.loads((run/'truth.json').read_text())
++            if truth['seed'] != seed or truth['score_deadline'] != row['score_deadline']:
++                raise ValueError(f'{tag} seed{seed}: summary disagrees with evaluator truth')
++            console = Path(str(run)+'_console.log').read_text(errors='replace')
++            patterns = {
++                'mission_error': r'MISSION ERROR:',
++                'policy_timeout': r'policy timed out waiting for reply',
++                'grasp_width_rejection': r'failed width check',
++                'approach_rejection': r'approach did not settle',
++                'pad_observation_rejection': r'no valid part within|peg not ready on staging pad|tumbled asymmetric peg',
++                'planning_rejection': r'plan infeasible|plan unavailable|planning blocked|no joint in-bin slot',
++                'failed_assembly': r'\] FAILED \w+ via|Pair \w+ attempt failed after motion',
++                'parallel_pick_enabled': r'parallel-pick \w+: enabled',
++                'parallel_pick_serial_fallback': r'parallel-pick \w+: serial fallback',
++            }
++            successful = [name for name,p in truth['pair_scores_deadline'].items() if p['success']]
++            completed_logs = {shape: float(wall) for wall,shape in
++                              re.findall(r'\[\s*([\d.]+)w.*?\] DELIVERED (\w+)', console)}
++            rows[seed] = {**row, 'batch': tag, 'run': str(run.relative_to(root)),
++                          'successful_shapes': successful,
++                          'completion_log_wall_s': {name:t for name,t in completed_logs.items() if name in successful},
++                          'delivered_logs_not_successful_at_deadline': sorted(set(completed_logs)-set(successful)),
++                          'log_counts': {name:len(re.findall(pattern,console)) for name,pattern in patterns.items()},
++                          'loop_timing': truth.get('loop_timing')}
++    ordered = [rows[s] for s in args.seeds if s in rows]
++    hashes = sorted({r['code_sha256'] for r in ordered})
++    limits = sorted({r['wall_limit_s'] for r in ordered})
++    if len(hashes) > 1 or len(limits) > 1:
++        raise ValueError('Cannot pool different policy hashes or time limits')
++    scores = [r['score_deadline'] for r in ordered]
++    result = {'complete': len(ordered)==len(args.seeds), 'requested_seeds': args.seeds,
++              'completed_seeds': len(ordered), 'pending_seeds': [s for s in args.seeds if s not in rows],
++              'policy_sha256': hashes[0] if hashes else None, 'wall_limit_s': limits[0] if limits else None,
++              'successful_pairs': sum(scores), 'possible_pairs_completed': len(ordered)*5,
++              'mean_pairs_per_seed': statistics.mean(scores) if scores else None,
++              'score_histogram': {str(i): scores.count(i) for i in range(6)},
++              'seeds_with_any_success': sum(s>0 for s in scores), 'seeds_with_all_five': scores.count(5),
++              'median_rtf': statistics.median(r['rtf'] for r in ordered) if ordered else None,
++              'batches': {tag: {'completed_seeds': sum(r['batch']==tag for r in ordered),
++                                'successful_pairs': sum(r['score_deadline'] for r in ordered if r['batch']==tag)}
++                          for tag in args.tags},
++              'log_counts': {name:sum(r['log_counts'][name] for r in ordered) for name in patterns} if ordered else {},
++              'rows': ordered}
++    args.out.parent.mkdir(parents=True, exist_ok=True)
++    tmp = args.out.with_suffix(args.out.suffix+'.tmp')
++    tmp.write_text(json.dumps(result,indent=2)+'\n'); tmp.replace(args.out)
++    print(json.dumps({k:v for k,v in result.items() if k not in ('rows','requested_seeds')},ensure_ascii=False))
++
++
++if __name__ == '__main__':
++    main()
+--- a/tools/summarize_generalization.py
++++ b/tools/summarize_generalization.py
+@@ -0,0 +1,83 @@
++#!/usr/bin/env python3
++"""Offline coverage diagnostics grouped by scene conditions, never policy input.
++
++Groups overlap. These descriptive, post-hoc strata are not new acceptance
++thresholds and do not turn development results into independent validation.
++"""
++import argparse
++from collections import Counter
++import json
++from math import hypot
++from pathlib import Path
++import statistics
++
++
++def orientation(part):
++    w, x, y, z = part['quat_wxyz']
++    norm2 = w*w+x*x+y*y+z*z
++    axis_z = 1-2*(x*x+y*y)/norm2
++    if axis_z >= .9:
++        return 'up'
++    if axis_z <= -.9:
++        return 'down'
++    if abs(axis_z) <= .25:
++        return 'side'
++    return 'lean'
++
++
++def metrics(rows):
++    scores = [r['score'] for r in rows]
++    count = len(scores)
++    return dict(seeds=count, successful_pairs=sum(scores), possible_pairs=5*count,
++                mean_pairs=statistics.mean(scores) if count else None,
++                zero_pair_runs=scores.count(0), all_five_runs=scores.count(5))
++
++
++def main():
++    ap = argparse.ArgumentParser(description=__doc__)
++    ap.add_argument('summary', type=Path)
++    ap.add_argument('--development-seeds', nargs='+', type=int, required=True)
++    ap.add_argument('--out', type=Path, required=True)
++    args = ap.parse_args()
++    root = Path(__file__).resolve().parents[1]
++    aggregate = json.loads(args.summary.read_text())
++    if not aggregate['complete']:
++        ap.error('aggregate must be complete')
++    development = set(args.development_seeds)
++    rows = []
++    for row in aggregate['rows']:
++        truth = json.loads((root/row['run']/'truth.json').read_text())
++        parts = truth['parts_initial']
++        states = {name: orientation(part) for name, part in parts.items()}
++        up_sockets = sum(n.endswith('_socket') and s == 'up' for n, s in states.items())
++        ready_pegs = sum(n.endswith('_peg') and s in ('side', 'down') for n, s in states.items())
++        distances = []
++        for role in ('socket', 'peg'):
++            poses = [p['pos'] for n, p in parts.items() if n.endswith('_'+role)]
++            distances.extend(hypot(a[0]-b[0], a[1]-b[1])
++                             for i, a in enumerate(poses) for b in poses[i+1:])
++        nearest = min(distances)
++        rows.append(dict(seed=row['seed'], score=row['score_deadline'],
++                         split='development' if row['seed'] in development else 'unseen_at_run',
++                         initially_up_sockets=up_sockets, initially_side_or_down_pegs=ready_pegs,
++                         nearest_same_role_centres_mm=nearest*1000,
++                         orientation_counts=dict(Counter(states.values())),
++                         groups=[f'up_sockets_{up_sockets}',
++                                 'same_role_centres_lt_100mm' if nearest < .100 else 'same_role_centres_ge_100mm']))
++    groups = sorted({g for row in rows for g in row['groups']})
++    result = dict(source=str(args.summary), policy_sha256=aggregate['policy_sha256'],
++                  notes=['GT is used offline for scene labels only.',
++                         'Distance is centre-to-centre, not mesh clearance or measured occlusion.',
++                         'Groups overlap and are descriptive; low-count groups do not establish generality.',
++                         'Unseen means unused when these runs were first evaluated; all are now observed.'],
++                  overall=metrics(rows),
++                  splits={s: metrics([r for r in rows if r['split']==s])
++                          for s in ('development', 'unseen_at_run')},
++                  groups={g: metrics([r for r in rows if g in r['groups']]) for g in groups}, rows=rows)
++    args.out.parent.mkdir(parents=True, exist_ok=True)
++    args.out.write_text(json.dumps(result, indent=2)+'\n')
++    print(json.dumps({k:v for k,v in result.items() if k not in ('rows','notes')}, ensure_ascii=False))
++
++
++if __name__ == '__main__':
++    main()

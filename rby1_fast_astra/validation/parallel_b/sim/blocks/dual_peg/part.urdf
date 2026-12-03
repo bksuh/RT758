@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="dual_peg">
+  <link name="body">
+    <collision name="c00">
+      <geometry>
+        <box size="0.072 0.054 0.021" />
+      </geometry>
+      <origin xyz="0.0 0.0 0.0105" />
+    </collision>
+    <collision name="c01">
+      <geometry>
+        <mesh filename="c01.stl" />
+      </geometry>
+    </collision>
+    <collision name="c02">
+      <geometry>
+        <mesh filename="c02.stl" />
+      </geometry>
+    </collision>
+    <collision name="c03">
+      <geometry>
+        <mesh filename="c03.stl" />
+      </geometry>
+    </collision>
+    <collision name="c04">
+      <geometry>
+        <mesh filename="c04.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="body.stl" />
+      </geometry>
+      <material name="peg">
+        <color rgba="0.10 0.40 0.69 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0006163062011 -8.739061474e-19 0.01430417448" rpy="0 0 0" />
+      <mass value="0.1133662033" />
+      <inertia ixx="3.78722334355e-05" ixy="-8.82586543413e-22" ixz="-1.50441855769e-06" iyy="5.88925866427e-05" iyz="-1.15684873993e-21" izz="6.86090875939e-05" />
+    </inertial>
+  </link>
+</robot>

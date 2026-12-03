@@ -1,0 +1,366 @@
+{
+  "before_source": "runs/serial_20_summary.json",
+  "after_source": "runs/parallel_20_summary.json",
+  "before_policy_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+  "after_policy_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+  "seed_count": 20,
+  "wall_limit_s": 120.0,
+  "successful_pairs": {
+    "before": 26,
+    "after": 25
+  },
+  "possible_pairs": 100,
+  "mean_delta_pairs": -0.05,
+  "seed_comparison": {
+    "improved": 3,
+    "tied": 13,
+    "regressed": 4
+  },
+  "median_rtf": {
+    "before": 0.637,
+    "after": 0.6865
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "before": 2,
+      "after": 2,
+      "delta_pairs": 0,
+      "before_shapes": [
+        "d_flat",
+        "square"
+      ],
+      "after_shapes": [
+        "d_flat",
+        "square"
+      ],
+      "common_shape_completion_delta_s": {
+        "d_flat": -8.299999999999997,
+        "square": -14.219999999999999
+      },
+      "before_rtf": 0.669,
+      "after_rtf": 0.693
+    },
+    {
+      "seed": 2,
+      "before": 1,
+      "after": 1,
+      "delta_pairs": 0,
+      "before_shapes": [
+        "round"
+      ],
+      "after_shapes": [
+        "round"
+      ],
+      "common_shape_completion_delta_s": {
+        "round": -2.8900000000000006
+      },
+      "before_rtf": 0.63,
+      "after_rtf": 0.669
+    },
+    {
+      "seed": 3,
+      "before": 1,
+      "after": 0,
+      "delta_pairs": -1,
+      "before_shapes": [
+        "square"
+      ],
+      "after_shapes": [],
+      "common_shape_completion_delta_s": {},
+      "before_rtf": 0.637,
+      "after_rtf": 0.707
+    },
+    {
+      "seed": 4,
+      "before": 1,
+      "after": 1,
+      "delta_pairs": 0,
+      "before_shapes": [
+        "square"
+      ],
+      "after_shapes": [
+        "keyed"
+      ],
+      "common_shape_completion_delta_s": {},
+      "before_rtf": 0.653,
+      "after_rtf": 0.694
+    },
+    {
+      "seed": 5,
+      "before": 2,
+      "after": 2,
+      "delta_pairs": 0,
+      "before_shapes": [
+        "round",
+        "square"
+      ],
+      "after_shapes": [
+        "round",
+        "square"
+      ],
+      "common_shape_completion_delta_s": {
+        "round": -6.219999999999999,
+        "square": -6.930000000000007
+      },
+      "before_rtf": 0.674,
+      "after_rtf": 0.693
+    },
+    {
+      "seed": 6,
+      "before": 1,
+      "after": 1,
+      "delta_pairs": 0,
+      "before_shapes": [
+        "keyed"
+      ],
+      "after_shapes": [
+        "keyed"
+      ],
+      "common_shape_completion_delta_s": {
+        "keyed": -27.439999999999998
+      },
+      "before_rtf": 0.558,
+      "after_rtf": 0.626
+    },
+    {
+      "seed": 7,
+      "before": 1,
+      "after": 2,
+      "delta_pairs": 1,
+      "before_shapes": [
+        "square"
+      ],
+      "after_shapes": [
+        "keyed",
+        "square"
+      ],
+      "common_shape_completion_delta_s": {
+        "square": 0.3100000000000023
+      },
+      "before_rtf": 0.668,
+      "after_rtf": 0.685
+    },
+    {
+      "seed": 8,
+      "before": 1,
+      "after": 1,
+      "delta_pairs": 0,
+      "before_shapes": [
+        "square"
+      ],
+      "after_shapes": [
+        "square"
+      ],
+      "common_shape_completion_delta_s": {
+        "square": -1.2700000000000031
+      },
+      "before_rtf": 0.629,
+      "after_rtf": 0.695
+    },
+    {
+      "seed": 9,
+      "before": 1,
+      "after": 2,
+      "delta_pairs": 1,
+      "before_shapes": [
+        "round"
+      ],
+      "after_shapes": [
+        "keyed",
+        "round"
+      ],
+      "common_shape_completion_delta_s": {
+        "round": -1.1099999999999994
+      },
+      "before_rtf": 0.616,
+      "after_rtf": 0.677
+    },
+    {
+      "seed": 10,
+      "before": 2,
+      "after": 2,
+      "delta_pairs": 0,
+      "before_shapes": [
+        "d_flat",
+        "round"
+      ],
+      "after_shapes": [
+        "d_flat",
+        "round"
+      ],
+      "common_shape_completion_delta_s": {
+        "d_flat": -15.560000000000002,
+        "round": -8.43
+      },
+      "before_rtf": 0.676,
+      "after_rtf": 0.694
+    },
+    {
+      "seed": 11,
+      "before": 1,
+      "after": 1,
+      "delta_pairs": 0,
+      "before_shapes": [
+        "round"
+      ],
+      "after_shapes": [
+        "round"
+      ],
+      "common_shape_completion_delta_s": {
+        "round": 15.189999999999998
+      },
+      "before_rtf": 0.667,
+      "after_rtf": 0.711
+    },
+    {
+      "seed": 12,
+      "before": 2,
+      "after": 2,
+      "delta_pairs": 0,
+      "before_shapes": [
+        "d_flat",
+        "round"
+      ],
+      "after_shapes": [
+        "dual",
+        "square"
+      ],
+      "common_shape_completion_delta_s": {},
+      "before_rtf": 0.631,
+      "after_rtf": 0.676
+    },
+    {
+      "seed": 13,
+      "before": 1,
+      "after": 1,
+      "delta_pairs": 0,
+      "before_shapes": [
+        "dual"
+      ],
+      "after_shapes": [
+        "dual"
+      ],
+      "common_shape_completion_delta_s": {
+        "dual": -9.349999999999994
+      },
+      "before_rtf": 0.577,
+      "after_rtf": 0.642
+    },
+    {
+      "seed": 14,
+      "before": 2,
+      "after": 1,
+      "delta_pairs": -1,
+      "before_shapes": [
+        "dual",
+        "keyed"
+      ],
+      "after_shapes": [
+        "square"
+      ],
+      "common_shape_completion_delta_s": {},
+      "before_rtf": 0.676,
+      "after_rtf": 0.638
+    },
+    {
+      "seed": 15,
+      "before": 1,
+      "after": 0,
+      "delta_pairs": -1,
+      "before_shapes": [
+        "round"
+      ],
+      "after_shapes": [],
+      "common_shape_completion_delta_s": {},
+      "before_rtf": 0.681,
+      "after_rtf": 0.698
+    },
+    {
+      "seed": 16,
+      "before": 1,
+      "after": 0,
+      "delta_pairs": -1,
+      "before_shapes": [
+        "keyed"
+      ],
+      "after_shapes": [],
+      "common_shape_completion_delta_s": {},
+      "before_rtf": 0.62,
+      "after_rtf": 0.597
+    },
+    {
+      "seed": 17,
+      "before": 1,
+      "after": 1,
+      "delta_pairs": 0,
+      "before_shapes": [
+        "dual"
+      ],
+      "after_shapes": [
+        "round"
+      ],
+      "common_shape_completion_delta_s": {},
+      "before_rtf": 0.607,
+      "after_rtf": 0.65
+    },
+    {
+      "seed": 18,
+      "before": 1,
+      "after": 2,
+      "delta_pairs": 1,
+      "before_shapes": [
+        "round"
+      ],
+      "after_shapes": [
+        "round",
+        "square"
+      ],
+      "common_shape_completion_delta_s": {
+        "round": -3.3699999999999903
+      },
+      "before_rtf": 0.637,
+      "after_rtf": 0.664
+    },
+    {
+      "seed": 19,
+      "before": 1,
+      "after": 1,
+      "delta_pairs": 0,
+      "before_shapes": [
+        "round"
+      ],
+      "after_shapes": [
+        "d_flat"
+      ],
+      "common_shape_completion_delta_s": {},
+      "before_rtf": 0.636,
+      "after_rtf": 0.689
+    },
+    {
+      "seed": 23,
+      "before": 2,
+      "after": 2,
+      "delta_pairs": 0,
+      "before_shapes": [
+        "d_flat",
+        "dual"
+      ],
+      "after_shapes": [
+        "d_flat",
+        "dual"
+      ],
+      "common_shape_completion_delta_s": {
+        "d_flat": -5.93,
+        "dual": -7.13000000000001
+      },
+      "before_rtf": 0.668,
+      "after_rtf": 0.688
+    }
+  ],
+  "limitations": [
+    "One run per seed and policy; contact and wall-time variation remain.",
+    "Completion times refer to delivery logs only for GT-successful shapes at deadline.",
+    "Timing differences include changed action sequences, not just thread speed."
+  ]
+}

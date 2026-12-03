@@ -1,0 +1,912 @@
+{
+  "complete": true,
+  "requested_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    23
+  ],
+  "completed_seeds": 20,
+  "pending_seeds": [],
+  "policy_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+  "wall_limit_s": 120.0,
+  "successful_pairs": 25,
+  "possible_pairs_completed": 100,
+  "mean_pairs_per_seed": 1.25,
+  "score_histogram": {
+    "0": 3,
+    "1": 9,
+    "2": 8,
+    "3": 0,
+    "4": 0,
+    "5": 0
+  },
+  "seeds_with_any_success": 17,
+  "seeds_with_all_five": 0,
+  "median_rtf": 0.6865,
+  "batches": {
+    "parallel_c": {
+      "completed_seeds": 7,
+      "successful_pairs": 11
+    },
+    "parallel_c20": {
+      "completed_seeds": 13,
+      "successful_pairs": 14
+    }
+  },
+  "log_counts": {
+    "mission_error": 0,
+    "policy_timeout": 0,
+    "grasp_width_rejection": 4,
+    "approach_rejection": 8,
+    "pad_observation_rejection": 13,
+    "planning_rejection": 52,
+    "failed_assembly": 16,
+    "parallel_pick_enabled": 19,
+    "parallel_pick_serial_fallback": 10
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.011,
+      "wall_s": 120.527,
+      "sim_s": 83.567,
+      "rtf": 0.693,
+      "batch": "parallel_c",
+      "run": "runs/parallel_c_s1",
+      "successful_shapes": [
+        "d_flat",
+        "square"
+      ],
+      "completion_log_wall_s": {
+        "d_flat": 37.38,
+        "square": 94.39
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 2,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": {
+        "observe": 15.079788267263211,
+        "gt": 0.11862999334698543,
+        "ipc": 6.089067217428237,
+        "physics_render": 98.67774257739075,
+        "steps": 2462,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 2,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.003,
+      "wall_s": 120.487,
+      "sim_s": 80.633,
+      "rtf": 0.669,
+      "batch": "parallel_c",
+      "run": "runs/parallel_c_s2",
+      "successful_shapes": [
+        "round"
+      ],
+      "completion_log_wall_s": {
+        "round": 74.66
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 1,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 1,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": {
+        "observe": 14.784099029377103,
+        "gt": 0.11644030502066016,
+        "ipc": 11.12766988039948,
+        "physics_render": 93.92700240470003,
+        "steps": 2374,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 3,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 0,
+      "score_deadline": 0,
+      "control_wall_s": 120.032,
+      "wall_s": 120.577,
+      "sim_s": 85.2,
+      "rtf": 0.707,
+      "batch": "parallel_c20",
+      "run": "runs/parallel_c20_s3",
+      "successful_shapes": [],
+      "completion_log_wall_s": {},
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 1,
+        "pad_observation_rejection": 2,
+        "planning_rejection": 0,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": {
+        "observe": 15.628965870069806,
+        "gt": 0.1221658525755629,
+        "ipc": 5.810235619486775,
+        "physics_render": 98.42105641943635,
+        "steps": 2511,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 4,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.018,
+      "wall_s": 120.568,
+      "sim_s": 83.667,
+      "rtf": 0.694,
+      "batch": "parallel_c20",
+      "run": "runs/parallel_c20_s4",
+      "successful_shapes": [
+        "keyed"
+      ],
+      "completion_log_wall_s": {
+        "keyed": 83.18
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 2,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 2,
+        "parallel_pick_enabled": 3,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": {
+        "observe": 15.428181275550742,
+        "gt": 0.12120916601270437,
+        "ipc": 4.648220863833558,
+        "physics_render": 99.76920833135955,
+        "steps": 2465,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 5,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.003,
+      "wall_s": 120.536,
+      "sim_s": 83.533,
+      "rtf": 0.693,
+      "batch": "parallel_c",
+      "run": "runs/parallel_c_s5",
+      "successful_shapes": [
+        "round",
+        "square"
+      ],
+      "completion_log_wall_s": {
+        "round": 35.59,
+        "square": 73.1
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 4,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 2,
+        "parallel_pick_serial_fallback": 1
+      },
+      "loop_timing": {
+        "observe": 15.261518395273015,
+        "gt": 0.11818299733567983,
+        "ipc": 7.221894471964333,
+        "physics_render": 97.3550490718917,
+        "steps": 2461,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 6,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.029,
+      "wall_s": 120.536,
+      "sim_s": 75.5,
+      "rtf": 0.626,
+      "batch": "parallel_c20",
+      "run": "runs/parallel_c20_s6",
+      "successful_shapes": [
+        "keyed"
+      ],
+      "completion_log_wall_s": {
+        "keyed": 55.11
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 1,
+        "pad_observation_rejection": 2,
+        "planning_rejection": 6,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": {
+        "observe": 13.812122249801178,
+        "gt": 0.10706403420772403,
+        "ipc": 17.201093470561318,
+        "physics_render": 88.86443760723341,
+        "steps": 2220,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 7,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.019,
+      "wall_s": 120.54,
+      "sim_s": 82.567,
+      "rtf": 0.685,
+      "batch": "parallel_c",
+      "run": "runs/parallel_c_s7",
+      "successful_shapes": [
+        "keyed",
+        "square"
+      ],
+      "completion_log_wall_s": {
+        "square": 70.79,
+        "keyed": 99.69
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 1,
+        "parallel_pick_serial_fallback": 1
+      },
+      "loop_timing": {
+        "observe": 15.175442597304936,
+        "gt": 0.11776183237088844,
+        "ipc": 7.163836115272716,
+        "physics_render": 97.51490255031968,
+        "steps": 2432,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 8,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.033,
+      "wall_s": 120.546,
+      "sim_s": 83.767,
+      "rtf": 0.695,
+      "batch": "parallel_c20",
+      "run": "runs/parallel_c20_s8",
+      "successful_shapes": [
+        "square"
+      ],
+      "completion_log_wall_s": {
+        "square": 49.8
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 1,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": {
+        "observe": 15.331158141547348,
+        "gt": 0.11862149811349809,
+        "ipc": 6.329329585132655,
+        "physics_render": 98.20702236430952,
+        "steps": 2468,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 9,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.011,
+      "wall_s": 120.56,
+      "sim_s": 81.667,
+      "rtf": 0.677,
+      "batch": "parallel_c20",
+      "run": "runs/parallel_c20_s9",
+      "successful_shapes": [
+        "keyed",
+        "round"
+      ],
+      "completion_log_wall_s": {
+        "round": 43.89,
+        "keyed": 118.72
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 2
+      },
+      "loop_timing": {
+        "observe": 15.038317224476486,
+        "gt": 0.11502331745577976,
+        "ipc": 6.93235860276036,
+        "physics_render": 97.87713654758409,
+        "steps": 2405,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 10,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.004,
+      "wall_s": 120.582,
+      "sim_s": 83.633,
+      "rtf": 0.694,
+      "batch": "parallel_c20",
+      "run": "runs/parallel_c20_s10",
+      "successful_shapes": [
+        "d_flat",
+        "round"
+      ],
+      "completion_log_wall_s": {
+        "round": 39.19,
+        "d_flat": 74.48
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 2,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": {
+        "observe": 15.442302296636626,
+        "gt": 0.12071903352625668,
+        "ipc": 4.45416056009708,
+        "physics_render": 99.93842028884683,
+        "steps": 2464,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 11,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.042,
+      "wall_s": 120.538,
+      "sim_s": 85.7,
+      "rtf": 0.711,
+      "batch": "parallel_c",
+      "run": "runs/parallel_c_s11",
+      "successful_shapes": [
+        "round"
+      ],
+      "completion_log_wall_s": {
+        "round": 109.02
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 3,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 3,
+        "planning_rejection": 0,
+        "failed_assembly": 3,
+        "parallel_pick_enabled": 1,
+        "parallel_pick_serial_fallback": 3
+      },
+      "loop_timing": {
+        "observe": 15.69139155454468,
+        "gt": 0.12362967414082959,
+        "ipc": 4.365094942098949,
+        "physics_render": 99.81273073755438,
+        "steps": 2526,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 12,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.03,
+      "wall_s": 120.531,
+      "sim_s": 81.533,
+      "rtf": 0.676,
+      "batch": "parallel_c20",
+      "run": "runs/parallel_c20_s12",
+      "successful_shapes": [
+        "dual",
+        "square"
+      ],
+      "completion_log_wall_s": {
+        "square": 53.42,
+        "dual": 118.5
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 8,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 1,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": {
+        "observe": 14.951658420148306,
+        "gt": 0.11497950938064605,
+        "ipc": 10.542156497365795,
+        "physics_render": 94.3730353017454,
+        "steps": 2401,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 13,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.011,
+      "wall_s": 120.584,
+      "sim_s": 77.367,
+      "rtf": 0.642,
+      "batch": "parallel_c20",
+      "run": "runs/parallel_c20_s13",
+      "successful_shapes": [
+        "dual"
+      ],
+      "completion_log_wall_s": {
+        "dual": 63.53
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 4,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 1,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": {
+        "observe": 14.236885078891646,
+        "gt": 0.11072477418929338,
+        "ipc": 14.760263042408042,
+        "physics_render": 90.85681333468528,
+        "steps": 2276,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 14,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.031,
+      "wall_s": 120.517,
+      "sim_s": 76.867,
+      "rtf": 0.638,
+      "batch": "parallel_c20",
+      "run": "runs/parallel_c20_s14",
+      "successful_shapes": [
+        "square"
+      ],
+      "completion_log_wall_s": {
+        "square": 95.4
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 2,
+        "planning_rejection": 12,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": {
+        "observe": 14.153813901764806,
+        "gt": 0.10908536385977641,
+        "ipc": 15.128542631980963,
+        "physics_render": 90.59581298253033,
+        "steps": 2261,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 15,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 0,
+      "score_deadline": 0,
+      "control_wall_s": 120.026,
+      "wall_s": 120.567,
+      "sim_s": 84.2,
+      "rtf": 0.698,
+      "batch": "parallel_c20",
+      "run": "runs/parallel_c20_s15",
+      "successful_shapes": [],
+      "completion_log_wall_s": {},
+      "delivered_logs_not_successful_at_deadline": [
+        "round"
+      ],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 1,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 2,
+        "planning_rejection": 0,
+        "failed_assembly": 2,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 2
+      },
+      "loop_timing": {
+        "observe": 15.394458150083665,
+        "gt": 0.12186149228364229,
+        "ipc": 6.519658715289552,
+        "physics_render": 97.94117772736354,
+        "steps": 2481,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 16,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 0,
+      "score_deadline": 0,
+      "control_wall_s": 120.042,
+      "wall_s": 120.636,
+      "sim_s": 72.067,
+      "rtf": 0.597,
+      "batch": "parallel_c20",
+      "run": "runs/parallel_c20_s16",
+      "successful_shapes": [],
+      "completion_log_wall_s": {},
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 1,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 10,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": {
+        "observe": 13.290210720151663,
+        "gt": 0.10342972894432023,
+        "ipc": 22.50904321752023,
+        "physics_render": 84.09737469174433,
+        "steps": 2117,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 17,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.005,
+      "wall_s": 120.494,
+      "sim_s": 78.333,
+      "rtf": 0.65,
+      "batch": "parallel_c20",
+      "run": "runs/parallel_c20_s17",
+      "successful_shapes": [
+        "round"
+      ],
+      "completion_log_wall_s": {
+        "round": 108.17
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 1
+      },
+      "loop_timing": {
+        "observe": 14.273810316168237,
+        "gt": 0.11168487841496244,
+        "ipc": 13.615450018900447,
+        "physics_render": 91.96097106480738,
+        "steps": 2305,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 18,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.014,
+      "wall_s": 120.583,
+      "sim_s": 80.067,
+      "rtf": 0.664,
+      "batch": "parallel_c20",
+      "run": "runs/parallel_c20_s18",
+      "successful_shapes": [
+        "round",
+        "square"
+      ],
+      "completion_log_wall_s": {
+        "round": 79.59,
+        "square": 111.18
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 1,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 4,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 2,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": {
+        "observe": 14.664293847279623,
+        "gt": 0.11414681299356744,
+        "ipc": 10.58024672116153,
+        "physics_render": 94.60951566544827,
+        "steps": 2357,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 19,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.0,
+      "wall_s": 120.517,
+      "sim_s": 83.033,
+      "rtf": 0.689,
+      "batch": "parallel_c",
+      "run": "runs/parallel_c_s19",
+      "successful_shapes": [
+        "d_flat"
+      ],
+      "completion_log_wall_s": {
+        "d_flat": 105.91
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 1,
+        "pad_observation_rejection": 2,
+        "planning_rejection": 4,
+        "failed_assembly": 2,
+        "parallel_pick_enabled": 1,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": {
+        "observe": 15.205070790136233,
+        "gt": 0.11818086466519162,
+        "ipc": 6.401086606492754,
+        "physics_render": 98.22935545042856,
+        "steps": 2446,
+        "shared_rgb": true
+      }
+    },
+    {
+      "seed": 23,
+      "exit_code": 0,
+      "code_sha256": "91f070b64ce896703afc2898a81df3c647a91334fb9432fbba455303e968964d",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_c",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.043,
+      "wall_s": 120.58,
+      "sim_s": 82.933,
+      "rtf": 0.688,
+      "batch": "parallel_c",
+      "run": "runs/parallel_c_s23",
+      "successful_shapes": [
+        "d_flat",
+        "dual"
+      ],
+      "completion_log_wall_s": {
+        "d_flat": 37.71,
+        "dual": 105.82
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 1,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": {
+        "observe": 15.159642000857275,
+        "gt": 0.11702322238124907,
+        "ipc": 6.5978943657828495,
+        "physics_render": 98.12114119657781,
+        "steps": 2443,
+        "shared_rgb": true
+      }
+    }
+  ]
+}

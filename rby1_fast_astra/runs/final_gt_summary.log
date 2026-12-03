@@ -1,0 +1,172 @@
+final_s1: 2/5
+   11.8s pick_plan     d_flat_socket  pose=  1.0mm axis=  0.0deg
+   15.8s pick_closed   d_flat_socket  pose=  6.8mm axis=  0.1deg
+   16.6s pick_lifted   d_flat_socket  pose= 10.0mm axis=  0.3deg slip=1.6mm/0.0deg
+   16.8s pick_plan     d_flat_peg     pose=  3.0mm axis=  2.9deg
+   20.9s pick_closed   d_flat_peg     pose=  5.6mm axis=  1.6deg pad=447mm2 face=2.4deg
+   22.3s pick_lifted   d_flat_peg     pose=  8.4mm axis=  2.1deg pad=441mm2 face=2.6deg slip=3.2mm/0.2deg
+   30.0s pad_pose      d_flat_socket  pose=  6.3mm axis=  0.0deg
+   31.8s insert_start  d_flat_peg     pose=  9.6mm axis=  2.0deg
+   37.9s insert_hover  d_flat_peg     pose= 11.7mm axis=  1.5deg
+   50.3s pick_plan     square_socket  pose=  0.7mm axis=  0.0deg
+   55.1s pick_closed   square_socket  pose=  0.9mm axis=  0.6deg
+   56.5s pick_lifted   square_socket  pose=  4.6mm axis=  0.6deg slip=4.2mm/0.5deg
+   67.1s pick_plan     square_socket  pose=  6.7mm axis= 12.8deg
+   69.1s pick_closed   square_socket  pose=  8.5mm axis= 11.5deg
+   76.7s pick_plan     square_socket  pose=  0.2mm axis=  0.0deg
+   81.1s pick_closed   square_socket  pose=  5.9mm axis=  0.1deg
+   81.9s pick_lifted   square_socket  pose= 11.0mm axis=  0.7deg slip=6.3mm/0.1deg
+   82.0s pick_plan     square_peg     pose=  1.3mm axis=  0.0deg
+   86.1s pick_closed   square_peg     pose=  5.6mm axis=  0.3deg pad=561mm2 face=0.3deg
+   86.8s pick_lifted   square_peg     pose= 10.5mm axis=  0.8deg pad=360mm2 face=0.5deg slip=6.5mm/0.3deg
+   93.4s pad_pose      square_socket  pose=  6.0mm axis=  0.0deg
+   96.2s insert_start  square_peg     pose=  8.2mm axis=  0.8deg
+   99.0s insert_hover  square_peg     pose= 14.2mm axis=  0.4deg
+final_s2: 1/5
+   14.8s pick_plan     round_socket   pose=  1.8mm axis=  0.4deg
+   20.0s pick_closed   round_socket   pose=  2.1mm axis=  0.6deg
+   21.2s pick_lifted   round_socket   pose=  4.3mm axis=  0.8deg slip=3.9mm/0.3deg
+   33.3s pick_plan     round_socket   pose=  1.8mm axis=  1.4deg
+   35.3s pick_closed   round_socket   pose=  2.2mm axis=  0.8deg
+   45.9s pick_plan     round_socket   pose= 21.1mm axis=  0.0deg
+   50.0s pick_closed   round_socket   pose= 22.1mm axis=  0.1deg
+   50.8s pick_lifted   round_socket   pose= 23.6mm axis=  0.2deg slip=1.8mm/0.1deg
+   50.9s pick_plan     round_peg      pose=  4.1mm axis=  0.0deg
+   55.6s pick_closed   round_peg      pose=  8.5mm axis=  0.6deg pad=603mm2 face=0.1deg
+   56.8s pick_lifted   round_peg      pose= 12.7mm axis=  0.1deg pad=565mm2 face=0.1deg slip=3.3mm/0.2deg
+   62.7s pad_pose      round_socket   pose=  6.0mm axis=  0.0deg
+   65.4s insert_start  round_peg      pose= 12.1mm axis=  0.2deg
+   68.1s insert_hover  round_peg      pose= 11.4mm axis=  0.2deg
+   84.5s pick_plan     dual_socket    pose=  3.0mm axis=  0.7deg
+   86.4s pick_closed   dual_socket    pose=  2.1mm axis=  0.4deg
+   99.0s pick_plan     dual_socket    pose= 20.8mm axis=  0.0deg
+  100.9s pick_plan     dual_peg       pose=  1.1mm axis=  0.0deg
+  103.3s pick_closed   dual_peg       pose=  7.8mm axis=  0.1deg pad=528mm2 face=0.9deg
+  111.2s pad_pose      dual_peg       pose=  0.4mm axis=  1.4deg
+final_s5: 2/5
+   10.5s pick_plan     round_socket   pose=  1.6mm axis=  0.0deg
+   14.8s pick_closed   round_socket   pose=  5.4mm axis=  0.1deg
+   15.9s pick_lifted   round_socket   pose= 11.3mm axis=  0.6deg slip=5.8mm/0.3deg
+   16.0s pick_plan     round_peg      pose=  0.2mm axis=  0.0deg
+   20.0s pick_closed   round_peg      pose=  8.9mm axis=  0.2deg pad=584mm2 face=0.5deg
+   21.0s pick_lifted   round_peg      pose= 13.6mm axis=  0.6deg pad=447mm2 face=0.5deg slip=5.0mm/0.0deg
+   27.1s pad_pose      round_socket   pose=  6.0mm axis=  0.0deg
+   30.0s insert_start  round_peg      pose= 13.0mm axis=  0.6deg
+   33.4s insert_hover  round_peg      pose= 10.4mm axis=  0.5deg
+   45.4s pick_plan     square_socket  pose=  7.2mm axis=  0.0deg
+   50.1s pick_closed   square_socket  pose= 11.4mm axis=  0.1deg
+   50.9s pick_lifted   square_socket  pose= 14.1mm axis=  0.2deg slip=4.4mm/0.1deg
+   51.0s pick_plan     square_peg     pose=  1.8mm axis=  0.0deg
+   55.2s pick_closed   square_peg     pose=  8.2mm axis=  0.2deg pad=572mm2 face=0.1deg
+   56.3s pick_lifted   square_peg     pose= 14.0mm axis=  0.5deg pad=421mm2 face=0.3deg slip=5.2mm/0.3deg
+   64.7s pad_pose      square_socket  pose=  6.2mm axis=  0.0deg
+   68.0s insert_start  square_peg     pose= 12.8mm axis=  0.3deg
+   71.0s insert_hover  square_peg     pose= 11.2mm axis=  0.2deg
+   87.2s pick_plan     keyed_socket   pose=  3.0mm axis=  0.0deg
+   88.8s pick_plan     keyed_peg      pose=  0.3mm axis=  0.0deg
+   90.9s pick_closed   keyed_peg      pose=  0.8mm axis=  0.2deg pad=361mm2 face=0.6deg
+   92.1s pick_closed   keyed_socket   pose=  6.9mm axis=  0.1deg
+   93.3s pick_lifted   keyed_socket   pose= 10.5mm axis=  0.4deg slip=3.5mm/0.2deg
+  100.4s pad_pose      keyed_peg      pose=  0.6mm axis=  0.6deg
+final_s7: 1/5
+   14.4s pick_plan     keyed_socket   pose=  2.7mm axis=  0.0deg
+   16.0s pick_closed   keyed_socket   pose=  2.8mm axis=  0.1deg
+   22.6s pad_pose      keyed_socket   pose=  4.0mm axis=  5.2deg
+   24.6s pick_plan     keyed_socket   pose=  4.0mm axis=  5.2deg
+   27.6s pick_closed   keyed_socket   pose= 33.4mm axis=  0.5deg
+   38.7s pick_plan     square_socket  pose=  3.8mm axis=  0.0deg
+   42.6s pick_closed   square_socket  pose=  7.6mm axis=  0.1deg
+   43.5s pick_lifted   square_socket  pose= 10.3mm axis=  0.2deg slip=2.9mm/0.1deg
+   43.6s pick_plan     square_peg     pose= 10.6mm axis=  0.0deg
+   48.0s pick_closed   square_peg     pose= 14.5mm axis=  0.5deg pad=569mm2 face=2.8deg
+   48.8s pick_lifted   square_peg     pose= 18.4mm axis=  0.1deg pad=419mm2 face=3.0deg slip=5.9mm/0.2deg
+   54.9s pad_pose      square_socket  pose=  6.0mm axis=  0.0deg
+   57.8s insert_start  square_peg     pose= 17.4mm axis=  0.2deg
+   61.5s insert_hover  square_peg     pose= 16.0mm axis=  1.0deg
+   73.8s pick_plan     keyed_socket   pose=  0.3mm axis=  0.0deg
+   79.0s pick_closed   keyed_socket   pose=  6.7mm axis=  0.2deg
+   80.2s pick_lifted   keyed_socket   pose= 12.2mm axis=  1.0deg slip=5.2mm/0.4deg
+   80.3s pick_plan     keyed_peg      pose=  0.4mm axis=  2.0deg
+   85.2s pick_closed   keyed_peg      pose= 36.7mm axis= 90.0deg pad=280mm2 face=0.2deg
+   86.3s pick_lifted   keyed_peg      pose= 39.1mm axis= 90.1deg pad=185mm2 face=0.3deg slip=3.7mm/0.0deg
+   93.1s pad_pose      keyed_socket   pose=  9.3mm axis=  0.0deg
+   94.8s insert_start  keyed_peg      pose= 36.5mm axis= 90.1deg
+   99.0s insert_hover  keyed_peg      pose= 34.3mm axis= 90.1deg
+  111.0s pick_plan     round_socket   pose=  0.4mm axis=  0.2deg
+  113.1s pick_closed   round_socket   pose=  1.3mm axis=  0.1deg
+final_s11: 1/5
+   11.0s pick_plan     square_socket  pose=  0.7mm axis=  0.0deg
+   16.3s pick_closed   square_socket  pose=  7.3mm axis=  0.1deg
+   17.1s pick_lifted   square_socket  pose= 10.1mm axis=  0.3deg slip=4.5mm/0.1deg
+   17.2s pick_plan     square_peg     pose= 11.2mm axis= 27.0deg
+   21.8s pick_closed   square_peg     pose=  9.0mm axis= 27.0deg pad=780mm2 face=1.1deg
+   37.7s pick_plan     square_socket  pose=  0.6mm axis=  0.0deg
+   43.0s pick_closed   square_socket  pose=  7.4mm axis=  0.2deg
+   44.0s pick_lifted   square_socket  pose= 11.3mm axis=  0.1deg slip=5.5mm/0.0deg
+   44.0s pick_plan     square_peg     pose= 10.3mm axis= 25.9deg
+   48.5s pick_closed   square_peg     pose=  8.9mm axis= 25.9deg pad=805mm2 face=1.8deg
+   64.4s pick_plan     round_socket   pose=  0.9mm axis=  0.0deg
+   68.6s pick_closed   round_socket   pose=  6.3mm axis=  0.1deg
+   69.6s pick_lifted   round_socket   pose= 11.0mm axis=  0.6deg slip=6.4mm/0.3deg
+   69.7s pick_plan     round_peg      pose=  0.3mm axis=  0.9deg
+   74.2s pick_closed   round_peg      pose=  9.7mm axis=  1.0deg pad=421mm2 face=1.6deg
+   75.2s pick_lifted   round_peg      pose= 13.9mm axis=  1.1deg pad=410mm2 face=1.6deg slip=4.5mm/0.1deg
+   79.9s pad_pose      round_socket   pose=  6.1mm axis=  0.0deg
+   81.6s insert_start  round_peg      pose= 13.0mm axis=  1.1deg
+   85.9s insert_hover  round_peg      pose= 13.3mm axis=  1.1deg
+  102.5s pick_plan     keyed_socket   pose=  1.0mm axis=  0.0deg
+  104.5s pick_closed   keyed_socket   pose=  0.8mm axis=  0.1deg
+  111.4s pad_pose      keyed_socket   pose=  8.1mm axis=  3.7deg
+  113.8s pick_plan     keyed_socket   pose= 99.6mm axis= 82.3deg
+  116.5s pick_closed   keyed_socket   pose= 99.6mm axis= 82.3deg
+final_s19: 1/5
+   12.4s pick_plan     round_socket   pose=  0.9mm axis=  0.0deg
+   14.7s pick_plan     round_peg      pose= 41.8mm axis= 90.0deg
+   17.2s pick_closed   round_peg      pose= 46.4mm axis= 94.1deg pad=0mm2 face=83.7deg
+   17.5s pick_closed   round_socket   pose=  6.8mm axis=  0.1deg
+   18.4s pick_lifted   round_socket   pose=  9.2mm axis=  0.3deg slip=1.7mm/0.1deg
+   40.7s pick_plan     d_flat_socket  pose= 36.5mm axis= 90.0deg
+   41.8s pick_plan     round_peg      pose=  9.9mm axis=  1.0deg
+   43.6s pick_closed   d_flat_socket  pose= 31.4mm axis= 90.0deg
+   44.6s pick_closed   round_peg      pose= 12.7mm axis=  3.5deg pad=394mm2 face=3.7deg
+   56.3s pick_plan     round_socket   pose=  1.1mm axis=  0.0deg
+   58.5s pick_plan     round_peg      pose= 16.7mm axis=  0.0deg
+   60.8s pick_closed   round_socket   pose=  5.9mm axis=  0.1deg
+   61.1s pick_closed   round_peg      pose= 16.8mm axis=  0.1deg pad=434mm2 face=0.9deg
+   61.7s pick_lifted   round_socket   pose= 11.1mm axis=  0.2deg slip=6.6mm/0.1deg
+   71.5s pad_pose      round_peg      pose=  1.3mm axis=  0.4deg
+   71.7s pick_plan     round_peg      pose=  1.3mm axis=  0.4deg
+   77.9s pick_closed   round_peg      pose=  9.7mm axis=  0.8deg pad=505mm2 face=1.4deg
+   79.0s pick_lifted   round_peg      pose= 10.7mm axis=  1.5deg pad=491mm2 face=1.6deg slip=4.0mm/0.4deg
+   86.7s pad_pose      round_socket   pose=  6.0mm axis=  0.0deg
+   89.6s insert_start  round_peg      pose= 12.3mm axis=  1.3deg
+   92.3s insert_hover  round_peg      pose= 10.5mm axis=  1.6deg
+  110.9s pick_plan     d_flat_socket  pose=  0.7mm axis=  0.0deg
+  113.8s pick_closed   d_flat_socket  pose= 43.0mm axis= 15.4deg
+final_s23: 2/5
+   11.3s pick_plan     d_flat_socket  pose=  4.0mm axis=  0.0deg
+   14.9s pick_closed   d_flat_socket  pose=  8.4mm axis=  0.1deg
+   15.7s pick_lifted   d_flat_socket  pose= 12.7mm axis=  0.6deg slip=8.7mm/0.1deg
+   15.8s pick_plan     d_flat_peg     pose=  2.5mm axis=  0.0deg
+   20.1s pick_closed   d_flat_peg     pose=  8.8mm axis=  0.9deg pad=608mm2 face=0.6deg
+   20.9s pick_lifted   d_flat_peg     pose= 12.3mm axis=  0.6deg pad=551mm2 face=0.7deg slip=3.9mm/0.2deg
+   28.1s pad_pose      d_flat_socket  pose=  6.0mm axis=  0.0deg
+   30.8s insert_start  d_flat_peg     pose= 12.3mm axis=  0.6deg
+   33.5s insert_hover  d_flat_peg     pose= 10.5mm axis=  0.6deg
+   50.1s pick_plan     dual_socket    pose=  1.8mm axis=  0.0deg
+   51.8s pick_closed   dual_socket    pose=  3.0mm axis=  0.3deg
+   58.6s pad_pose      dual_socket    pose=  0.3mm axis=  1.5deg
+   61.3s pick_plan     dual_socket    pose=  0.3mm axis=  1.5deg
+   63.6s pick_closed   dual_socket    pose=  2.3mm axis=  0.8deg
+   75.4s pick_plan     dual_socket    pose=  0.2mm axis=  0.0deg
+   76.9s pick_plan     dual_peg       pose=  1.0mm axis=  0.0deg
+   78.5s pick_closed   dual_peg       pose=  1.1mm axis=  0.0deg pad=488mm2 face=0.1deg
+   79.9s pick_closed   dual_socket    pose=  5.8mm axis=  0.1deg
+   80.9s pick_lifted   dual_socket    pose= 12.0mm axis=  0.8deg slip=6.6mm/0.2deg
+   85.9s pad_pose      dual_peg       pose=  0.4mm axis=  0.2deg
+   86.3s pick_plan     dual_peg       pose=  0.4mm axis=  0.2deg
+   90.9s pick_closed   dual_peg       pose=  6.0mm axis=  0.7deg pad=662mm2 face=1.2deg
+   92.0s pick_lifted   dual_peg       pose=  9.2mm axis=  1.4deg pad=661mm2 face=1.5deg slip=3.9mm/0.4deg
+   98.9s pad_pose      dual_socket    pose=  6.1mm axis=  0.0deg
+  100.6s insert_start  dual_peg       pose=  7.8mm axis=  1.2deg
+  104.2s insert_hover  dual_peg       pose= 11.1mm axis=  1.4deg

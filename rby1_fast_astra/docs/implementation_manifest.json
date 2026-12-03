@@ -1,0 +1,17 @@
+{
+  "sim/fast_assembly/assembly.py": "fe4af1d02877f7e1d31212c169b05920be6eaf60056d1dab843e6f9e37f662d2",
+  "sim/fast_assembly/controller.py": "39536a0994dbff1c462596d60e44506b02fc7503acfb14a95c36eaf97ef9ee6b",
+  "sim/fast_assembly/flipping.py": "f0a0421a232df8174342c1d1106de8a6d83d1a2c904ceef421d2cdb4b4601361",
+  "sim/fast_assembly/fp_pose.py": "32ac893011f3bac6b32f90235dc2632aeabf9081fc0c8b1c2bce725091333a21",
+  "sim/fast_assembly/grasp_library.py": "3bac3717814f37b388890af033693e60bc3af2151795ed7ab105997e70ae090b",
+  "sim/fast_assembly/insertion.py": "9f1787e59b8b1bd759f86b41d99364c94bbc3a3e9599c4c72ba33652e464913c",
+  "sim/fast_assembly/mission.py": "54b66fc086a3425753c697780b7c048865a4903c3bc150f83dbf8d939c350563",
+  "sim/fast_assembly/perception.py": "5599c2ce85d39b0257a35920467ea0b1c4c812bacdc186fe165f684be8f7005f",
+  "sim/fast_assembly/pose_validation.py": "3ac0e695138dd1179b006be0dd8fe85cbdc4c94962d851cadb2210b94a06173d",
+  "sim/fast_assembly/relpose_align.py": "05620ac225d17c038d52f62108b6e7d92a3d81abf76ec445f922859ed704d351",
+  "tools/analyze_gt.py": "0dd5dd5b92024948170af4ec740df6d006dc5f71f4b65d4e8c0edc4cc294334e",
+  "tools/audit_grasp_geometry.py": "04ed6612a263b60dc2dbf81625c8725a162e464b6c660ddf175455c1c42e767e",
+  "tools/eval_fast.py": "3bb78cb78e192eda3087ed8664e4fcf0fde6800e6544bbb9da51e6ca6f540cb8",
+  "tools/run_benchmark.py": "2d23909e9f1689bbbe70bf99cf678fc4d9283cb581124acd7f331c4e053ec71e",
+  "tests/test_astra.py": "87bcc9d0024e6174dd4546c8f2e017e79d5ade9770a3e9a818f9e11ca51ef173"
+}

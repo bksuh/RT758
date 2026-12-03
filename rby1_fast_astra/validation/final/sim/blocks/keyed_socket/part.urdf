@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="keyed_socket">
+  <link name="body">
+    <collision name="c00">
+      <geometry>
+        <box size="0.084 0.066 0.006" />
+      </geometry>
+      <origin xyz="0.0 0.0 0.003" />
+    </collision>
+    <collision name="c01">
+      <geometry>
+        <box size="0.084 0.012 0.033" />
+      </geometry>
+      <origin xyz="0.0 -0.027000000000000003 0.0225" />
+    </collision>
+    <collision name="c02">
+      <geometry>
+        <box size="0.084 0.012 0.033" />
+      </geometry>
+      <origin xyz="0.0 0.027000000000000003 0.0225" />
+    </collision>
+    <collision name="c03">
+      <geometry>
+        <mesh filename="c03.stl" />
+      </geometry>
+    </collision>
+    <collision name="c04">
+      <geometry>
+        <mesh filename="c04.stl" />
+      </geometry>
+    </collision>
+    <collision name="c05">
+      <geometry>
+        <mesh filename="c05.stl" />
+      </geometry>
+    </collision>
+    <collision name="c06">
+      <geometry>
+        <mesh filename="c06.stl" />
+      </geometry>
+    </collision>
+    <collision name="c07">
+      <geometry>
+        <mesh filename="c07.stl" />
+      </geometry>
+    </collision>
+    <collision name="c08">
+      <geometry>
+        <mesh filename="c08.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="body.stl" />
+      </geometry>
+      <material name="socket">
+        <color rgba="0.80 0.46 0.15 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-5.461165049e-05 2.103111041e-19 0.01896601942" rpy="0 0 0" />
+      <mass value="0.21658428" />
+      <inertia ixx="0.000118449534939" ixy="-2.48756499746e-24" ixz="4.18000106796e-08" iyy="0.000174561039591" iyz="3.42415296158e-23" izz="0.000236148238782" />
+    </inertial>
+  </link>
+</robot>

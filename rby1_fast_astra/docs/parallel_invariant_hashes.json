@@ -1,0 +1,8 @@
+{
+  "sim/_1_blocks.py": "c5cb8b6f9fa1e2047a76fbede4cf384d3f96a44f82c4d86109e7088b65b224a2",
+  "sim/_2_scene.py": "c9e5470edbddb332db308de4ee559d1e3561384f3a57d20653397fbcb9d77af9",
+  "sim/scene.py": "e06e6334cec348726c14a97a3288b2e05c096d0f169a0e3a464f61728cbecfa9",
+  "sim/assembly.usda": "9e5cf99b960341e8d633094fd8f8f7a420cd701ed0b3e1e55e8429caf296bf9a",
+  "sim/blocks/mating_frames.json": "2bd3b3febc5bf7173aa5e79763135f1e1d5e73a076f0c48ebe2df05586678d91",
+  "tools/check_pair.py": "e0b1e0e5b79c6f1d030747a35a60bbfd98631dcaa523abafdb31703f9eb899be"
+}

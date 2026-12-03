@@ -1,0 +1,1323 @@
+--- source_snapshot/sim/fast_assembly/assembly.py
++++ astra/sim/fast_assembly/assembly.py
+@@ -28,7 +28,7 @@
+ 
+ # ---------- 2. Peg Grasp Planner (Direct SIDE/DOWN insert-grasp, OR UP quick-pad-tip!) ----------
+ 
+-def plan_peg_insert_pick(T_peg, others_dict, q_now, bias, sock_T_tcp_part=None, sock_gap=0.066, shape=None, for_inbin=False):
++def plan_peg_insert_pick(T_peg, others_dict, q_now, bias, sock_T_tcp_part=None, sock_gap=0.066, shape=None, for_inbin=False, return_candidates=False):
+     """Plan right-arm grasp of a SIDE, LEAN, or DOWN peg so fingers NEVER pass the z=21 mm shoulder!
+ 
+     If `sock_T_tcp_part` and `shape` are provided, verifies zero gripper-vs-gripper OBB overlap
+@@ -39,11 +39,11 @@
+     zp = R[:, 2]
+     state = "down" if zp[2] < -0.8 else ("up" if zp[2] > 0.8 else "side")
+     if state == "up":
+-        return None
++        return [] if return_candidates else None
+ 
+     others_boxes = [part_obbs(oT, orole) for oT, orole in others_dict.values()]
+     q_ik_seed = {**q_now, **READY_ARM["right"]}
+-    best = None
++    candidates = []
+ 
+     def _hands_clear_at_flush(T_tcp_p, peg_w):
+         if sock_T_tcp_part is None or shape is None:
+@@ -102,14 +102,13 @@
+                         continue
+                     # Strongly prefer dead-vertical 0 deg grasp on flat DOWN pegs
+                     cost = width + 0.25 * abs(tilt)
+-                    if best is None or cost < best["cost"]:
+-                        best = {
+-                            "cost": cost, "side": "right", "width": width,
+-                            "gap_open": gap_open, "gap_closed": max(0.0, width - 0.034),
+-                            "frames": {"pre": pre, "hover": hov, "grasp": G, "lift": lift},
+-                            "goals": {"pre": enc_p, "hover": enc_h, "grasp": enc_g, "lift": enc_l},
+-                            "T_tcp_part": np.linalg.inv(G) @ T,
+-                        }
++                    candidates.append({
++                        "cost": cost, "side": "right", "width": width,
++                        "gap_open": gap_open, "gap_closed": max(0.0, width - 0.034),
++                        "frames": {"pre": pre, "hover": hov, "grasp": G, "lift": lift},
++                        "goals": {"pre": enc_p, "hover": enc_h, "grasp": enc_g, "lift": enc_l},
++                        "T_tcp_part": np.linalg.inv(G) @ T,
++                    })
+     else:
+         # SIDE peg: pin is horizontal -> grip base across horizontal non-Z axis,
+         # centred at z_peg = -0.001 m so 32 mm wide fingers stay strictly in [-17, +15] mm (6 mm short of shoulder!).
+@@ -199,15 +198,22 @@
+                         continue
+                     # Strongly reward negative back_dot (wrist aligned behind flat base -> upright vertical in-bin insert!)
+                     cost = width + 0.14 * back_dot
+-                    if best is None or cost < best["cost"]:
+-                        best = {
+-                            "cost": cost, "side": "right", "width": width,
+-                            "gap_open": gap_open, "gap_closed": max(0.0, width - 0.034),
+-                            "frames": {"pre": pre, "hover": hov, "grasp": G, "lift": lift},
+-                            "goals": {"pre": enc_p, "hover": enc_h, "grasp": enc_g, "lift": enc_l},
+-                            "T_tcp_part": np.linalg.inv(G) @ T,
+-                        }
+-    return best
++                    candidates.append({
++                        "cost": cost, "side": "right", "width": width,
++                        "gap_open": gap_open, "gap_closed": max(0.0, width - 0.034),
++                        "frames": {"pre": pre, "hover": hov, "grasp": G, "lift": lift},
++                        "goals": {"pre": enc_p, "hover": enc_h, "grasp": enc_g, "lift": enc_l},
++                        "T_tcp_part": np.linalg.inv(G) @ T,
++                    })
++    from .grasp_library import contact_quality
++    for candidate in candidates:
++        candidate['contact'] = contact_quality(candidate['T_tcp_part'])
++    candidates = [p for p in candidates if p['contact']['area_mm2'] >= 250.
++                  and p['contact']['face_angle_deg'] <= 8.]
++    candidates.sort(key=lambda p: p['cost'])
++    if return_candidates:
++        return candidates
++    return candidates[0] if candidates else None
+ 
+ 
+ def plan_up_peg_tip_to_pad(det, all_parts, q_now, bias, prefer_axis=0, want_up_local=None):
+@@ -389,6 +395,8 @@
+ 
+     ctrl.follow([g_cam], v=ARM_V, a=ARM_A, min_time=0.22)
+     obs = ctrl.settled_obs(timeout=0.30, vel_tol=0.04, min_frames=1)
++    from .relpose_align import wait_render_stable
++    obs, _, _ = wait_render_stable(ctrl, obs, cams=(side, side+'_r'), max_s=0.25)
+     cam, _ = observed_camera(side, obs, ctrl.bias, ctrl.camera_corrections)
+     rgb = obs["rgb"][side]
+     K = np.asarray(obs["K"][side], dtype=np.float64)
+@@ -460,7 +468,8 @@
+         cand_det = fit_blob_6d(
+             b, role, edges, K, cam, head_data=head_data, extra_rests=extra_rests, shape=shape,
+             prior_R=(prior_R if role == "peg" else None),
+-            forced_state=mv_forced_st, facing_prior=mv_facing, stereo_data=stereo_data,
++            forced_state=(mv_forced_st if role != 'peg' else None), facing_prior=mv_facing,
++            stereo_data=stereo_data, keep_hypotheses=(role == 'peg'),
+         )
+         if cand_det is None or cand_det["iou"] < 0.60:
+             continue
+@@ -481,9 +490,13 @@
+             from .stereo_depth import refine_table_det_with_stereo_depth
+             d_pad, _, _ = st_eng.infer_depth(rgb, obs["rgb"][rk], K, STEREO_BASELINES[side])
+             if d_pad is not None:
++                from .pose_validation import validate_pad_rest
++                if validate_pad_rest(det, d_pad, K, cam, shape):
++                    ctrl.log(f"  pad-depth: selected {det['rest']} (surface RMSE {det['rest_depth_rmse_mm']:.1f}mm)")
+                 refine_table_det_with_stereo_depth(det, d_pad, K, cam, shape=shape)
+                 from . import fp_pose as _fp
+-                if _fp.ENABLED and _fp.refine_det(det, role, shape, rgb, d_pad, K, cam, tag=f"pad_{side}_{shape}"):
++                import os
++                if _fp.ENABLED and os.environ.get('ASTRA_TABLE_FP', '0') == '1' and _fp.refine_det(det, role, shape, rgb, d_pad, K, cam, tag=f"pad_{side}_{shape}"):
+                     det["state"] = "up" if det["R"][2, 2] > 0.9 else ("down" if det["R"][2, 2] < -0.9 else "side")
+         except Exception:
+             pass
+@@ -542,6 +555,8 @@
+     T_out = np.eye(4, dtype=np.float64)
+     T_out[:3, :3] = best_R
+     T_out[:3, 3] = p_out
++    ctrl.audit('pad_pose', shape=shape, side=side, role=role, T_part=T_out,
++               rest=det['rest'], forced_state=mv_forced_st, facing=mv_facing, iou=det['iou'])
+     shift_mm = float(np.linalg.norm(p_out[:2] - prior_T[:2, 3])) * 1e3
+     if role == "peg" and shape in ("d_flat", "keyed", "dual") and not vis_resolved:
+         if shift_mm > 55.0 or (state_obs == "down" and shift_mm > 35.0):
+@@ -594,10 +609,15 @@
+     side = plan["side"]
+     goals = plan["goals"]
+     frames = plan["frames"]
++    ctrl.audit("pick_plan", side=side, width=plan["width"], T_part=frames["grasp"] @ plan["T_tcp_part"],
++               T_grasp=frames["grasp"], T_tcp_part=plan["T_tcp_part"])
+ 
+     # High transit -> pre -> hover with jaws open
+     g_pre = {**goals["pre"], **finger_goal(side, plan["gap_open"], ctrl.bias)}
+-    ctrl.follow([g_pre, goals["hover"]], v=ARM_V, a=ARM_A)
++    ctrl.follow([g_pre], v=ARM_V, a=ARM_A)
++    ctrl.open_fingers_settled(side, plan['gap_open'], clear_gap=plan['gap_open']-.003, timeout=.35)
++    ctrl.follow([goals['hover']], v=LOAD_V, a=LOAD_A)
++    ctrl.wait_sim(.12)
+ 
+     # Precision-grasping consumer: apply live background tracker XY delta if target shifted since scan!
+     F_grasp = frames["grasp"].copy()
+@@ -620,13 +640,18 @@
+ 
+     # Servo cleanly into grasp pose
+     g_final, offset, err, _ = ctrl.servo_tcp(
+-        side, F_grasp, g_grasp_seed, tol=0.0018, iters=1, v=LOAD_V, a=LOAD_A, init_offset=sag_hov,
++        side, F_grasp, g_grasp_seed, tol=0.0018, iters=2, v=LOAD_V, a=LOAD_A,
++        init_offset=sag_hov, settle_s=.12, max_block=.012,
+     )
+-    if g_final is None:
++    if g_final is None or float(np.linalg.norm(err)) > .008:
++        ctrl.log(f"  pick {side}: approach did not settle ({np.linalg.norm(err)*1e3:.1f}mm); retreating")
++        ctrl.follow([goals['pre']], v=LOAD_V, a=LOAD_A)
+         return False, None
+ 
+     # Close fingers until fully settled on part and verify contact width!
+     gap_now = ctrl.close_fingers_settled(side, plan["gap_closed"], timeout=0.45)
++    ctrl.audit("pick_closed", side=side, gap=gap_now, width=plan["width"],
++               T_part=F_grasp @ plan["T_tcp_part"], T_tcp=ctrl.tcp(side))
+     sock_ok_alt = (side == "left" and plan["width"] in (SOCK_D, SOCK_W) and 0.056 <= gap_now <= 0.088)
+     if abs(gap_now - plan["width"]) > 0.009 and not sock_ok_alt:
+         ctrl.log(f"  pick {side} failed width check ({gap_now*1e3:.1f} vs {plan['width']*1e3:.1f}mm)")
+@@ -645,6 +670,7 @@
+     F_lift[:3, 3] += offset
+     g_lift = solve_ik_multi(side, F_lift, {**ctrl.latest()["q"], **g_final}, ctrl.bias, restarts=0) or goals["lift"]
+     ctrl.follow([g_lift], v=LOAD_V, a=LOAD_A)
++    ctrl.audit("pick_lifted", side=side, gap=ctrl.gap(side), T_tcp=ctrl.tcp(side), T_tcp_part=T_tcp_part)
+     return True, T_tcp_part
+ 
+ 
+@@ -735,7 +761,7 @@
+     return None
+ 
+ 
+-def plan_inbin_assembly(shape, T_tcp_sock, T_tcp_peg, q_now, bias, slot_index=0, sock_gap=0.066, peg_gap=0.054, used_slots=None):
++def plan_inbin_assembly(shape, T_tcp_sock, T_tcp_peg, q_now, bias, slot_index=0, sock_gap=0.066, peg_gap=0.054, used_slots=None, time_budget_s=5.0):
+     """Plan joint in-bin assembly:
+       1) Left arm sets UP socket dead-flat upright on BIN_FLOOR + 5mm (zero bounce!) and retracts.
+       2) Right arm inserts peg straight vertically down into the stationary socket on BIN_FLOOR!
+@@ -778,7 +804,7 @@
+             yaw_offs.append(-ang)
+     cardinal_yaws = list(axis_yaws)
+     extra_yaws = [yaw_now + dy for dy in yaw_offs]
+-    t_end = _time.perf_counter() + 5.0
++    t_end = _time.perf_counter() + time_budget_s
+     peg_is_vert = bool(abs(float(T_tcp_peg[2, 2])) > 0.94)
+ 
+     # Pass 1: ALWAYS sweep the 4 cardinal axis_yaws across ALL slots & (t0_left, t0_right) waist pairs FIRST (~0.2s!)
+@@ -888,7 +914,7 @@
+ 
+ 
+ def plan_table_center_assembly(shape, T_tcp_sock, T_tcp_peg, q_now, bias, remaining_others,
+-                               slot_index=0, sock_gap=0.066, peg_gap=0.054, used_slots=None):
++                               slot_index=0, sock_gap=0.066, peg_gap=0.054, used_slots=None, time_budget_s=4.5):
+     """Plan upright vertical assembly on an OPEN center-table spot (x~0.48, y~0.00, ZERO bin walls!)
+     followed by single-arm carry of ONLY the yellow socket (6mm side clearance + 16.5mm palm clearance
+     around the seated blue peg!) into ANY of the 5 bin slots (left arm for +Y, right arm for -Y)!"""
+@@ -1015,7 +1041,7 @@
+                                     }
+         return None
+ 
+-    t_end = _time.perf_counter() + 4.5
++    t_end = _time.perf_counter() + time_budget_s
+     q_t = {**q_now, "torso_0": 0.0}
+     q_lb = {**q_t, **finger_goal("left", sock_gap, bias)}
+     q_rb = {**q_t, **finger_goal("right", peg_gap, bias)}
+@@ -1232,9 +1258,13 @@
+             lambda: (
+                 plan_up_peg_tip_to_pad(peg_det, all_parts, q0, ctrl.bias, prefer_axis=0)
+                 if peg_det["state"] == "up"
+-                else plan_peg_insert_pick(peg_det["T"], peg_others, q0, ctrl.bias, for_inbin=True)
++                else plan_peg_insert_pick(peg_det["T"], peg_others, q0, ctrl.bias, for_inbin=True, return_candidates=True)
+             ),
+         )
++        peg_candidates = []
++        if peg_det['state'] != 'up':
++            peg_candidates = peg_prep_plan
++            peg_prep_plan = peg_candidates[0] if peg_candidates else None
+         if sock_top_plan is not None and peg_prep_plan is not None:
+             # Pre-pick feasibility check for direct SIDE/DOWN pegs BEFORE moving either arm!
+             # Eliminates 100% of wasted "pick up socket -> plan fails -> put socket back down" cycles!
+@@ -1243,18 +1273,37 @@
+                 pre_ok = plan_inbin_assembly(
+                     shape, sock_top_plan["T_tcp_part"], peg_prep_plan["T_tcp_part"], q_pre_chk, ctrl.bias,
+                     slot_index=slot_index, sock_gap=sock_top_plan["width"], peg_gap=peg_prep_plan["width"],
+-                    used_slots=used_slots,
++                    used_slots=used_slots, time_budget_s=1.0,
+                 )
+                 if pre_ok is None:
++                    # A locally cheap grasp can make the final mating pose
++                    # unreachable. Try other jaw signs/angles before moving.
++                    for candidate in peg_candidates[1:5]:
++                        pre_ok = plan_inbin_assembly(
++                            shape, sock_top_plan['T_tcp_part'], candidate['T_tcp_part'], q_pre_chk, ctrl.bias,
++                            slot_index=slot_index, sock_gap=sock_top_plan['width'], peg_gap=candidate['width'],
++                            used_slots=used_slots, time_budget_s=.65,
++                        )
++                        if pre_ok is not None:
++                            peg_prep_plan = candidate
++                            ctrl.log(f"  grasp-selection {shape}: chose reachable mating grasp from {len(peg_candidates)} candidates")
++                            break
++                if pre_ok is None:
+                     rem_o0 = {pid: (d["T"], d["role"]) for pid, d in all_parts.items() if pid not in (sock_det["id"], peg_det["id"])}
+-                    pre_ok = plan_table_center_assembly(
+-                        shape, sock_top_plan["T_tcp_part"], peg_prep_plan["T_tcp_part"], q_pre_chk, ctrl.bias, rem_o0,
+-                        slot_index=slot_index, sock_gap=sock_top_plan["width"], peg_gap=peg_prep_plan["width"],
+-                        used_slots=used_slots,
+-                    )
++                    for candidate in peg_candidates[:4]:
++                        pre_ok = plan_table_center_assembly(
++                            shape, sock_top_plan['T_tcp_part'], candidate['T_tcp_part'], q_pre_chk, ctrl.bias, rem_o0,
++                            slot_index=slot_index, sock_gap=sock_top_plan['width'], peg_gap=candidate['width'],
++                            used_slots=used_slots, time_budget_s=1.0,
++                        )
++                        if pre_ok is not None:
++                            peg_prep_plan = candidate
++                            break
+                 if pre_ok is None:
+                     ctrl.log(f"  assemble {shape}: pre-pick joint plan infeasible (zero wasted motion!)")
+                     return False
++                ctrl.audit('grasp_selection', shape=shape, candidates=len(peg_candidates),
++                           contact=peg_prep_plan.get('contact'), T_tcp_part=peg_prep_plan['T_tcp_part'], mode=pre_ok['mode'])
+ 
+             # Phase 1: Left picks UP socket straight top-down IN PARALLEL with right peg tip+pad-view!
+             def _left_top_pick():
+@@ -1402,7 +1451,28 @@
+                         Ts_meas = Ts_flat
+                         sock_verified = True
+                         try:
+-                            T_obs, st_obs = observe_staging_pad_part(ctrl, "left", "socket", Ts_flat, shape=shape)
++                            # Relative FP alignment cancels the small common
++                            # socket/peg world-frame error. When HEAD already
++                            # sees the dropped socket, avoid an extra BEV trip.
++                            import os
++                            from . import fp_pose as _fp
++                            quick_seen = False
++                            if not is_table_center and _fp.ENABLED and os.environ.get('ASTRA_FAST_SOCKET_VIEW', '0') == '1':
++                                from .calibration import observed_camera
++                                obs_q = ctrl.settled_obs(timeout=.18, vel_tol=.05, min_frames=1)
++                                cam_q, _ = observed_camera('head', obs_q, ctrl.bias, ctrl.camera_corrections)
++                                vis_q, pixels_q = _fp.socket_visibility(
++                                    shape, Ts_flat, ctrl.tcp('right') @ T_tcp_peg,
++                                    obs_q['rgb']['head'], np.asarray(obs_q['K']['head']), cam_q,
++                                )
++                                quick_seen = vis_q >= .60 and pixels_q >= 300
++                                ctrl.audit('socket_head_check', shape=shape, visible_fraction=vis_q,
++                                           accepted=quick_seen, T_socket=Ts_flat)
++                            if quick_seen:
++                                T_obs, st_obs = Ts_flat, 'up'
++                                ctrl.log(f"  socket {shape}: HEAD visible {vis_q:.2f}; relative pose alignment will refine")
++                            else:
++                                T_obs, st_obs = observe_staging_pad_part(ctrl, "left", "socket", Ts_flat, shape=shape)
+                             if T_obs is not None:
+                                 c_obs = T_obs[:3, 3] + T_obs[:3, :3] @ np.array([0.0, 0.0, 0.5 * SOCK_H])
+                                 c_flat = Ts_flat[:3, 3] + Ts_flat[:3, :3] @ np.array([0.0, 0.0, 0.5 * SOCK_H])
+@@ -1544,14 +1614,14 @@
+                         if seated:
+                             delivered = execute_assembled_pair_carry(ctrl, inbin["carry"], Ts_settled, slot_state=slot_state)
+                         ctrl.log(
+-                            f"DELIVERED {shape} via CENTER-TABLE ASSEMBLY -> {inbin['carry']['side'].upper()} CARRY into slot {slot_index} "
++                            f"{'DELIVERED' if seated and delivered else 'FAILED'} {shape} via CENTER-TABLE ASSEMBLY -> {inbin['carry']['side'].upper()} CARRY into slot {slot_index} "
+                             f"in {ctrl.sim_time() - t0:.2f}s sim (seated={seated}, carried={delivered})"
+                         )
+                         return bool(seated and delivered)
+                     if abs(t0_l) > 1e-3 or abs(t0_r) > 1e-3:
+                         ctrl.move({"torso_0": 0.0}, v=TORSO_V, a=TORSO_A, min_time=0.22)
+                     ctrl.log(
+-                        f"DELIVERED {shape} via DIRECT IN-BIN ASSEMBLY into slot {slot_index} "
++                        f"{'DELIVERED' if seated else 'FAILED'} {shape} via DIRECT IN-BIN ASSEMBLY into slot {slot_index} "
+                         f"in {ctrl.sim_time() - t0:.2f}s sim (seated={seated})"
+                     )
+                     return seated
+--- source_snapshot/sim/fast_assembly/controller.py
++++ astra/sim/fast_assembly/controller.py
+@@ -88,6 +88,23 @@
+         with self._log_lock:
+             self.logs.append(line)
+         print(line, flush=True)
++
++    def audit(self, event, **fields):
++        """Write policy estimates for offline comparison; never read evaluator GT."""
++        import json
++        import os
++        path = os.environ.get("ASTRA_AUDIT_PATH")
++        if not path:
++            return
++        obs = self.latest()
++        record = {"event": event, "sim_s": float(obs["time"]), "wall_s": self.wall_time(),
++                  "phase": self.phase, "q": dict(obs["q"]), **fields}
++        def encode(value):
++            if hasattr(value, "tolist"):
++                return value.tolist()
++            raise TypeError(type(value).__name__)
++        with self._log_lock, open(path, "a") as stream:
++            stream.write(json.dumps(record, default=encode) + "\n")
+ 
+     def start(self, mission_fn=None):
+         fn = mission_fn or self._mission_fn
+--- source_snapshot/sim/fast_assembly/flipping.py
++++ astra/sim/fast_assembly/flipping.py
+@@ -490,13 +490,15 @@
+     i_app = kinds.index("approach")
+     i_ret = kinds.index("retreat")
+ 
+-    # 1. Open jaws & reach smoothly to grasp pose
+-    reach = [dict(g) for g in goals[: i_app + 1]]
++    # Stop above the part before compensating gravity sag. Previously the fast
++    # reach first plunged into the part, then measured sag after disturbing it.
++    reach = [dict(g) for g in goals[:i_app]]
+     reach[0].update(finger_goal(side, plan["gap_open"], ctrl.bias))
+     ctrl.follow(reach, v=ARM_V, a=ARM_A)
+ 
+     # 2. Live tracker XY refinement + 1-step encoder sag correction before closing jaws!
+-    ctrl.wait_sim(0.06)
++    ctrl.open_fingers_settled(side, plan['gap_open'], clear_gap=plan['gap_open']-.003, timeout=.35)
++    ctrl.wait_sim(0.12)
+     F_target_app = frames[i_app].copy()
+     tracker = getattr(ctrl, "tracker", None)
+     if tracker is not None and plan.get("track_uid") is not None and plan.get("planned_xy") is not None:
+@@ -504,22 +506,21 @@
+         if float(np.linalg.norm(dxy)) >= 0.004:
+             F_target_app[:2, 3] += dxy
+             ctrl.log(f"  flip {side} {plan['track_uid']}: live tracker XY refine ({dxy[0]*1e3:+.1f},{dxy[1]*1e3:+.1f})mm")
+-    err = ctrl.tcp(side)[:3, 3] - F_target_app[:3, 3]
+-    offset = -err if float(np.linalg.norm(err)) > 0.0015 else np.zeros(3)
+-    grasp_goal = goals[i_app]
+-    if np.any(offset):
+-        off_n = float(np.linalg.norm(offset))
+-        if off_n > 0.030:
+-            offset *= 0.030 / off_n
+-        F_corr = F_target_app.copy()
+-        F_corr[:3, 3] += offset
+-        sol = solve_ik_multi(side, F_corr, {**ctrl.latest()["q"], **grasp_goal}, ctrl.bias, restarts=0)
+-        if sol is not None:
+-            grasp_goal = sol
+-            ctrl.follow([grasp_goal], v=ARM_V, a=ARM_A, min_time=0.12)
++    sag_pre = np.clip(frames[i_app-1][:3, 3] - ctrl.tcp(side)[:3, 3], -0.015, 0.015)
++    T_part_plan = plan['frames'][i_app] @ plan['part_in_hand']
++    ctrl.audit('pick_plan', side=side, width=plan['width'], T_part=T_part_plan,
++               T_grasp=F_target_app, flip=True)
++    grasp_goal, offset, _, _ = ctrl.servo_tcp(
++        side, F_target_app, goals[i_app], tol=0.0018, iters=2,
++        v=LOAD_V, a=LOAD_A, init_offset=sag_pre, settle_s=.12,
++    )
++    if grasp_goal is None:
++        return False
+ 
+     # 3. Close fingers until settled & verify grip width (accept 66/84mm socket or 54/72mm peg axis swap if solidly held!)
+     gap_now = ctrl.close_fingers_settled(side, plan["gap_closed"], timeout=0.40)
++    ctrl.audit('pick_closed', side=side, width=plan['width'], gap=gap_now,
++               T_part=T_part_plan, T_tcp=ctrl.tcp(side), flip=True)
+     is_sock_alt = (plan.get("role") == "socket" and 0.036 <= gap_now <= 0.092 and abs(gap_now - plan["width"]) <= 0.022)
+     # With 120N u=2.2 rubber jaws, a solid pin clamp (28..42mm) or base clamp (46..78mm) both flip SIDE pegs cleanly!
+     is_peg_alt = (plan.get("role") == "peg" and 0.028 <= gap_now <= 0.078)
+@@ -551,12 +552,34 @@
+     return True
+ 
+ 
+-def execute_flip_sequence(ctrl, steps):
+-    """Execute a 1-step (SIDE->UP) or 2-step compound (DOWN->SIDE->UP) flip sequence."""
++def execute_flip_sequence(ctrl, steps, target_det=None, all_parts=None):
++    """Re-observe a released part before the second grasp of a compound flip."""
+     for idx, st in enumerate(steps):
++        if idx and target_det is not None and all_parts is not None:
++            from .assembly import observe_staging_pad_part
++            side, role = st['side'], st['role']
++            shape = target_det.get('label')
++            if shape == 'unknown':
++                shape = None
++            actual, state = observe_staging_pad_part(ctrl, side, role, steps[idx-1]['settled_part'], shape=shape)
++            if actual is None:
++                ctrl.log(f"  flip {side}: second grasp cancelled; released part not observed")
++                return False
++            # Keep the caller's tracker update honest even when replanning fails.
++            st['settled_part'], st['goal_state'] = actual, state
++            if state == 'up':
++                return True
++            d = dict(target_det, T=actual, R=actual[:3,:3], p=actual[:3,3], state=state)
++            scene = {**all_parts, d['id']: d}
++            fresh = plan_single_step_flip(side, d, scene, ctrl.latest()['q'], ctrl.bias,
++                                          require_in_zone=True, max_ik=70, time_budget_s=1.3)
++            if fresh is None:
++                ctrl.log(f"  flip {side}: measured second grasp infeasible; keeping observed {state} pose")
++                return True
++            steps[idx] = st = fresh
+         ok = execute_flip_step(ctrl, st)
+         if not ok:
+-            return idx > 0
++            return False
+     return True
+ 
+ 
+--- source_snapshot/sim/fast_assembly/fp_pose.py
++++ astra/sim/fast_assembly/fp_pose.py
+@@ -268,12 +268,29 @@
+         reason = "socket jump > 15 mm"
+     elif sock_tilt > SOCK_TILT_MAX_DEG:
+         reason = f"socket fit tilted {sock_tilt:.1f} deg (it stands on the floor)"
+-    elif tilt > PEG_TILT_MAX_DEG:
++    geometry_ok = not reason
++    if geometry_ok and tilt > PEG_TILT_MAX_DEG:
+         reason = f"peg tilt correction {tilt:.1f} deg too large"
+     ok = not reason
+     out.update(ok=ok, Tp_rel=Tp_rel, lat_mm=float(np.linalg.norm(dw[:2]) * 1e3), dz_mm=float(dw[2] * 1e3),
+-               tilt_deg=tilt, ms=ms_s + ms_p, sock_tilt_deg=sock_tilt, dz_fp_ignored_mm=dz_fp * 1e3, reason=reason)
++               tilt_deg=tilt, ms=ms_s + ms_p, sock_tilt_deg=sock_tilt, dz_fp_ignored_mm=dz_fp * 1e3, reason=reason,
++               geometry_ok=geometry_ok, needs_confirmation=bool(geometry_ok and tilt >= 12.0))
+     dump(tag, rgb, K, T_world_cam, [(f"{shape}_socket", T_sock_prior, Ts), (f"{shape}_peg", T_peg_prior, Tp)],
+          f"ok={ok} lat={out['lat_mm']:.1f}mm tilt={out['tilt_deg']:.1f}d sock_tilt_raw={sock_tilt:.1f}d "
+          f"dz_ignored={dz_fp*1e3:+.1f}mm {out['ms']:.0f}ms {reason}")
+     return out
++
++
++def confirm_large_tilt(first, second, tcp_first, tcp_second):
++    """Accept a large slip only when two fresh observations agree in hand frame.
++
++    A fixed 5-degree cutoff threw away repeatedly observed real 28-degree slips.
++    This guard retains the socket/translation checks and rejects disagreement.
++    """
++    if not first.get("geometry_ok") or not second.get("geometry_ok"):
++        return False
++    if max(first["tilt_deg"], second["tilt_deg"]) > 35.0:
++        return False
++    a = np.linalg.inv(tcp_first) @ first["Tp_rel"]
++    b = np.linalg.inv(tcp_second) @ second["Tp_rel"]
++    return bool(_rot_deg(a[:3, :3], b[:3, :3]) <= 2.5 and np.linalg.norm(a[:3, 3] - b[:3, 3]) <= .003)
+--- source_snapshot/sim/fast_assembly/grasp_library.py
++++ astra/sim/fast_assembly/grasp_library.py
+@@ -0,0 +1,57 @@
++"""CAD-only parallel-jaw contact geometry, independent of seeds and simulator GT.
++
++The base faces are shared by all five pegs. Candidate contact patches are clipped
++against the real 32 x 62 mm finger pads instead of treating a single deepest
++finger corner as evidence of a stable grasp.
++"""
++import numpy as np
++
++from .config import FINGER_BOTTOM_IN_TCP, FINGER_WIDTH, PALM_BOTTOM_IN_TCP, PEG_BASE_H, PEG_D, PEG_W
++
++
++def _clip(poly, axis, bound, keep_less):
++    out = []
++    if not len(poly):
++        return np.empty((0, 2))
++    prev = poly[-1]
++    prev_in = prev[axis] <= bound if keep_less else prev[axis] >= bound
++    for cur in poly:
++        cur_in = cur[axis] <= bound if keep_less else cur[axis] >= bound
++        if cur_in != prev_in:
++            t = (bound - prev[axis]) / (cur[axis] - prev[axis])
++            out.append(prev + t * (cur - prev))
++        if cur_in:
++            out.append(cur)
++        prev, prev_in = cur, cur_in
++    return np.asarray(out).reshape(-1, 2)
++
++
++def contact_quality(T_tcp_part):
++    """Minimum flat contact area on the two opposite peg-base faces (mm²)."""
++    T = np.asarray(T_tcp_part, float)
++    R, p = T[:3, :3], T[:3, 3]
++    axis = int(np.argmax(np.abs(R[0, :2])))
++    other = 1 - axis
++    spans = (PEG_W, PEG_D)
++    angle = float(np.degrees(np.arccos(np.clip(abs(R[0, axis]), 0, 1))))
++    areas, centroids = [], []
++    # Trim the beveled boundary by 1 mm: contact only on the base's flat core.
++    for sign in (-1, 1):
++        pts = np.zeros((4, 3))
++        pts[:, axis] = sign * spans[axis] / 2
++        pts[:, other] = [-spans[other]/2 + .001, spans[other]/2 - .001,
++                         spans[other]/2 - .001, -spans[other]/2 + .001]
++        pts[:, 2] = [.001, .001, PEG_BASE_H-.001, PEG_BASE_H-.001]
++        poly = (pts @ R.T + p)[:, 1:]
++        for a, b, less in ((0, -FINGER_WIDTH/2, False), (0, FINGER_WIDTH/2, True),
++                           (1, FINGER_BOTTOM_IN_TCP, False), (1, PALM_BOTTOM_IN_TCP+.0015, True)):
++            poly = _clip(poly, a, b, less)
++        if len(poly) < 3:
++            areas.append(0.0)
++            continue
++        cross = poly[:, 0] * np.roll(poly[:, 1], -1) - np.roll(poly[:, 0], -1) * poly[:, 1]
++        area = abs(float(cross.sum())) / 2
++        areas.append(area * 1e6)
++        centroids.append(np.mean(poly, axis=0))
++    return {"area_mm2": min(areas), "face_angle_deg": angle,
++            "closing_offset_mm": abs(float(p[0]))*1e3, "axis": axis}
+--- source_snapshot/sim/fast_assembly/insertion.py
++++ astra/sim/fast_assembly/insertion.py
+@@ -153,6 +153,7 @@
+     cat = _catalog()
+     T_sock_eff = np.asarray(T_sock_settled, dtype=np.float64).copy()
+     T_tcp_peg = np.asarray(T_tcp_peg, dtype=np.float64).copy()
++    ctrl.audit("insert_start", shape=shape, T_socket=T_sock_eff, T_tcp=ctrl.tcp("right"), T_tcp_part=T_tcp_peg)
+     inv_peg = np.linalg.inv(T_tcp_peg)
+ 
+     u_x = T_sock_eff[:3, 0].copy()
+@@ -220,6 +221,7 @@
+     )
+     if g_ent is None:
+         return False
++    ctrl.audit("insert_hover", shape=shape, T_socket=T_sock_eff, T_tcp=ctrl.tcp("right"), T_tcp_part=T_tcp_peg)
+ 
+     trk_vis = getattr(ctrl, "tracker", None)
+     st_eng = getattr(ctrl, "stereo_engine", None)
+@@ -264,6 +266,37 @@
+                 Tc_n, _ = observed_camera(cam_n, obs_fp, ctrl.bias, ctrl.camera_corrections)
+                 fp = _fp.insertion_relpose(shape, obs_fp["rgb"][cam_n], dep_n, K_n, np.asarray(Tc_n, float),
+                                            T_sock_eff, Tp_ent_live, tag=f"{tag}{it}_{shape}")
++                if fp.get("needs_confirmation") and os.environ.get("ASTRA_TILT_CONSENSUS", "1") == "1":
++                    # Acquire a genuinely new, settled stereo frame; retrying the
++                    # same RGB/depth would merely repeat the same deterministic fit.
++                    ctrl.wait_sim(0.10)
++                    obs2, _, _ = wait_render_stable(ctrl, ctrl.latest())
++                    tcp2 = tcp_pose("right", obs2["q"], ctrl.bias)
++                    Tc2, _ = observed_camera(cam_n, obs2, ctrl.bias, ctrl.camera_corrections)
++                    dep2, _, _ = st_eng.infer_depth(obs2["rgb"][cam_n], obs2["rgb"][f"{cam_n}_r"], K_n, STEREO_BASELINES[cam_n])
++                    fp2 = _fp.insertion_relpose(shape, obs2["rgb"][cam_n], dep2, K_n, np.asarray(Tc2, float),
++                                               T_sock_eff, tcp2 @ T_tcp_peg, tag=f"{tag}{it}_confirm_{shape}")
++                    agreed = _fp.confirm_large_tilt(fp, fp2, T_tcp_r_now, tcp2)
++                    ctrl.log(f"  tilt-confirm {shape}: {fp['tilt_deg']:.1f}/{fp2['tilt_deg']:.1f}deg agree={agreed}")
++                    ctrl.audit("tilt_confirmation", shape=shape, accepted=agreed, first=fp, second=fp2)
++                    if not agreed:
++                        # Disagreement is not evidence of a real lean. Use an
++                        # independent stereo surface normal to distinguish FP
++                        # fit noise from a physically tilted base.
++                        from .pose_validation import observed_base_plane
++                        plane = observed_base_plane(shape, obs2['rgb'][cam_n], dep2, K_n,
++                                                    np.asarray(Tc2), tcp2 @ T_tcp_peg)
++                        ctrl.audit('base_plane_check', shape=shape, result=plane)
++                        if plane is None or plane['angle_deg'] > 4.0:
++                            return False
++                        ctrl.log(f"  stereo base {shape}: upright {plane['angle_deg']:.1f}deg; rejecting inconsistent FP tilt")
++                        fp = fp2
++                        fp['ok'], fp['reason'] = False, 'stereo base upright; use constrained alignment'
++                    else:
++                        fp = fp2
++                        fp["ok"], fp["reason"] = True, "consistent in-hand tilt"
++                    T_tcp_r_now = tcp2
++                    Tp_ent_live = tcp2 @ T_tcp_peg
+                 ctrl.log(
+                     f"  {tag}-fp16[{it}]({cam_n[0].upper()},vis "
+                     + ",".join(f"{c[0].upper()}={v[0]:.2f}" for c, v in vis.items())
+@@ -282,8 +315,15 @@
+                     T_tcp_peg = np.linalg.inv(T_tcp_r_now) @ fp["Tp_rel"]
+                     inv_peg = np.linalg.inv(T_tcp_peg)
+                     T_ent_c = _peg_tcp(target_depth)
++                    from .collision import config_hit
++                    g_fit = solve_ik_multi("right", T_ent_c, ctrl.latest()["q"], ctrl.bias, restarts=2,
++                                          accept_fn=lambda e: config_hit({**ctrl.latest()["q"], **e}, ctrl.bias,
++                                                                        sides=("right",), check_self=True) is None)
++                    if g_fit is None:
++                        ctrl.log(f"  {tag} {shape}: corrected grasp cannot reach upright insertion; stopping")
++                        return False
+                     g_c, sag_c, _, _ = ctrl.servo_tcp(
+-                        "right", T_ent_c, g_ent, tol=0.0015, iters=1, v=INSERT_V, a=INSERT_A,
++                        "right", T_ent_c, g_fit, tol=0.0015, iters=1, v=INSERT_V, a=INSERT_A,
+                         settle_s=0.05, init_offset=sag_free,
+                     )
+                     if g_c is not None:
+@@ -428,10 +468,25 @@
+                     break
+             else:
+                 break
++        return True
++
++    def _abort_alignment():
++        ctrl.log(f"  insert {shape}: unresolved in-hand pose; no leaning insertion attempted")
++        ctrl.audit("insert_aborted_pose", shape=shape, T_tcp_part=T_tcp_peg)
++        if g_hi is not None:
++            ctrl.follow([g_hi], v=LOAD_V, a=LOAD_A)
++        # Existing failure recovery opens over the right pickup side, never over
++        # the socket or the completed pairs.
++        if abs(ctrl.latest()["q"].get("torso_0", 0.0)) > 1e-3:
++            ctrl.move({"torso_0": 0.0}, v=TORSO_V, a=TORSO_A, min_time=0.22)
++        ctrl.follow([READY_ARM["right"]], v=LOAD_V, a=LOAD_A)
++        ctrl.open_fingers_settled("right", 0.095, clear_gap=0.086)
++        return False
+ 
+     # Early-Hover PBVS at -35mm (combined aligned descent directly to -10mm!) + 1 fine polish check at -10mm!
+     try:
+-        _run_pbvs_align(max_iters=1, tag="hover-pbvs", target_depth=-0.010)
++        if not _run_pbvs_align(max_iters=1, tag="hover-pbvs", target_depth=-0.010):
++            return _abort_alignment()
+     except Exception as exc:
+         ctrl.log(f"  hover-pbvs {shape}: skipped ({exc!r})")
+     # Ensure we are cleanly at entry (-10mm) with updated free-air gravity sag before fine check & descent
+@@ -444,7 +499,8 @@
+         if g_e2 is not None:
+             g_ent, sag_free = g_e2, sag_e2
+     try:
+-        _run_pbvs_align(max_iters=1, tag="pbvs", target_depth=-0.010)
++        if not _run_pbvs_align(max_iters=1, tag="pbvs", target_depth=-0.010):
++            return _abort_alignment()
+     except Exception as exc:
+         ctrl.log(f"  pbvs {shape}: skipped ({exc!r})")
+ 
+@@ -481,7 +537,8 @@
+             else:
+                 g_ent, sag_free = g_re, sag_re
+             try:
+-                _run_pbvs_align(max_iters=2, tag=f"recenter{cycle_idx}", multi_start=True)
++                if not _run_pbvs_align(max_iters=2, tag=f"recenter{cycle_idx}", multi_start=True):
++                    return _abort_alignment()
+             except Exception:
+                 pass
+ 
+--- source_snapshot/sim/fast_assembly/mission.py
++++ astra/sim/fast_assembly/mission.py
+@@ -105,7 +105,10 @@
+             if abs(axis[2]) > 0.35:
+                 continue
+             for sgn in (1.0, -1.0):
+-                G = down_frame([o[0], o[1], z_g], sgn * axis)
++                # CAD socket origin is the centre of its bottom face, not its
++                # volume centre. On SIDE this is a 19.5 mm horizontal offset.
++                centre = o + R @ np.array([0., 0., SOCK_H/2]) if role == 'socket' else o
++                G = down_frame([centre[0], centre[1], z_g], sgn * axis)
+                 gap_open = None
+                 for cg in (min(MAX_GRIP_GAP, width + 0.018), min(MAX_GRIP_GAP, width + 0.010)):
+                     if gripper_clear_3d(G, cg, others_boxes, table_margin=0.002, part_margin=0.001):
+@@ -154,9 +157,7 @@
+                 ctrl.servo_tcp(side, G_dst, e_dst, tol=0.003, iters=1, v=LOAD_V, a=LOAD_A, settle_s=0.06)
+                 ctrl.open_fingers_settled(side, gap_open, clear_gap=width + 0.012)
+                 ctrl.follow([e_ab, READY_ARM[side]], v=ARM_V, a=ARM_A)
+-                T_dst = T.copy()
+-                T_dst[0, 3] = float(dest_xy[0])
+-                T_dst[1, 3] = float(dest_xy[1])
++                T_dst = G_dst @ plan['T_tcp_part']
+                 if getattr(ctrl, "tracker", None) is not None:
+                     ctrl.tracker.mark_placed(side, uid, T_new=T_dst, state_new=det.get("state"))
+                 recent_uids.append(uid)
+@@ -187,6 +188,19 @@
+         return (bad_clip, int(d.get("flip_failures", 0)), tries, matches_partner, is_down, unknown_dir, -clr)
+ 
+     return sorted([d for d in dets if not d["verified_up"] and d["id"] not in skip], key=_key)
++
++
++def direct_peg_ready(det):
++    """Inverted pegs already expose their base: do not flip them upright first.
++
++    Asymmetric inverted parts may have a half-turn ambiguity; the insertion
++    controller already has an observed rim-stall half-turn recovery.
++    """
++    if det.get("verified_up"):
++        return True
++    if det["state"] == "down":
++        return det.get("label") in SHAPES
++    return det["state"] == "side" and det.get("label") in SHAPES
+ 
+ 
+ def run_mission(ctrl):
+@@ -271,6 +285,8 @@
+             tracker.set_mission_state(phase=ctrl.phase, assembled=assembled, remaining=remaining_shapes)
+             t_scan = time.perf_counter()
+             obs = ctrl.settled_obs(timeout=0.35, vel_tol=0.03, min_frames=1)
++            from .relpose_align import wait_render_stable
++            obs, _, _ = wait_render_stable(ctrl, obs, cams=tuple(obs['rgb']), max_s=0.25)
+             known_map = {
+                 "left": tracker.get_known_shapes_map("left", remaining_shapes),
+                 "right": tracker.get_known_shapes_map("right", remaining_shapes),
+@@ -287,7 +303,7 @@
+             right_dets = scene["right"]
+             # ---- rby1_stereo_precision: FoundationPose TRT-FP16 refinement of every labelled table detection ----
+             from . import fp_pose as _fp
+-            if _fp.ENABLED and stereo_engine is not None and getattr(stereo_engine, "available", False):
++            if os.environ.get("ASTRA_TABLE_FP", "0") == "1" and _fp.ENABLED and stereo_engine is not None and getattr(stereo_engine, "available", False):
+                 _t_fp = time.perf_counter()
+                 _n_ok = _n_all = 0
+                 for _side, _role, _dets in (("left", "socket", left_dets), ("right", "peg", right_dets)):
+@@ -305,6 +321,8 @@
+                 ctrl.log(f"  FP-TRT16 scan refine: {_n_ok}/{_n_all} labelled parts refined in {(time.perf_counter()-_t_fp)*1e3:.0f}ms")
+             mem_restored = trk_info["left"] + trk_info["right"]
+             all_parts = {d["id"]: d for d in left_dets + right_dets}
++            ctrl.audit("scan", bias=ctrl.bias, detections=[{k: d.get(k) for k in ("id", "track_uid", "role", "label", "state", "T", "cnn_prob", "side_oriented", "direction_known")}
++                                          for d in left_dets + right_dets])
+ 
+             up_socks = {d["label"]: d for d in left_dets if d["verified_up"] and d["label"] in remaining_shapes}
+             # Direct-ready pegs:
+@@ -313,11 +331,7 @@
+             # - ANY asymmetric ('d_flat', 'keyed', 'dual') SIDE peg whose 0° vs 180° CAD silhouette is clearly resolved!
+             up_pegs = {
+                 d["label"]: d for d in right_dets
+-                if (
+-                    d["verified_up"]
+-                    or (d["state"] in ("side", "down") and d["label"] in ("round", "square"))
+-                    or (d["state"] == "side" and d.get("side_oriented"))
+-                )
++                if direct_peg_ready(d)
+                 and d["label"] in remaining_shapes
+             }
+             def _tag(d):
+@@ -510,6 +524,13 @@
+             }
+             cand_pegs = _rank_non_up(right_dets, attempts, wanted_shapes=up_socks.keys(), skip_ids=ready_peg_ids)
+             cand_socks = _rank_non_up(left_dets, attempts, wanted_shapes=up_pegs.keys())
++            # Prepare the partner of a direct grasp before a pair that still
++            # requires a peg tip/regrasp. Never turn a usable DOWN peg into UP.
++            cand_socks.sort(key=lambda d: (
++                0 if d.get("label") in up_pegs and up_pegs[d["label"]]["state"] in ("down", "side") else 1,
++                0 if d.get("label") in up_pegs else 1,
++                1 if d["state"] == "down" else 0,
++            ))
+ 
+             # Probabilistic expected match utility per side
+             R = len(remaining_shapes)
+@@ -535,6 +556,18 @@
+                 tracker.set_paused(False)
+ 
+             plan_ms = (time.perf_counter() - t_plan) * 1e3
++            direct_partners = [d for d in cand_socks if d.get('label') in up_pegs
++                               and up_pegs[d['label']]['state'] in ('down', 'side')]
++            # Spending two flips on an unknown socket is poor value when a
++            # known pair only needs space around its socket for one flip.
++            selected_direct = left_det is not None and left_det.get('label') in {d['label'] for d in direct_partners}
++            if direct_partners and not selected_direct and declutter_count['left'] < 1 and rem_wall > 55:
++                if try_declutter_move(ctrl, 'left', direct_partners[:1], all_parts, q_now,
++                                      declutter_recent_uids['left'], declutter_visited_xy['left']):
++                    declutter_count['left'] += 1
++                    plan_blocked.clear()
++                    _return_to_bev(ctrl, bev_goals)
++                    continue
+             if left_steps is None and right_steps is None:
+                 if rem_wall >= MIN_TIME_FOR_FLIP_S + 10.0:
+                     # Include blocked UP parts first if any matched pair was planning-blocked, then all other parts!
+@@ -573,7 +606,7 @@
+                 break
+ 
+             if left_steps is not None and right_steps is not None:
+-                simul = plans_arm_clear_simultaneous(q_now, left_steps, right_steps, ctrl.bias)
++                simul = len(left_steps) == 1 and len(right_steps) == 1 and plans_arm_clear_simultaneous(q_now, left_steps, right_steps, ctrl.bias)
+                 if simul:
+                     ctrl.log(
+                         f"DUAL SIMULTANEOUS FLIP ({plan_ms:.0f}ms plan): "
+@@ -587,8 +620,8 @@
+                         attempts.get(("right", tuple(np.round(right_det["p"][:2], 2))), 0) + 1
+                     )
+                     ok_l_f, ok_r_f = ctrl.parallel(
+-                        lambda: execute_flip_sequence(ctrl, left_steps),
+-                        lambda: execute_flip_sequence(ctrl, right_steps),
++                        lambda: execute_flip_sequence(ctrl, left_steps, left_det, all_parts),
++                        lambda: execute_flip_sequence(ctrl, right_steps, right_det, all_parts),
+                     )
+                     tracker.record_flip_result("left", left_det.get("track_uid"), bool(ok_l_f))
+                     tracker.record_flip_result("right", right_det.get("track_uid"), bool(ok_r_f))
+@@ -608,7 +641,7 @@
+                     )
+                     key = (chosen_side, tuple(np.round(chosen_det["p"][:2], 2)))
+                     attempts[key] = attempts.get(key, 0) + 1
+-                    ok_f = execute_flip_sequence(ctrl, chosen_steps)
++                    ok_f = execute_flip_sequence(ctrl, chosen_steps, chosen_det, all_parts)
+                     tracker.record_flip_result(chosen_side, chosen_det.get("track_uid"), bool(ok_f))
+                     if ok_f:
+                         tracker.mark_placed(chosen_side, chosen_det.get("track_uid"), T_new=chosen_steps[-1]["settled_part"], state_new=chosen_steps[-1]["goal_state"])
+@@ -618,7 +651,7 @@
+                 )
+                 key = ("right", tuple(np.round(right_det["p"][:2], 2)))
+                 attempts[key] = attempts.get(key, 0) + 1
+-                ok_f = execute_flip_sequence(ctrl, right_steps)
++                ok_f = execute_flip_sequence(ctrl, right_steps, right_det, all_parts)
+                 tracker.record_flip_result("right", right_det.get("track_uid"), bool(ok_f))
+                 if ok_f:
+                     tracker.mark_placed("right", right_det.get("track_uid"), T_new=right_steps[-1]["settled_part"], state_new=right_steps[-1]["goal_state"])
+@@ -628,7 +661,7 @@
+                 )
+                 key = ("left", tuple(np.round(left_det["p"][:2], 2)))
+                 attempts[key] = attempts.get(key, 0) + 1
+-                ok_f = execute_flip_sequence(ctrl, left_steps)
++                ok_f = execute_flip_sequence(ctrl, left_steps, left_det, all_parts)
+                 tracker.record_flip_result("left", left_det.get("track_uid"), bool(ok_f))
+                 if ok_f:
+                     tracker.mark_placed("left", left_det.get("track_uid"), T_new=left_steps[-1]["settled_part"], state_new=left_steps[-1]["goal_state"])
+--- source_snapshot/sim/fast_assembly/perception.py
++++ astra/sim/fast_assembly/perception.py
+@@ -341,7 +341,7 @@
+ 
+ 
+ def fit_blob_6d(blob, role, edges, K, cam, head_data=None, extra_rests=None, shape=None, prior_R=None,
+-                forced_state=None, facing_prior=None, stereo_data=None):
++                forced_state=None, facing_prior=None, stereo_data=None, keep_hypotheses=False):
+     """Fast 2-stage resting-state & 6D pose fit (stereo wrist + optional head multi-view fusion).
+ 
+     When `stereo_data` (`(s_mask, s_edges, K_s, cam_s)` from the paired right-eye wrist camera) is supplied,
+@@ -623,6 +623,7 @@
+         "bbox_xywh": blob["bbox_xywh"],
+         "clipped": blob["clipped"],
+         "mask": mask,
++        "pose_hypotheses": hyps if keep_hypotheses else None,
+     }
+ 
+ 
+--- source_snapshot/sim/fast_assembly/pose_validation.py
++++ astra/sim/fast_assembly/pose_validation.py
+@@ -0,0 +1,91 @@
++"""Resolve silhouette-similar CAD rest poses using measured stereo geometry."""
++import numpy as np
++from scipy.spatial.transform import Rotation
++from .stereo_depth import cad_kdtree, masked_depth_to_world, refine_pose_icp_3d
++
++
++def fit_base_plane(points, prior_axis):
++    """Robust visible base-plane normal, excluding near-perpendicular side faces."""
++    points = np.asarray(points, float)
++    axis = np.asarray(prior_axis, float)
++    if len(points) < 40:
++        return None
++    rng = np.random.default_rng(271)
++    best = None
++    for _ in range(100):
++        a, b, c = points[rng.choice(len(points), 3, replace=False)]
++        n = np.cross(b-a, c-a)
++        size = np.linalg.norm(n)
++        if size < 1e-7:
++            continue
++        n /= size
++        if abs(n@axis) < .64:
++            continue
++        inside = abs((points-a)@n) < .002
++        if best is None or inside.sum() > best.sum():
++            best = inside
++    if best is None or best.mean() < .55 or best.sum() < 35:
++        return None
++    p = points[best]
++    _, s, vh = np.linalg.svd(p-p.mean(0), full_matrices=False)
++    if s[1]/np.sqrt(len(p)) < .006:
++        return None  # A narrow visible edge cannot establish a plane.
++    n = vh[-1]
++    if n@axis < 0:
++        n = -n
++    return dict(normal=n, angle_deg=float(np.degrees(np.arccos(np.clip(n@axis, -1, 1)))),
++                inlier_fraction=float(best.mean()), rmse_mm=float(s[-1]/np.sqrt(len(p))*1000))
++
++
++def observed_base_plane(shape, rgb, depth, K, cam, T_prior):
++    import cv2
++    from . import fp_pose
++    mask = fp_pose.silhouette(f'{shape}_peg', T_prior, K, cam, rgb.shape[:2]).astype(np.uint8)
++    mask = cv2.dilate(mask, np.ones((17, 17), np.uint8)).astype(bool) & fp_pose._hue_mask(rgb, 'peg')
++    pts = masked_depth_to_world(depth, mask, K, cam, stride=1, max_pts=600)
++    centre = T_prior[:3,3] + T_prior[:3,2]*.0105
++    pts = pts[np.linalg.norm(pts-centre, axis=1) < .075]
++    return fit_base_plane(pts, T_prior[:3,2])
++
++
++def depth_rest_scores(hypotheses, points, shape):
++    """Fit XY/yaw only; preserve each physically valid CAD/table contact pose.
++
++    Score all measured points with capped distances, including outliers. Scoring
++    only the trimmed inliers can reward a wrong slope that fits a tiny patch.
++    """
++    tree, _ = cad_kdtree('peg', shape=shape)
++    scored = []
++    for h in hypotheses:
++        T = np.eye(4)
++        T[:3, :3], T[:3, 3] = h['R'], h['p']
++        res = refine_pose_icp_3d(points, T, 'peg', shape=shape, fit_z=False,
++                                 fit_yaw=True, trim_m=.012, max_shift_xy=.018)
++        T[:3, :3] = Rotation.from_euler('z', res['dyaw']).as_matrix() @ T[:3, :3]
++        T[:2, 3] += res['dxyz'][:2]
++        ds, _ = tree.query((points-T[:3, 3]) @ T[:3, :3], workers=1)
++        score = float(np.sqrt(np.mean(np.minimum(ds, .015)**2))*1000)
++        scored.append((score, h, T))
++    return sorted(scored, key=lambda v: v[0])
++
++
++def validate_pad_rest(det, depth, K, cam, shape):
++    if det.get('role') != 'peg' or not det.get('pose_hypotheses'):
++        return False
++    pts = masked_depth_to_world(depth, det['mask'], K, cam, stride=2, max_pts=350)
++    from .config import TABLE_Z
++    pts = pts[pts[:, 2] > TABLE_Z+.006]
++    if len(pts) < 35:
++        return False
++    hyps = [h for h in det['pose_hypotheses'] if h['iou'] >= max(.70, det['iou']-.10)]
++    if not hyps:
++        return False
++    scores = depth_rest_scores(hyps, pts, shape)
++    current = next((s for s, h, _ in scores if h['rest']==det['rest'] and np.dot(h['R'][:,2], det['R'][:,2])>.98), None)
++    score, h, T = scores[0]
++    det['rest_depth_rmse_mm'] = score
++    if score > 5.0 or (current is not None and current-score < 1.0):
++        return False
++    det.update(T=T, R=T[:3,:3], p=T[:3,3], rest=h['rest'], state=h['state'], iou=h['iou'])
++    det['depth_rest_changed'] = True
++    return True
+--- source_snapshot/sim/fast_assembly/relpose_align.py
++++ astra/sim/fast_assembly/relpose_align.py
+@@ -21,7 +21,7 @@
+ if str(_SP_ROOT) not in sys.path:
+     sys.path.insert(0, str(_SP_ROOT))
+ 
+-ENABLED = os.environ.get("FA_RELPOSE", "1") != "0"
++ENABLED = os.environ.get("FA_RELPOSE", "0") != "0"
+ _CALLS = [0]
+ 
+ 
+--- source_snapshot/tools/analyze_gt.py
++++ astra/tools/analyze_gt.py
+@@ -0,0 +1,127 @@
++#!/usr/bin/env python3
++"""Offline-only pose audit. This module is never imported by the robot policy.
++
++Join estimates to interpolated evaluator poses in simulation time, retaining
++label-blind nearest-part association and explicit yaw/axis errors. True encoder
++bias is used only here to separate arm calibration from actual in-hand slip.
++"""
++import argparse
++import json
++from pathlib import Path
++import sys
++
++import numpy as np
++from scipy.optimize import linear_sum_assignment
++from scipy.spatial.transform import Rotation, Slerp
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sim"))
++from fast_assembly.kinematics import tcp_pose
++from fast_assembly.grasp_library import contact_quality
++
++
++def pose(value):
++    T = np.eye(4)
++    T[:3, 3] = value['pos']
++    q = value['quat_wxyz']
++    T[:3, :3] = Rotation.from_quat([q[1], q[2], q[3], q[0]]).as_matrix()
++    return T
++
++
++def errors(estimate, truth):
++    a, b = np.asarray(estimate), np.asarray(truth)
++    return dict(position_mm=float(np.linalg.norm(a[:3, 3] - b[:3, 3])*1000),
++                rotation_deg=float(np.degrees(Rotation.from_matrix(a[:3, :3].T @ b[:3, :3]).magnitude())),
++                axis_deg=float(np.degrees(np.arccos(np.clip(a[:3, 2] @ b[:3, 2], -1, 1)))))
++
++
++def analyze(run):
++    truth = json.loads((run / 'truth.json').read_text())
++    samples = [json.loads(x) for x in (run / 'pose_gt.jsonl').read_text().splitlines()]
++    events = [json.loads(x) for x in (run / 'policy_events.jsonl').read_text().splitlines()]
++    times = np.array([x['sim_s'] for x in samples])
++
++    def at(t):
++        j = min(int(np.searchsorted(times, t)), len(times)-1)
++        i = max(0, j-1)
++        f = float(np.clip((t-times[i])/max(times[j]-times[i], 1e-9), 0, 1))
++        out = {}
++        for name in samples[i]['parts']:
++            a, b = pose(samples[i]['parts'][name]), pose(samples[j]['parts'][name])
++            T = a.copy()
++            T[:3, 3] = a[:3, 3]*(1-f) + b[:3, 3]*f
++            T[:3, :3] = Slerp([0., 1.], Rotation.from_matrix([a[:3, :3], b[:3, :3]]))([f])[0].as_matrix()
++            out[name] = T
++        return out, float(min(abs(times[i]-t), abs(times[j]-t)))
++
++    records, held, closed = [], {}, {}
++    for e in events:
++        parts, dt = at(e['sim_s'])
++        base = dict(event=e['event'], sim_s=e['sim_s'], wall_s=e['wall_s'], sample_distance_s=dt,
++                    phase=e.get('phase', ''), flip=bool(e.get('flip')))
++        if e['event'] == 'scan':
++            for role in ('peg', 'socket'):
++                detections = [d for d in e['detections'] if d['role'] == role]
++                names = [n for n in parts if n.endswith('_'+role)]
++                if not detections:
++                    continue
++                cost = np.array([[np.linalg.norm(np.array(d['T'])[:3, 3]-parts[n][:3, 3]) for n in names] for d in detections])
++                rows, cols = linear_sum_assignment(cost)
++                for i, j in zip(rows, cols):
++                    d, n = detections[i], names[j]
++                    records.append(dict(base, part=n, detected_label=d['label'], detected_state=d['state'],
++                                        label_correct=d['label']==n.rsplit('_', 1)[0], **errors(d['T'], parts[n])))
++            continue
++        if e['event'] == 'pick_plan':
++            role = 'peg' if e['side'] == 'right' else 'socket'
++            n = min((n for n in parts if n.endswith('_'+role)),
++                    key=lambda n: np.linalg.norm(parts[n][:3, 3]-np.array(e['T_part'])[:3, 3]))
++            held[e['side']] = n
++            err = errors(e['T_part'], parts[n])
++            records.append(dict(base, part=n, association_confident=err['position_mm'] < 50, **err))
++        elif e['event'] in ('pick_closed', 'pick_lifted') and e['side'] in held:
++            n, side = held[e['side']], e['side']
++            real_tcp = tcp_pose(side, e['q'], truth['bias'])
++            local = np.linalg.inv(real_tcp) @ parts[n]
++            prediction = np.array(e['T_part']) if 'T_part' in e else np.array(e['T_tcp']) @ np.array(e['T_tcp_part'])
++            row = dict(base, part=n, gap_mm=e['gap']*1000, **errors(prediction, parts[n]),
++                       tcp_error=errors(e['T_tcp'], real_tcp), true_T_tcp_part=local.tolist())
++            if side == 'right':
++                row['contact'] = contact_quality(local)
++            if e['event'] == 'pick_closed':
++                closed[side] = local
++            elif side in closed:
++                row['slip_since_close'] = errors(closed[side], local)
++            records.append(row)
++        elif e['event'] in ('insert_start', 'insert_hover'):
++            name = e['shape']+'_peg'
++            prediction = np.array(e['T_tcp']) @ np.array(e['T_tcp_part'])
++            records.append(dict(base, part=name, **errors(prediction, parts[name]),
++                                socket_error=errors(e['T_socket'], parts[e['shape']+'_socket'])))
++        elif e['event'] == 'pad_pose':
++            names = [n for n in parts if n.endswith('_'+e['role'])]
++            if e.get('shape'):
++                names = [e['shape']+'_'+e['role']]
++            name = min(names, key=lambda n: np.linalg.norm(parts[n][:3,3]-np.array(e['T_part'])[:3,3]))
++            records.append(dict(base, part=name, rest=e['rest'], **errors(e['T_part'], parts[name])))
++    result = dict(seed=truth['seed'], score=truth['score'], score_deadline=truth.get('score_deadline'), events=records)
++    (run / 'gt_audit.json').write_text(json.dumps(result, indent=2)+'\n')
++    print(f"{run.name}: {truth['score']}/5")
++    for r in records:
++        if r['event'] == 'scan':
++            continue
++        extra = ''
++        if 'contact' in r:
++            c = r['contact']
++            extra = f" pad={c['area_mm2']:.0f}mm2 face={c['face_angle_deg']:.1f}deg"
++        if 'slip_since_close' in r:
++            s = r['slip_since_close']
++            extra += f" slip={s['position_mm']:.1f}mm/{s['axis_deg']:.1f}deg"
++        print(f"  {r['wall_s']:5.1f}s {r['event']:13s} {r['part']:14s} pose={r['position_mm']:5.1f}mm axis={r['axis_deg']:5.1f}deg{extra}")
++    return result
++
++
++if __name__ == '__main__':
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('runs', nargs='+', type=Path)
++    for run in parser.parse_args().runs:
++        analyze(run)
+--- source_snapshot/tools/audit_grasp_geometry.py
++++ astra/tools/audit_grasp_geometry.py
+@@ -0,0 +1,18 @@
++"""Measure actual pad/face overlap of planned CAD resting-pose grasps."""
++from pathlib import Path
++import sys, json
++import numpy as np
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'sim'))
++from rig import HOME
++from fast_assembly.config import WORK_TORSO, HEAD_WORK, READY_ARM, TABLE_Z
++from fast_assembly.perception import peg_lean_rests, load_mesh, resting_pose
++from fast_assembly.assembly import plan_peg_insert_pick
++from fast_assembly.grasp_library import contact_quality
++q = {**HOME, **WORK_TORSO, **HEAD_WORK, **READY_ARM['left'], **READY_ARM['right']}
++for shape in ('round','square','d_flat','keyed','dual'):
++    _, verts = load_mesh(shape + '_peg')
++    rests = {'down': resting_pose('peg','down',.46,-.30,0)[1], **peg_lean_rests(shape)}
++    for rest, R in rests.items():
++        T=np.eye(4); T[:3,:3]=R; T[:3,3]=[.46,-.30,TABLE_Z-float((verts@R.T)[:,2].min())]
++        p=plan_peg_insert_pick(T,{},q,{},for_inbin=True)
++        print(json.dumps({'shape':shape,'rest':rest,'quality':contact_quality(p['T_tcp_part']) if p else None}),flush=True)
+--- source_snapshot/tools/eval_fast.py
++++ astra/tools/eval_fast.py
+@@ -22,14 +22,20 @@
+     serve(pipe)
+ 
+ 
++_POSE_VIEWS = {}
++
++
+ def _read_part_poses():
+     import numpy as np
+     from isaacsim.core.prims import RigidPrim
+     from layout import PARTS
+     poses = {}
+     for name in PARTS:
+-        view = RigidPrim("/World/Parts/" + name)
+-        view.initialize()
++        if name not in _POSE_VIEWS:
++            view = RigidPrim("/World/Parts/" + name)
++            view.initialize()
++            _POSE_VIEWS[name] = view
++        view = _POSE_VIEWS[name]
+         pos, quat = view.get_world_poses()
+         poses[name] = {"pos": np.asarray(pos)[0].tolist(), "quat_wxyz": np.asarray(quat)[0].tolist()}
+     return poses
+@@ -269,7 +275,12 @@
+     ap.add_argument("--gui", action="store_true")
+     ap.add_argument("--out", default=None)
+     ap.add_argument("--no-video", action="store_true")
++    ap.add_argument("--audit-gt", action="store_true", help="Evaluator-only pose GT at 5 Hz; never sent to policy")
++    ap.add_argument("--gt-hz", type=float, default=5.0, help="GT logging rate in simulation time (max 30 Hz)")
+     args = ap.parse_args()
++    if not 0 < args.gt_hz <= 30:
++        ap.error('--gt-hz must be in (0, 30]')
++    gt_stride = max(1, round(30.0 / args.gt_hz))
+ 
+     out = Path(args.out or (REPO / "runs" / f"s{args.seed}_{time.strftime('%Y%m%d_%H%M%S')}")).resolve()
+     out.mkdir(parents=True, exist_ok=True)
+@@ -283,6 +294,8 @@
+     os.environ.setdefault("FAST_ASM_RELPOSE_DUMP", str(out / "relpose"))   # rby1_stereo_precision: per-call inputs + overlay
+     os.environ.setdefault("FAST_ASM_FP_DUMP", str(out / "fp_pose"))          # FoundationPose overlays per call
+     os.environ.setdefault("FAST_ASM_FP_LOG", str(out / "fp_server.log"))
++    if args.audit_gt:
++        os.environ["ASTRA_AUDIT_PATH"] = str(out / "policy_events.jsonl")
+ 
+     os.chdir(SIM)
+     from _2_scene import Bench, launch
+@@ -296,6 +309,7 @@
+         "wall_limit_s": args.seconds,
+         "bias": dict(zip(bench.names, bench.bias.tolist())),
+         "parts_initial": _read_part_poses(),
++        "gt_sample_hz": (30.0 / gt_stride if args.audit_gt else None),
+     }
+     obs0 = bench.observe()
+     for k, img in obs0["rgb"].items():
+@@ -308,6 +322,7 @@
+     team_pipe.close()
+ 
+     t_wall0 = time.perf_counter()
++    gt_log = (out / "pose_gt.jsonl").open("w") if args.audit_gt else None
+     steps = 0
+     recorder = (
+         None
+@@ -338,6 +353,10 @@
+             if not worker.is_alive():
+                 break
+             obs = bench.observe()
++            if gt_log is not None and steps % gt_stride == 0:
++                # One-way evaluation channel: GT remains in this process and on disk.
++                gt_log.write(json.dumps({"sim_s": float(obs["time"]), "wall_s": time.perf_counter() - t_wall0,
++                                         "q": obs["q"], "parts": _read_part_poses()}) + "\n")
+             if recorder is not None and (steps % 2 == 0):
+                 recorder.push(
+                     obs["rgb"], time.perf_counter() - t_wall0, bench.ticks / 120.0,
+@@ -352,6 +371,10 @@
+             bench.step()
+             steps += 1
+     finally:
++        control_wall_s = time.perf_counter() - t_wall0
++        truth["parts_deadline"] = _read_part_poses()
++        if gt_log is not None:
++            gt_log.close()
+         try:
+             sim_pipe.send(None)
+         except Exception:
+@@ -378,6 +401,8 @@
+     wall_elapsed = time.perf_counter() - t_wall0
+     sim_elapsed = bench.ticks / 120.0
+     truth["parts_final"] = _read_part_poses()
++    truth["control_wall_s"] = round(control_wall_s, 3)
++    truth["score_deadline"], truth["pair_scores_deadline"] = score_truth({**truth, "parts_final": truth["parts_deadline"]})
+     truth["wall_s"] = round(wall_elapsed, 3)
+     truth["sim_s"] = round(sim_elapsed, 3)
+     truth["rtf"] = round(sim_elapsed / max(wall_elapsed, 1e-6), 3)
+--- source_snapshot/tools/run_benchmark.py
++++ astra/tools/run_benchmark.py
+@@ -0,0 +1,53 @@
++#!/usr/bin/env python3
++"""Run independent wall-time-limited seeds sequentially on the shared GPU."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import subprocess
++
++
++def main():
++    root = Path(__file__).resolve().parents[1]
++    ap = argparse.ArgumentParser(description=__doc__)
++    ap.add_argument('--seeds', nargs='+', type=int, required=True)
++    ap.add_argument('--tag', required=True)
++    ap.add_argument('--seconds', type=float, default=120.)
++    ap.add_argument('--policy-root', type=Path, default=root)
++    ap.add_argument('--audit-gt', action='store_true')
++    args = ap.parse_args()
++    if Path(args.tag).name != args.tag or args.seconds <= 0:
++        ap.error('tag must be a simple directory prefix; seconds must be positive')
++    policy = args.policy_root.resolve()
++    h = hashlib.sha256()
++    for p in sorted((policy/'sim').rglob('*.py')):
++        h.update(str(p.relative_to(policy)).encode()); h.update(p.read_bytes())
++    results = []
++    for seed in args.seeds:
++        out = root/'runs'/f'{args.tag}_s{seed}'
++        if out.exists():
++            raise FileExistsError(f'Refusing to overwrite {out}; choose a new --tag')
++        out.parent.mkdir(parents=True, exist_ok=True)
++        command = ['bash', str(policy/'tools/run_demo.sh'), '--seed', str(seed), '--seconds', str(args.seconds),
++                   '--no-video', '--out', str(out)]
++        if args.audit_gt:
++            command.append('--audit-gt')
++        env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
++        env.setdefault('FA_RELPOSE', '0')
++        with open(str(out)+'_console.log', 'w') as log:
++            result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, env=env)
++        row = dict(seed=seed, exit_code=result.returncode, code_sha256=h.hexdigest(), policy_root=str(policy),
++                   wall_limit_s=args.seconds, audit_gt=args.audit_gt)
++        if result.returncode == 0 and (out/'truth.json').exists():
++            truth = json.loads((out/'truth.json').read_text())
++            row.update({k: truth.get(k) for k in ('score', 'score_deadline', 'control_wall_s', 'wall_s', 'sim_s', 'rtf')})
++        results.append(row)
++        (root/'runs'/f'{args.tag}_summary.json').write_text(json.dumps(results, indent=2)+'\n')
++        print(json.dumps(row), flush=True)
++        if result.returncode:
++            raise SystemExit(result.returncode)
++
++
++if __name__ == '__main__':
++    main()
+--- source_snapshot/tests/test_astra.py
++++ astra/tests/test_astra.py
+@@ -0,0 +1,86 @@
++from pathlib import Path
++import sys
++import unittest
++from unittest.mock import patch
++import numpy as np
++from scipy.spatial.transform import Rotation
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sim"))
++from fast_assembly.mission import direct_peg_ready
++from fast_assembly.fp_pose import confirm_large_tilt
++from fast_assembly.pose_validation import depth_rest_scores, fit_base_plane
++from fast_assembly.stereo_depth import cad_surface_cloud
++from fast_assembly.perception import peg_lean_rests
++from fast_assembly.flipping import execute_flip_sequence
++
++
++class AstraRegression(unittest.TestCase):
++    def test_base_plane_distinguishes_real_lean_from_pose_fit_noise(self):
++        rng = np.random.default_rng(12)
++        flat = np.c_[rng.uniform(-.035,.035,400), rng.uniform(-.025,.025,400), rng.normal(0,.0005,400)]
++        outliers = rng.uniform(-.04,.04,(100,3))
++        for angle in (0, 28):
++            R = Rotation.from_euler('x',angle,degrees=True).as_matrix()
++            result = fit_base_plane(np.vstack([flat@R.T, outliers]), np.array([0.,0.,1.]))
++            self.assertIsNotNone(result)
++            self.assertAlmostEqual(result['angle_deg'], angle, delta=1.)
++        self.assertIsNone(fit_base_plane(flat[:12], np.array([0.,0.,1.])))
++
++    def test_compound_flip_does_not_execute_stale_second_grasp(self):
++        class Controller:
++            bias = {}
++            def latest(self): return {'q': {}}
++            def log(self, text): pass
++        initial, actual = np.eye(4), np.eye(4)
++        actual[0,3] = .077  # Realistic slide observed after the first release.
++        steps = [dict(side='left', role='socket', settled_part=initial, goal_state='side'),
++                 dict(side='left', role='socket', settled_part=initial, goal_state='up')]
++        target = dict(id='socket_1', role='socket', label='square')
++        with patch('fast_assembly.flipping.execute_flip_step', return_value=True) as motion, \
++             patch('fast_assembly.assembly.observe_staging_pad_part', return_value=(actual, 'side')), \
++             patch('fast_assembly.flipping.plan_single_step_flip', return_value=None) as planner:
++            self.assertTrue(execute_flip_sequence(Controller(), steps, target, {'socket_1': target}))
++        self.assertEqual(motion.call_count, 1)
++        np.testing.assert_allclose(planner.call_args.args[1]['T'], actual)
++        np.testing.assert_allclose(steps[-1]['settled_part'], actual)
++        self.assertEqual(steps[-1]['goal_state'], 'side')
++
++    def test_inverted_asymmetric_peg_does_not_require_two_flips(self):
++        for shape in ("keyed", "dual", "d_flat"):
++            self.assertTrue(direct_peg_ready({"label": shape, "state": "down", "verified_up": False}))
++        self.assertFalse(direct_peg_ready({"label": "unknown", "state": "down", "verified_up": False}))
++        self.assertTrue(direct_peg_ready({"label": "keyed", "state": "side", "verified_up": False}))
++        self.assertFalse(direct_peg_ready({"label": "unknown", "state": "side", "verified_up": False}))
++
++    def test_consistent_real_lean_is_correctable_but_conflicting_estimates_are_not(self):
++        def result(deg, dx=0):
++            T = np.eye(4)
++            T[:3,:3] = Rotation.from_euler('x', deg, degrees=True).as_matrix()
++            T[0,3] = dx
++            return dict(geometry_ok=True, tilt_deg=deg, Tp_rel=T)
++        a, b = result(28), result(29, .001)
++        self.assertTrue(confirm_large_tilt(a, b, np.eye(4), np.eye(4)))
++        self.assertFalse(confirm_large_tilt(a, result(7), np.eye(4), np.eye(4)))
++        self.assertFalse(confirm_large_tilt(a, result(28, .010), np.eye(4), np.eye(4)))
++        bad = result(28); bad['geometry_ok'] = False
++        self.assertFalse(confirm_large_tilt(a, bad, np.eye(4), np.eye(4)))
++
++    def test_stereo_surface_separates_lean_from_inverted_silhouette(self):
++        # An overhead rectangle alone is ambiguous; the measured height slope
++        # must distinguish a leaning dual peg from an inverted one.
++        pts = cad_surface_cloud('peg', shape='dual')
++        lean = next(iter(peg_lean_rests('dual').values()))
++        down = Rotation.from_euler('x', 180, degrees=True).as_matrix()
++        hypotheses = []
++        for name, R in [('wrong_down', down), ('true_lean', lean)]:
++            p = np.array([.46, -.30, .78-(pts@R.T)[:, 2].min()])
++            hypotheses.append(dict(rest=name, R=R, p=p))
++        h = hypotheses[1]
++        cloud = pts @ h['R'].T + h['p']
++        cloud = cloud[::5] + np.random.default_rng(3).normal(0, .0006, size=cloud[::5].shape)
++        scores = depth_rest_scores(hypotheses, cloud, 'dual')
++        self.assertEqual(scores[0][1]['rest'], 'true_lean')
++        self.assertGreater(scores[1][0]-scores[0][0], 1.)
++
++
++if __name__ == '__main__':
++    unittest.main()

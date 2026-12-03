@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="keyed_peg">
+  <link name="body">
+    <collision name="c00">
+      <geometry>
+        <box size="0.072 0.054 0.021" />
+      </geometry>
+      <origin xyz="0.0 0.0 0.0105" />
+    </collision>
+    <collision name="c01">
+      <geometry>
+        <box size="0.0225 0.024 0.02775" />
+      </geometry>
+      <origin xyz="-0.0022500000000000003 0.0 0.034875" />
+    </collision>
+    <collision name="c02">
+      <geometry>
+        <box size="0.009 0.009 0.02775" />
+      </geometry>
+      <origin xyz="0.013499999999999998 0.0 0.034875" />
+    </collision>
+    <collision name="c03">
+      <geometry>
+        <mesh filename="c03.stl" />
+      </geometry>
+    </collision>
+    <collision name="c04">
+      <geometry>
+        <mesh filename="c04.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="body.stl" />
+      </geometry>
+      <material name="peg">
+        <color rgba="0.10 0.40 0.69 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-3.601202926e-05 6.75082827e-19 0.01516345191" rpy="0 0 0" />
+      <mass value="0.1180783086" />
+      <inertia ixx="4.08512357772e-05" ixy="-8.37128192993e-25" ixz="8.79062469704e-08" iyy="5.95580765215e-05" iyz="1.55034435159e-21" izz="6.73658477261e-05" />
+    </inertial>
+  </link>
+</robot>

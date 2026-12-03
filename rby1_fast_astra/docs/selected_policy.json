@@ -1,0 +1,60 @@
+{
+  "policy": "validation/final",
+  "policy_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+  "reason": "Higher matched20 GT pair count, with nonzero-seed count as prespecified tie break.",
+  "previous20_pairs": 26,
+  "parallel20_pairs": 25,
+  "previous20_nonzero": 20,
+  "parallel20_nonzero": 17,
+  "additional_unseen_seeds": [
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "validation30": {
+    "complete": true,
+    "completed_seeds": 30,
+    "pending_seeds": [],
+    "policy_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+    "wall_limit_s": 120.0,
+    "successful_pairs": 38,
+    "possible_pairs_completed": 150,
+    "mean_pairs_per_seed": 1.2666666666666666,
+    "score_histogram": {
+      "0": 2,
+      "1": 18,
+      "2": 10,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "seeds_with_any_success": 28,
+    "seeds_with_all_five": 0,
+    "median_rtf": 0.648,
+    "batches": {
+      "final": {
+        "completed_seeds": 7,
+        "successful_pairs": 10
+      },
+      "serial20": {
+        "completed_seeds": 13,
+        "successful_pairs": 16
+      },
+      "selected30": {
+        "completed_seeds": 10,
+        "successful_pairs": 12
+      }
+    },
+    "unseen_pairs": 12,
+    "unseen_seeds_with_any_success": 8
+  },
+  "orientation_review_count": 5,
+  "report": "docs/PARALLEL_VALIDATION.md"
+}

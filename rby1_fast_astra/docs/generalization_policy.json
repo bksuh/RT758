@@ -1,0 +1,18 @@
+{
+  "objective": "Improve120-second assembly performance across varied layouts and poses, using common state-dependent logic.",
+  "allow_tuning_on_evaluation_failures": true,
+  "allow_reusing_evaluation_sets_for_candidate_comparison": true,
+  "allow_seed_specific_policy_branches": false,
+  "allow_scene_gt_or_seed_pose_lookup_in_policy": false,
+  "allow_cad_object_frame_grasp_lookup": true,
+  "require_every_seed_to_improve": false,
+  "allow_provisional_adoption_on_aggregate_gain": true,
+  "selection": {
+    "primary": "Total completed pairs at120seconds on matched representative cases",
+    "also_report": ["all-five completion", "zero-pair failures", "time", "failure mechanisms", "condition-specific results", "symmetry-aware GT diagnostics"],
+    "fresh_cases": "Confirm whether gains extend beyond tuning cases; not a ban on reusing earlier evaluation data."
+  },
+  "independent_validation_label": "Only for a frozen policy evaluated on cases unused for its tuning or selection at that time.",
+  "scope": "Current RBY1, five known CAD families and workspace; randomized layouts, rest poses, yaw and encoder offsets.",
+  "evidence_limit": "No current claim of generality across all seeds, novel objects, embodiments or physical deployment."
+}

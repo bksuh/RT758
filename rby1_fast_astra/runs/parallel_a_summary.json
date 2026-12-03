@@ -1,0 +1,58 @@
+[
+  {
+    "seed": 1,
+    "exit_code": 0,
+    "code_sha256": "ff884b6f6c0ecd18844c507c837edc3a6b040293fc920c858f6c1d952d6f5f0c",
+    "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_a",
+    "wall_limit_s": 120.0,
+    "audit_gt": true,
+    "score": 2,
+    "score_deadline": 2,
+    "control_wall_s": 120.002,
+    "wall_s": 120.517,
+    "sim_s": 81.067,
+    "rtf": 0.673
+  },
+  {
+    "seed": 5,
+    "exit_code": 0,
+    "code_sha256": "ff884b6f6c0ecd18844c507c837edc3a6b040293fc920c858f6c1d952d6f5f0c",
+    "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_a",
+    "wall_limit_s": 120.0,
+    "audit_gt": true,
+    "score": 2,
+    "score_deadline": 2,
+    "control_wall_s": 120.034,
+    "wall_s": 120.534,
+    "sim_s": 80.433,
+    "rtf": 0.667
+  },
+  {
+    "seed": 7,
+    "exit_code": 0,
+    "code_sha256": "ff884b6f6c0ecd18844c507c837edc3a6b040293fc920c858f6c1d952d6f5f0c",
+    "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_a",
+    "wall_limit_s": 120.0,
+    "audit_gt": true,
+    "score": 0,
+    "score_deadline": 0,
+    "control_wall_s": 120.02,
+    "wall_s": 120.56,
+    "sim_s": 79.133,
+    "rtf": 0.656
+  },
+  {
+    "seed": 2,
+    "exit_code": 0,
+    "code_sha256": "ff884b6f6c0ecd18844c507c837edc3a6b040293fc920c858f6c1d952d6f5f0c",
+    "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/parallel_a",
+    "wall_limit_s": 120.0,
+    "audit_gt": true,
+    "score": 1,
+    "score_deadline": 1,
+    "control_wall_s": 120.043,
+    "wall_s": 120.536,
+    "sim_s": 75.667,
+    "rtf": 0.628
+  }
+]

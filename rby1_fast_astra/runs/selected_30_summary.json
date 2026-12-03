@@ -1,0 +1,1143 @@
+{
+  "complete": true,
+  "requested_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "completed_seeds": 30,
+  "pending_seeds": [],
+  "policy_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+  "wall_limit_s": 120.0,
+  "successful_pairs": 38,
+  "possible_pairs_completed": 150,
+  "mean_pairs_per_seed": 1.2666666666666666,
+  "score_histogram": {
+    "0": 2,
+    "1": 18,
+    "2": 10,
+    "3": 0,
+    "4": 0,
+    "5": 0
+  },
+  "seeds_with_any_success": 28,
+  "seeds_with_all_five": 0,
+  "median_rtf": 0.648,
+  "batches": {
+    "final": {
+      "completed_seeds": 7,
+      "successful_pairs": 10
+    },
+    "serial20": {
+      "completed_seeds": 13,
+      "successful_pairs": 16
+    },
+    "selected30": {
+      "completed_seeds": 10,
+      "successful_pairs": 12
+    }
+  },
+  "log_counts": {
+    "mission_error": 0,
+    "policy_timeout": 0,
+    "grasp_width_rejection": 6,
+    "approach_rejection": 16,
+    "pad_observation_rejection": 7,
+    "planning_rejection": 75,
+    "failed_assembly": 22,
+    "parallel_pick_enabled": 0,
+    "parallel_pick_serial_fallback": 0
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.033,
+      "wall_s": 120.53,
+      "sim_s": 80.6,
+      "rtf": 0.669,
+      "batch": "final",
+      "run": "runs/final_s1",
+      "successful_shapes": [
+        "d_flat",
+        "square"
+      ],
+      "completion_log_wall_s": {
+        "d_flat": 45.68,
+        "square": 108.61
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 2,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.026,
+      "wall_s": 120.524,
+      "sim_s": 75.933,
+      "rtf": 0.63,
+      "batch": "final",
+      "run": "runs/final_s2",
+      "successful_shapes": [
+        "round"
+      ],
+      "completion_log_wall_s": {
+        "round": 77.55
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 1,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 3,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.031,
+      "wall_s": 120.531,
+      "sim_s": 76.8,
+      "rtf": 0.637,
+      "batch": "serial20",
+      "run": "runs/serial20_s3",
+      "successful_shapes": [
+        "square"
+      ],
+      "completion_log_wall_s": {
+        "square": 91.05
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 3,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 4,
+        "failed_assembly": 2,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 4,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.003,
+      "wall_s": 120.511,
+      "sim_s": 78.7,
+      "rtf": 0.653,
+      "batch": "serial20",
+      "run": "runs/serial20_s4",
+      "successful_shapes": [
+        "square"
+      ],
+      "completion_log_wall_s": {
+        "square": 101.42
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 3,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 3,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 5,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.011,
+      "wall_s": 120.503,
+      "sim_s": 81.167,
+      "rtf": 0.674,
+      "batch": "final",
+      "run": "runs/final_s5",
+      "successful_shapes": [
+        "round",
+        "square"
+      ],
+      "completion_log_wall_s": {
+        "round": 41.81,
+        "square": 80.03
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 3,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 6,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.012,
+      "wall_s": 120.533,
+      "sim_s": 67.2,
+      "rtf": 0.558,
+      "batch": "serial20",
+      "run": "runs/serial20_s6",
+      "successful_shapes": [
+        "keyed"
+      ],
+      "completion_log_wall_s": {
+        "keyed": 82.55
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 1,
+        "pad_observation_rejection": 2,
+        "planning_rejection": 10,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 7,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.012,
+      "wall_s": 120.584,
+      "sim_s": 80.567,
+      "rtf": 0.668,
+      "batch": "final",
+      "run": "runs/final_s7",
+      "successful_shapes": [
+        "square"
+      ],
+      "completion_log_wall_s": {
+        "square": 70.48
+      },
+      "delivered_logs_not_successful_at_deadline": [
+        "keyed"
+      ],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 8,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.017,
+      "wall_s": 120.532,
+      "sim_s": 75.867,
+      "rtf": 0.629,
+      "batch": "serial20",
+      "run": "runs/serial20_s8",
+      "successful_shapes": [
+        "square"
+      ],
+      "completion_log_wall_s": {
+        "square": 51.07
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 9,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.031,
+      "wall_s": 120.56,
+      "sim_s": 74.233,
+      "rtf": 0.616,
+      "batch": "serial20",
+      "run": "runs/serial20_s9",
+      "successful_shapes": [
+        "round"
+      ],
+      "completion_log_wall_s": {
+        "round": 45.0
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 10,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.038,
+      "wall_s": 120.544,
+      "sim_s": 81.433,
+      "rtf": 0.676,
+      "batch": "serial20",
+      "run": "runs/serial20_s10",
+      "successful_shapes": [
+        "d_flat",
+        "round"
+      ],
+      "completion_log_wall_s": {
+        "round": 47.62,
+        "d_flat": 90.04
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 11,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.02,
+      "wall_s": 120.573,
+      "sim_s": 80.4,
+      "rtf": 0.667,
+      "batch": "final",
+      "run": "runs/final_s11",
+      "successful_shapes": [
+        "round"
+      ],
+      "completion_log_wall_s": {
+        "round": 93.83
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 2,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 2,
+        "planning_rejection": 0,
+        "failed_assembly": 2,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 12,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.037,
+      "wall_s": 120.537,
+      "sim_s": 76.033,
+      "rtf": 0.631,
+      "batch": "serial20",
+      "run": "runs/serial20_s12",
+      "successful_shapes": [
+        "d_flat",
+        "round"
+      ],
+      "completion_log_wall_s": {
+        "round": 63.46,
+        "d_flat": 115.02
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 6,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 13,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.039,
+      "wall_s": 120.555,
+      "sim_s": 69.533,
+      "rtf": 0.577,
+      "batch": "serial20",
+      "run": "runs/serial20_s13",
+      "successful_shapes": [
+        "dual"
+      ],
+      "completion_log_wall_s": {
+        "dual": 72.88
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 1,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 8,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 14,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.026,
+      "wall_s": 120.575,
+      "sim_s": 81.567,
+      "rtf": 0.676,
+      "batch": "serial20",
+      "run": "runs/serial20_s14",
+      "successful_shapes": [
+        "dual",
+        "keyed"
+      ],
+      "completion_log_wall_s": {
+        "keyed": 59.67
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 1,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 4,
+        "failed_assembly": 2,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 15,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.041,
+      "wall_s": 120.577,
+      "sim_s": 82.133,
+      "rtf": 0.681,
+      "batch": "serial20",
+      "run": "runs/serial20_s15",
+      "successful_shapes": [
+        "round"
+      ],
+      "completion_log_wall_s": {
+        "round": 84.54
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 2,
+        "approach_rejection": 2,
+        "pad_observation_rejection": 1,
+        "planning_rejection": 0,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 16,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.003,
+      "wall_s": 120.501,
+      "sim_s": 74.7,
+      "rtf": 0.62,
+      "batch": "serial20",
+      "run": "runs/serial20_s16",
+      "successful_shapes": [
+        "keyed"
+      ],
+      "completion_log_wall_s": {
+        "keyed": 103.81
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 4,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 17,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.037,
+      "wall_s": 120.611,
+      "sim_s": 73.2,
+      "rtf": 0.607,
+      "batch": "serial20",
+      "run": "runs/serial20_s17",
+      "successful_shapes": [
+        "dual"
+      ],
+      "completion_log_wall_s": {
+        "dual": 107.58
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 18,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.005,
+      "wall_s": 120.541,
+      "sim_s": 76.833,
+      "rtf": 0.637,
+      "batch": "serial20",
+      "run": "runs/serial20_s18",
+      "successful_shapes": [
+        "round"
+      ],
+      "completion_log_wall_s": {
+        "round": 82.96
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 1,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 4,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 19,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.005,
+      "wall_s": 120.506,
+      "sim_s": 76.6,
+      "rtf": 0.636,
+      "batch": "final",
+      "run": "runs/final_s19",
+      "successful_shapes": [
+        "round"
+      ],
+      "completion_log_wall_s": {
+        "round": 103.32
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 2,
+        "planning_rejection": 2,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 20,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.046,
+      "wall_s": 120.545,
+      "sim_s": 79.4,
+      "rtf": 0.659,
+      "batch": "selected30",
+      "run": "runs/selected30_s20",
+      "successful_shapes": [
+        "round"
+      ],
+      "completion_log_wall_s": {
+        "round": 46.07
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 21,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 0,
+      "score_deadline": 0,
+      "control_wall_s": 120.037,
+      "wall_s": 120.514,
+      "sim_s": 67.6,
+      "rtf": 0.561,
+      "batch": "selected30",
+      "run": "runs/selected30_s21",
+      "successful_shapes": [],
+      "completion_log_wall_s": {},
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 1,
+        "approach_rejection": 1,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 16,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 22,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.045,
+      "wall_s": 120.496,
+      "sim_s": 78.4,
+      "rtf": 0.651,
+      "batch": "selected30",
+      "run": "runs/selected30_s22",
+      "successful_shapes": [
+        "square"
+      ],
+      "completion_log_wall_s": {
+        "square": 47.04
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 1,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 2,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 23,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.014,
+      "wall_s": 120.53,
+      "sim_s": 80.467,
+      "rtf": 0.668,
+      "batch": "final",
+      "run": "runs/final_s23",
+      "successful_shapes": [
+        "d_flat",
+        "dual"
+      ],
+      "completion_log_wall_s": {
+        "d_flat": 43.64,
+        "dual": 112.95
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 24,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.01,
+      "wall_s": 120.54,
+      "sim_s": 71.067,
+      "rtf": 0.59,
+      "batch": "selected30",
+      "run": "runs/selected30_s24",
+      "successful_shapes": [
+        "d_flat"
+      ],
+      "completion_log_wall_s": {
+        "d_flat": 45.62
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 6,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 25,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.015,
+      "wall_s": 120.532,
+      "sim_s": 82.4,
+      "rtf": 0.684,
+      "batch": "selected30",
+      "run": "runs/selected30_s25",
+      "successful_shapes": [
+        "keyed",
+        "round"
+      ],
+      "completion_log_wall_s": {
+        "round": 42.93,
+        "keyed": 100.66
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 26,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.027,
+      "wall_s": 120.518,
+      "sim_s": 79.9,
+      "rtf": 0.663,
+      "batch": "selected30",
+      "run": "runs/selected30_s26",
+      "successful_shapes": [
+        "d_flat",
+        "dual"
+      ],
+      "completion_log_wall_s": {
+        "d_flat": 55.65,
+        "dual": 100.24
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 1,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 2,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 27,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 0,
+      "score_deadline": 0,
+      "control_wall_s": 120.037,
+      "wall_s": 120.535,
+      "sim_s": 75.9,
+      "rtf": 0.63,
+      "batch": "selected30",
+      "run": "runs/selected30_s27",
+      "successful_shapes": [],
+      "completion_log_wall_s": {},
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 2,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 28,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.04,
+      "wall_s": 120.542,
+      "sim_s": 77.767,
+      "rtf": 0.645,
+      "batch": "selected30",
+      "run": "runs/selected30_s28",
+      "successful_shapes": [
+        "round",
+        "square"
+      ],
+      "completion_log_wall_s": {
+        "round": 41.29,
+        "square": 105.76
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 2,
+        "failed_assembly": 0,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 29,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 1,
+      "score_deadline": 1,
+      "control_wall_s": 120.026,
+      "wall_s": 120.533,
+      "sim_s": 85.2,
+      "rtf": 0.707,
+      "batch": "selected30",
+      "run": "runs/selected30_s29",
+      "successful_shapes": [
+        "dual"
+      ],
+      "completion_log_wall_s": {
+        "dual": 109.09
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 0,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 2,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    },
+    {
+      "seed": 30,
+      "exit_code": 0,
+      "code_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+      "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/final",
+      "wall_limit_s": 120.0,
+      "audit_gt": true,
+      "score": 2,
+      "score_deadline": 2,
+      "control_wall_s": 120.014,
+      "wall_s": 120.478,
+      "sim_s": 83.467,
+      "rtf": 0.693,
+      "batch": "selected30",
+      "run": "runs/selected30_s30",
+      "successful_shapes": [
+        "round",
+        "square"
+      ],
+      "completion_log_wall_s": {
+        "round": 45.0,
+        "square": 80.33
+      },
+      "delivered_logs_not_successful_at_deadline": [],
+      "log_counts": {
+        "mission_error": 0,
+        "policy_timeout": 0,
+        "grasp_width_rejection": 0,
+        "approach_rejection": 1,
+        "pad_observation_rejection": 0,
+        "planning_rejection": 0,
+        "failed_assembly": 1,
+        "parallel_pick_enabled": 0,
+        "parallel_pick_serial_fallback": 0
+      },
+      "loop_timing": null
+    }
+  ]
+}

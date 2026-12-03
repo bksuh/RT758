@@ -1,0 +1,52 @@
+test_base_plane_distinguishes_real_lean_from_pose_fit_noise (test_astra.AstraRegression.test_base_plane_distinguishes_real_lean_from_pose_fit_noise) ... ok
+test_compound_flip_does_not_execute_stale_second_grasp (test_astra.AstraRegression.test_compound_flip_does_not_execute_stale_second_grasp) ... ok
+test_consistent_real_lean_is_correctable_but_conflicting_estimates_are_not (test_astra.AstraRegression.test_consistent_real_lean_is_correctable_but_conflicting_estimates_are_not) ... ok
+test_inverted_asymmetric_peg_does_not_require_two_flips (test_astra.AstraRegression.test_inverted_asymmetric_peg_does_not_require_two_flips) ... ok
+test_stereo_surface_separates_lean_from_inverted_silhouette (test_astra.AstraRegression.test_stereo_surface_separates_lean_from_inverted_silhouette) ... ok
+test_bev_overview_ik_and_clearance (test_fast_assembly.TestFastAssembly.test_bev_overview_ik_and_clearance) ... ok
+test_closed_loop_admittance_and_pbvs_update (test_fast_assembly.TestFastAssembly.test_closed_loop_admittance_and_pbvs_update) ... ok
+test_cnn_worker_loads_and_runs (test_fast_assembly.TestFastAssembly.test_cnn_worker_loads_and_runs) ... ok
+test_cumulative_confidence_and_left_seat_check (test_fast_assembly.TestFastAssembly.test_cumulative_confidence_and_left_seat_check) ... ok
+test_down_compound_flip_planning (test_fast_assembly.TestFastAssembly.test_down_compound_flip_planning) ... ok
+test_down_peg_inbin_cardinal_pass_and_lean_depth (test_fast_assembly.TestFastAssembly.test_down_peg_inbin_cardinal_pass_and_lean_depth) ... ok
+test_down_peg_pick_is_vertical_and_table_center_all_5_slots (test_fast_assembly.TestFastAssembly.test_down_peg_pick_is_vertical_and_table_center_all_5_slots) ... ok
+test_dual_simultaneous_flip_planning (test_fast_assembly.TestFastAssembly.test_dual_simultaneous_flip_planning) ... ok
+test_ik_speed_and_accuracy (test_fast_assembly.TestFastAssembly.test_ik_speed_and_accuracy) ... ok
+test_left_watch_with_right_goals_and_lean_prior (test_fast_assembly.TestFastAssembly.test_left_watch_with_right_goals_and_lean_prior) ... ok
+test_multiview_identifier_exact_permutation_and_speed (test_fast_assembly.TestFastAssembly.test_multiview_identifier_exact_permutation_and_speed) ... ok
+test_pin_only_visual_servo_zero_bias (test_fast_assembly.TestFastAssembly.test_pin_only_visual_servo_zero_bias) ... ok
+test_remaining_inventory_elimination (test_fast_assembly.TestFastAssembly.test_remaining_inventory_elimination) ... ok
+test_scene_tracker_identity_and_occlusion (test_fast_assembly.TestFastAssembly.test_scene_tracker_identity_and_occlusion) ... ok
+test_stationary_up_guard_declutter_inzone_and_down_flip (test_fast_assembly.TestFastAssembly.test_stationary_up_guard_declutter_inzone_and_down_flip)
+Regression tests for the 3 s0_p2 bug fixes: ... ok
+test_stereo_depth_cad_icp_submm (test_fast_assembly.TestFastAssembly.test_stereo_depth_cad_icp_submm) ... ok
+test_stereo_rgb_geometry_pin_vs_and_watch_clear (test_fast_assembly.TestFastAssembly.test_stereo_rgb_geometry_pin_vs_and_watch_clear) ... ok
+test_up_pair_assembly_and_bin_planning (test_fast_assembly.TestFastAssembly.test_up_pair_assembly_and_bin_planning) ... ok
+test_verify_bin_assembly_flush_vs_missing_vs_perched (test_fast_assembly.TestFastAssembly.test_verify_bin_assembly_flush_vs_missing_vs_perched) ... ok
+test_process_snapshots_keep_rgb_and_encoder_together (test_observation_transport.TransportTests.test_process_snapshots_keep_rgb_and_encoder_together) ...   [perf] 30Hz Stereo-PBVS + Virtual-RCC Admittance law (0.00mm convergence & drop-in lock) OK
+  [perf] ShapeCNN epoch=33 batch(2) = 2.4 ms
+  [perf] Cumulative Bayesian belief (3x0.44->p=0.85, spike-proof, 0 dups) & left-seat (flush=1.00, perch=1.00) OK
+  [perf] One-shot DOWN->SIDE->UP compound flip plan = 610.2 ms
+  [perf] square(DOWN) inbin solved in 0.03s (slot=(0.655, 0.06)) & LEAN flat-pad depth >=16.5mm OK
+  [perf] DOWN vertical grasp + table-center carry verified across ALL 5/5 bin slots
+  [perf] Dual SIDE->UP flip planning = 496.2 ms (simultaneous=True)
+  [perf] 7-DOF IK = 0.23 ms/solve (ep=0.345 mm)
+  [perf] WATCH_LEFT (slots 0..1 with real right_goals) + lean prior_R (<0.1mm) verified OK
+  [perf] MultiViewIdentifier (cuda): observe(3 cams) = 3.3 ms, R=5/4 exact-perm OK
+  [perf] 2-view (LEFT+HEAD) Pin-Only VS: corr=(+5.0,-5.0)mm err=0.00mm
+  [perf] Regression guard (stationary UP lock + in-zone declutter + DOWN peg/socket flips) OK
+  [perf] 3D CAD-ICP (d_flat, 500pts): pos_err=0.16mm yaw_err=0.92deg rmse=1.94mm in 29.6ms
+  [perf] Fast-FoundationStereo TRT IPC (480x640): 33.6 ms/frame OK
+  [perf] Stereo-RGB (6-cam baselines, 2-eye left+left_r Pin-VS err=0.00mm, 2-eye seat fl=1.00 vs pe=1.00, t0=-0.18 watch OK)
+  [perf] Active UP-pair pick+tip+insert (inbin_direct) & jaw-snap verified OK
+  [perf] HEAD verify_bin_assembly: flush iou=1.00, miss=peg_missing_from_slot, perched iou=0.53
+ok
+test_failed_concurrent_peg_is_observed_before_another_pick (test_parallel.ParallelPickTests.test_failed_concurrent_peg_is_observed_before_another_pick) ... ok
+test_failed_socket_pick_returns_concurrently_picked_peg_after_join (test_parallel.ParallelPickTests.test_failed_socket_pick_returns_concurrently_picked_peg_after_join) ... ok
+test_parallel_marker_detection_preserves_camera_encoder_snapshot (test_parallel.ParallelPickTests.test_parallel_marker_detection_preserves_camera_encoder_snapshot) ... ok
+test_sweep_separation_includes_held_parts_and_rejects_shared_joints (test_parallel.ParallelPickTests.test_sweep_separation_includes_held_parts_and_rejects_shared_joints) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 9.437s
+
+OK

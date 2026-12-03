@@ -1,0 +1,109 @@
+{
+  "wall_limit_s": 120,
+  "metric": "GT pairs assembled in bin at deadline (out of 5 per seed)",
+  "policy_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+  "rows": [
+    {
+      "seed": 1,
+      "split": "development",
+      "baseline": 0,
+      "final": 2,
+      "baseline_control_wall_s": 120.014,
+      "final_control_wall_s": 120.033,
+      "baseline_run": "runs/baseline_s1",
+      "final_run": "runs/final_s1",
+      "final_successful_shapes": [
+        "d_flat",
+        "square"
+      ]
+    },
+    {
+      "seed": 2,
+      "split": "development",
+      "baseline": 1,
+      "final": 1,
+      "baseline_control_wall_s": 120.02,
+      "final_control_wall_s": 120.026,
+      "baseline_run": "runs/baseline_s2",
+      "final_run": "runs/final_s2",
+      "final_successful_shapes": [
+        "round"
+      ]
+    },
+    {
+      "seed": 5,
+      "split": "development",
+      "baseline": 2,
+      "final": 2,
+      "baseline_control_wall_s": 120.017,
+      "final_control_wall_s": 120.011,
+      "baseline_run": "runs/baseline_verify_s5",
+      "final_run": "runs/final_s5",
+      "final_successful_shapes": [
+        "round",
+        "square"
+      ]
+    },
+    {
+      "seed": 7,
+      "split": "development",
+      "baseline": 0,
+      "final": 1,
+      "baseline_control_wall_s": 120.02,
+      "final_control_wall_s": 120.012,
+      "baseline_run": "runs/baseline_s7",
+      "final_run": "runs/final_s7",
+      "final_successful_shapes": [
+        "square"
+      ]
+    },
+    {
+      "seed": 11,
+      "split": "holdout",
+      "baseline": 1,
+      "final": 1,
+      "baseline_control_wall_s": 120.039,
+      "final_control_wall_s": 120.02,
+      "baseline_run": "runs/baseline_verify_s11",
+      "final_run": "runs/final_s11",
+      "final_successful_shapes": [
+        "round"
+      ]
+    },
+    {
+      "seed": 19,
+      "split": "holdout",
+      "baseline": 0,
+      "final": 1,
+      "baseline_control_wall_s": 120.034,
+      "final_control_wall_s": 120.005,
+      "baseline_run": "runs/baseline_verify_s19",
+      "final_run": "runs/final_s19",
+      "final_successful_shapes": [
+        "round"
+      ]
+    },
+    {
+      "seed": 23,
+      "split": "holdout",
+      "baseline": 0,
+      "final": 2,
+      "baseline_control_wall_s": 120.029,
+      "final_control_wall_s": 120.014,
+      "baseline_run": "runs/baseline_verify_s23",
+      "final_run": "runs/final_s23",
+      "final_successful_shapes": [
+        "d_flat",
+        "dual"
+      ]
+    }
+  ],
+  "total": {
+    "baseline": 4,
+    "final": 10
+  },
+  "holdout": {
+    "baseline": 1,
+    "final": 4
+  }
+}

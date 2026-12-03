@@ -1,0 +1,9 @@
+test_actual_mating_target_accepts_only_interface_equivalent_twists (test_pose_metrics.InterfaceSymmetryTests.test_actual_mating_target_accepts_only_interface_equivalent_twists) ... ok
+test_asymmetric_parts_and_tcp_keep_full_orientation (test_pose_metrics.InterfaceSymmetryTests.test_asymmetric_parts_and_tcp_keep_full_orientation) ... ok
+test_equivalent_twists_preserve_body_error (test_pose_metrics.InterfaceSymmetryTests.test_equivalent_twists_preserve_body_error) ... ok
+test_symmetry_does_not_hide_lean_or_upside_down (test_pose_metrics.InterfaceSymmetryTests.test_symmetry_does_not_hide_lean_or_upside_down) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.008s
+
+OK

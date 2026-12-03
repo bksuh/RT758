@@ -1,0 +1,114 @@
+[
+  {
+    "variant": "baseline",
+    "seed": 1,
+    "score": 0,
+    "score_deadline": 0,
+    "control_wall_s": 120.014,
+    "wall_s": 120.538
+  },
+  {
+    "variant": "baseline",
+    "seed": 2,
+    "score": 1,
+    "score_deadline": 1,
+    "control_wall_s": 120.02,
+    "wall_s": 120.522
+  },
+  {
+    "variant": "baseline",
+    "seed": 5,
+    "score": 2,
+    "score_deadline": null,
+    "control_wall_s": null,
+    "wall_s": 120.573
+  },
+  {
+    "variant": "baseline",
+    "seed": 7,
+    "score": 0,
+    "score_deadline": 0,
+    "control_wall_s": 120.02,
+    "wall_s": 120.525
+  },
+  {
+    "variant": "variant_a",
+    "seed": 1,
+    "score": 0,
+    "score_deadline": 0,
+    "control_wall_s": 120.021,
+    "wall_s": 120.526
+  },
+  {
+    "variant": "variant_a",
+    "seed": 2,
+    "score": 0,
+    "score_deadline": 0,
+    "control_wall_s": 120.025,
+    "wall_s": 120.559
+  },
+  {
+    "variant": "variant_a",
+    "seed": 5,
+    "score": 2,
+    "score_deadline": 2,
+    "control_wall_s": 120.002,
+    "wall_s": 120.496
+  },
+  {
+    "variant": "variant_a",
+    "seed": 7,
+    "score": 1,
+    "score_deadline": 1,
+    "control_wall_s": 120.032,
+    "wall_s": 120.602
+  },
+  {
+    "variant": "variant_b",
+    "seed": 1,
+    "score": 1,
+    "score_deadline": 1,
+    "control_wall_s": 120.028,
+    "wall_s": 120.589
+  },
+  {
+    "variant": "variant_b",
+    "seed": 2,
+    "score": 0,
+    "score_deadline": 0,
+    "control_wall_s": 120.013,
+    "wall_s": 120.553
+  },
+  {
+    "variant": "variant_b",
+    "seed": 5,
+    "score": 1,
+    "score_deadline": 1,
+    "control_wall_s": 120.05,
+    "wall_s": 120.585
+  },
+  {
+    "variant": "variant_b",
+    "seed": 7,
+    "score": 2,
+    "score_deadline": 2,
+    "control_wall_s": 120.005,
+    "wall_s": 120.544
+  },
+  {
+    "variant": "variant_c",
+    "seed": 1,
+    "score": 2,
+    "score_deadline": 2,
+    "control_wall_s": 120.03,
+    "wall_s": 120.586
+  },
+  {
+    "variant": "variant_c",
+    "seed": 2,
+    "score": 0,
+    "score_deadline": 0,
+    "control_wall_s": 120.037,
+    "wall_s": 120.535
+  }
+]

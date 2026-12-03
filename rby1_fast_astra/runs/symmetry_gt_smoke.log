@@ -1,0 +1,28 @@
+parallel_c20_s15: 0/5
+   10.7s pick_plan     round_socket   pose=  1.8mm axis=  0.0deg body_rot=179.5deg interface_rot=0.0deg
+   16.1s pick_closed   round_socket   pose=  7.0mm axis=  0.0deg body_rot=179.4deg interface_rot=0.0deg
+   17.3s pick_lifted   round_socket   pose=  9.4mm axis=  0.2deg body_rot=179.5deg interface_rot=0.2deg slip=3.4mm/0.1deg
+   17.4s pick_plan     round_peg      pose= 11.3mm axis=  1.2deg body_rot=90.0deg interface_rot=1.2deg
+   23.4s pick_closed   round_peg      pose= 58.1mm axis= 42.3deg body_rot=42.3deg interface_rot=42.3deg pad=0mm2 face=42.4deg
+   36.3s pick_plan     round_socket   pose=  2.1mm axis=  0.0deg body_rot=179.8deg interface_rot=0.0deg
+   38.1s pick_plan     round_peg      pose= 30.4mm axis= 90.0deg body_rot=90.0deg interface_rot=90.0deg
+   40.2s pick_closed   round_peg      pose= 47.3mm axis= 90.2deg body_rot=96.1deg interface_rot=90.2deg pad=0mm2 face=37.1deg
+   42.0s pick_closed   round_socket   pose=  6.6mm axis=  0.1deg body_rot=179.8deg interface_rot=0.1deg
+   42.9s pick_lifted   round_socket   pose=  8.9mm axis=  0.5deg body_rot=179.9deg interface_rot=0.5deg slip=2.8mm/0.3deg
+   50.8s pad_pose      round_peg      pose=145.2mm axis= 90.0deg body_rot=94.0deg interface_rot=90.0deg
+   60.7s pick_plan     round_socket   pose=  2.2mm axis=  0.0deg body_rot=179.9deg interface_rot=0.0deg
+   66.1s pick_closed   round_socket   pose=  8.2mm axis=  0.1deg body_rot=180.0deg interface_rot=0.1deg
+   66.8s pick_lifted   round_socket   pose= 11.7mm axis=  0.3deg body_rot=180.0deg interface_rot=0.3deg slip=6.0mm/0.0deg
+   67.4s pick_plan     round_peg      pose= 21.5mm axis=178.6deg body_rot=178.6deg interface_rot=178.6deg
+   72.4s pick_closed   round_peg      pose= 22.7mm axis=178.9deg body_rot=178.9deg interface_rot=178.9deg pad=324mm2 face=1.0deg
+   73.3s pick_lifted   round_peg      pose= 22.7mm axis=178.8deg body_rot=178.8deg interface_rot=178.8deg pad=365mm2 face=1.1deg slip=4.7mm/0.2deg
+   83.5s pad_pose      round_socket   pose=  6.8mm axis=  0.0deg body_rot=179.2deg interface_rot=0.0deg
+   85.3s insert_start  round_peg      pose= 22.4mm axis=178.8deg body_rot=178.9deg interface_rot=178.8deg
+   91.9s insert_hover  round_peg      pose= 23.0mm axis=179.1deg body_rot=179.1deg interface_rot=179.1deg
+  105.5s pick_plan     square_socket  pose=  1.8mm axis=  0.0deg body_rot=0.1deg interface_rot=0.1deg
+  107.1s pick_plan     square_peg     pose=  0.3mm axis=  0.0deg body_rot=180.0deg interface_rot=0.0deg
+  109.0s pick_closed   square_peg     pose=  1.7mm axis=  0.0deg body_rot=179.8deg interface_rot=0.2deg pad=410mm2 face=0.4deg
+  109.5s pick_closed   square_socket  pose=  7.0mm axis=  0.0deg body_rot=0.1deg interface_rot=0.1deg
+  110.3s pick_lifted   square_socket  pose= 12.3mm axis=  0.2deg body_rot=0.2deg interface_rot=0.2deg slip=6.7mm/0.2deg
+  117.8s pad_pose      square_peg     pose=  1.6mm axis=  0.4deg body_rot=179.8deg interface_rot=0.5deg
+  118.2s pick_plan     square_peg     pose=  1.6mm axis=  0.4deg body_rot=179.8deg interface_rot=0.5deg

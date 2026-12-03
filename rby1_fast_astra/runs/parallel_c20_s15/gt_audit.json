@@ -1,0 +1,1503 @@
+{
+  "seed": 15,
+  "score": 0,
+  "score_deadline": 0,
+  "deadline_mating": {
+    "d_flat": {
+      "position_mm": 405.6488447926444,
+      "rotation_deg": 76.2324212294504,
+      "axis_deg": 0.014667808273487645,
+      "interface_rotation_deg": 76.2324212294504,
+      "official_success": false
+    },
+    "dual": {
+      "position_mm": 397.3779732093051,
+      "rotation_deg": 168.38715167982497,
+      "axis_deg": 89.9998419237959,
+      "interface_rotation_deg": 168.38715167982497,
+      "official_success": false
+    },
+    "keyed": {
+      "position_mm": 534.1510836032533,
+      "rotation_deg": 176.35271494208155,
+      "axis_deg": 90.00002309193181,
+      "interface_rotation_deg": 176.35271494208155,
+      "official_success": false
+    },
+    "round": {
+      "position_mm": 27.354858082677673,
+      "rotation_deg": 179.99088483217236,
+      "axis_deg": 179.99013718602154,
+      "interface_rotation_deg": 179.99013718602154,
+      "official_success": false
+    },
+    "square": {
+      "position_mm": 415.21088384534613,
+      "rotation_deg": 128.69331979207092,
+      "axis_deg": 63.50990833010197,
+      "interface_rotation_deg": 69.10295277180217,
+      "official_success": false
+    }
+  },
+  "rotation_metric_notes": {
+    "rotation_deg": "Full CAD-body rotation; retained for grasp and slip diagnosis.",
+    "interface_rotation_deg": "Minimum over CAD mating twists; round continuous, square90deg.",
+    "axis_deg": "Directed insertion-axis error; tilt and upside-down poses remain errors."
+  },
+  "events": [
+    {
+      "event": "scan",
+      "sim_s": 7.666666666666667,
+      "wall_s": 9.837514585989993,
+      "sample_distance_s": 0.06666666666666732,
+      "phase": "cycle 1: scan & classify",
+      "flip": false,
+      "part": "round_peg",
+      "detected_label": "round",
+      "detected_state": "side",
+      "label_correct": true,
+      "position_mm": 11.29659460327909,
+      "rotation_deg": 90.00653008454884,
+      "axis_deg": 1.1839193469461011,
+      "interface_rotation_deg": 1.1839193469461011
+    },
+    {
+      "event": "scan",
+      "sim_s": 7.666666666666667,
+      "wall_s": 9.837514585989993,
+      "sample_distance_s": 0.06666666666666732,
+      "phase": "cycle 1: scan & classify",
+      "flip": false,
+      "part": "dual_peg",
+      "detected_label": "dual",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 0.1869265501426311,
+      "rotation_deg": 0.05821786175046946,
+      "axis_deg": 4.3458672052152206e-05,
+      "interface_rotation_deg": 0.05821786175046946
+    },
+    {
+      "event": "scan",
+      "sim_s": 7.666666666666667,
+      "wall_s": 9.837514585989993,
+      "sample_distance_s": 0.06666666666666732,
+      "phase": "cycle 1: scan & classify",
+      "flip": false,
+      "part": "d_flat_peg",
+      "detected_label": "d_flat",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 0.17452679938310064,
+      "rotation_deg": 0.1764281876825141,
+      "axis_deg": 1.7245382313122805e-05,
+      "interface_rotation_deg": 0.1764281876825141
+    },
+    {
+      "event": "scan",
+      "sim_s": 7.666666666666667,
+      "wall_s": 9.837514585989993,
+      "sample_distance_s": 0.06666666666666732,
+      "phase": "cycle 1: scan & classify",
+      "flip": false,
+      "part": "square_peg",
+      "detected_label": "square",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 0.2132813237231229,
+      "rotation_deg": 179.8054923424897,
+      "axis_deg": 1.9090959104164224e-06,
+      "interface_rotation_deg": 0.19450765751808974
+    },
+    {
+      "event": "scan",
+      "sim_s": 7.666666666666667,
+      "wall_s": 9.837514585989993,
+      "sample_distance_s": 0.06666666666666732,
+      "phase": "cycle 1: scan & classify",
+      "flip": false,
+      "part": "keyed_peg",
+      "detected_label": "keyed",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 0.2260424020907795,
+      "rotation_deg": 0.06414187610988945,
+      "axis_deg": 1.024528375501914e-05,
+      "interface_rotation_deg": 0.06414187610988945
+    },
+    {
+      "event": "scan",
+      "sim_s": 7.666666666666667,
+      "wall_s": 9.837514585989993,
+      "sample_distance_s": 0.06666666666666732,
+      "phase": "cycle 1: scan & classify",
+      "flip": false,
+      "part": "dual_socket",
+      "detected_label": "dual",
+      "detected_state": "side",
+      "label_correct": true,
+      "position_mm": 3.4541589613380905,
+      "rotation_deg": 179.9999947395792,
+      "axis_deg": 1.1291889296276847,
+      "interface_rotation_deg": 179.9999947395792
+    },
+    {
+      "event": "scan",
+      "sim_s": 7.666666666666667,
+      "wall_s": 9.837514585989993,
+      "sample_distance_s": 0.06666666666666732,
+      "phase": "cycle 1: scan & classify",
+      "flip": false,
+      "part": "round_socket",
+      "detected_label": "round",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 1.8313925283494046,
+      "rotation_deg": 179.45836263694775,
+      "axis_deg": 6.331754823653221e-06,
+      "interface_rotation_deg": 6.331754823653221e-06
+    },
+    {
+      "event": "scan",
+      "sim_s": 7.666666666666667,
+      "wall_s": 9.837514585989993,
+      "sample_distance_s": 0.06666666666666732,
+      "phase": "cycle 1: scan & classify",
+      "flip": false,
+      "part": "d_flat_socket",
+      "detected_label": "unknown",
+      "detected_state": "down",
+      "label_correct": false,
+      "position_mm": 3.349405246634204,
+      "rotation_deg": 179.09165324272033,
+      "axis_deg": 0.01471383127310916,
+      "interface_rotation_deg": 179.09165324272033
+    },
+    {
+      "event": "scan",
+      "sim_s": 7.666666666666667,
+      "wall_s": 9.837514585989993,
+      "sample_distance_s": 0.06666666666666732,
+      "phase": "cycle 1: scan & classify",
+      "flip": false,
+      "part": "keyed_socket",
+      "detected_label": "unknown",
+      "detected_state": "side",
+      "label_correct": false,
+      "position_mm": 1.8569332946636012,
+      "rotation_deg": 179.99998792518605,
+      "axis_deg": 0.20036111141798912,
+      "interface_rotation_deg": 179.99998792518605
+    },
+    {
+      "event": "scan",
+      "sim_s": 7.666666666666667,
+      "wall_s": 9.837514585989993,
+      "sample_distance_s": 0.06666666666666732,
+      "phase": "cycle 1: scan & classify",
+      "flip": false,
+      "part": "square_socket",
+      "detected_label": "square",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 2.333510058553798,
+      "rotation_deg": 0.014251826112601604,
+      "axis_deg": 2.2588727439225506e-06,
+      "interface_rotation_deg": 0.014251826112601604
+    },
+    {
+      "event": "pick_plan",
+      "sim_s": 8.033333333333333,
+      "wall_s": 10.680650094000157,
+      "sample_distance_s": 0.033333333333333215,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_socket",
+      "association_confident": true,
+      "position_mm": 1.8313931313722889,
+      "rotation_deg": 179.45835945400418,
+      "axis_deg": 6.037091348628668e-06,
+      "interface_rotation_deg": 6.037091348628668e-06
+    },
+    {
+      "event": "pick_closed",
+      "sim_s": 11.933333333333334,
+      "wall_s": 16.091413687972818,
+      "sample_distance_s": 0.06666666666666643,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_socket",
+      "gap_mm": 65.62147118504339,
+      "position_mm": 6.987124901123776,
+      "rotation_deg": 179.43440102424915,
+      "axis_deg": 0.010615689627467772,
+      "interface_rotation_deg": 0.010615689627467772,
+      "tcp_error": {
+        "position_mm": 1.9929766787137466,
+        "rotation_deg": 0.3536598430599279,
+        "axis_deg": 0.24734787510689774
+      },
+      "true_T_tcp_part": [
+        [
+          0.013418244282419145,
+          0.9999007303829636,
+          -0.004299013783913712,
+          0.007547540698746358
+        ],
+        [
+          -0.9899095675998304,
+          0.01389046602435237,
+          0.14101809989650438,
+          -0.006702278125034322
+        ],
+        [
+          0.14106381624808725,
+          0.0023634195565077924,
+          0.989997684549783,
+          -0.0285995672262348
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "event": "pick_lifted",
+      "sim_s": 12.766666666666667,
+      "wall_s": 17.322034447977785,
+      "sample_distance_s": 0.033333333333333215,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_socket",
+      "gap_mm": 65.9346190875321,
+      "position_mm": 9.378412570272864,
+      "rotation_deg": 179.5329789013359,
+      "axis_deg": 0.1913335767516163,
+      "interface_rotation_deg": 0.1913335767516163,
+      "tcp_error": {
+        "position_mm": 2.117380979025366,
+        "rotation_deg": 0.41416817575936293,
+        "axis_deg": 0.27150380632157733
+      },
+      "true_T_tcp_part": [
+        [
+          0.013696715375508713,
+          0.9999023278382194,
+          -0.00278175054829154,
+          0.009228953026027109
+        ],
+        [
+          -0.9898082301269584,
+          0.013952718089734306,
+          0.14172153706881832,
+          -0.007648466990310687
+        ],
+        [
+          0.14174650715623777,
+          0.0008122799791424398,
+          0.9899026574810158,
+          -0.03135785542971181
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "slip_since_close": {
+        "position_mm": 3.3660918877156463,
+        "rotation_deg": 0.09731631451187875,
+        "axis_deg": 0.09589159136031002
+      }
+    },
+    {
+      "event": "pick_plan",
+      "sim_s": 12.8,
+      "wall_s": 17.41071931697661,
+      "sample_distance_s": 0.0,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_peg",
+      "association_confident": true,
+      "position_mm": 11.296594603279113,
+      "rotation_deg": 90.0065321631496,
+      "axis_deg": 1.1839016751120262,
+      "interface_rotation_deg": 1.1839016751120262
+    },
+    {
+      "event": "pick_closed",
+      "sim_s": 17.0,
+      "wall_s": 23.395504292973783,
+      "sample_distance_s": 0.0,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_peg",
+      "gap_mm": 38.00225605974113,
+      "position_mm": 58.140803023499934,
+      "rotation_deg": 42.33445173770734,
+      "axis_deg": 42.33445173770703,
+      "interface_rotation_deg": 42.33445173770703,
+      "tcp_error": {
+        "position_mm": 3.8580527751281988,
+        "rotation_deg": 0.6088459846732874,
+        "axis_deg": 0.3858242324435902
+      },
+      "true_T_tcp_part": [
+        [
+          0.7379862606158678,
+          0.011159229151942647,
+          -0.6747234631396744,
+          0.049735219968996394
+        ],
+        [
+          0.5407139074580544,
+          -0.6079912414093486,
+          0.5813562777039298,
+          0.03314689515760427
+        ],
+        [
+          -0.403738467847799,
+          -0.7938653052742263,
+          -0.4547231329064145,
+          -0.024392381250729955
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "contact": {
+        "area_mm2": 0.0,
+        "face_angle_deg": 42.43984277321839,
+        "closing_offset_mm": 49.7352199689964,
+        "axis": 0
+      }
+    },
+    {
+      "event": "scan",
+      "sim_s": 25.8,
+      "wall_s": 35.60539558698656,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 2: scan & classify",
+      "flip": false,
+      "part": "round_peg",
+      "detected_label": "round",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 30.377433514200714,
+      "rotation_deg": 89.9989546957595,
+      "axis_deg": 89.99890191456261,
+      "interface_rotation_deg": 89.99890191456261
+    },
+    {
+      "event": "scan",
+      "sim_s": 25.8,
+      "wall_s": 35.60539558698656,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 2: scan & classify",
+      "flip": false,
+      "part": "dual_peg",
+      "detected_label": "dual",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 0.08760938435245323,
+      "rotation_deg": 0.07100770657384342,
+      "axis_deg": 4.1704024284648896e-05,
+      "interface_rotation_deg": 0.07100770657384342
+    },
+    {
+      "event": "scan",
+      "sim_s": 25.8,
+      "wall_s": 35.60539558698656,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 2: scan & classify",
+      "flip": false,
+      "part": "d_flat_peg",
+      "detected_label": "d_flat",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 0.20054519068486235,
+      "rotation_deg": 0.05820943574149089,
+      "axis_deg": 1.5032236230862699e-05,
+      "interface_rotation_deg": 0.05820943574149089
+    },
+    {
+      "event": "scan",
+      "sim_s": 25.8,
+      "wall_s": 35.60539558698656,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 2: scan & classify",
+      "flip": false,
+      "part": "square_peg",
+      "detected_label": "square",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 0.226345544357757,
+      "rotation_deg": 179.88342406302294,
+      "axis_deg": 0.0,
+      "interface_rotation_deg": 0.1165759369784712
+    },
+    {
+      "event": "scan",
+      "sim_s": 25.8,
+      "wall_s": 35.60539558698656,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 2: scan & classify",
+      "flip": false,
+      "part": "keyed_peg",
+      "detected_label": "keyed",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 0.22106479208838695,
+      "rotation_deg": 0.0674026619058695,
+      "axis_deg": 9.507220963046152e-06,
+      "interface_rotation_deg": 0.0674026619058695
+    },
+    {
+      "event": "scan",
+      "sim_s": 25.8,
+      "wall_s": 35.60539558698656,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 2: scan & classify",
+      "flip": false,
+      "part": "dual_socket",
+      "detected_label": "dual",
+      "detected_state": "side",
+      "label_correct": true,
+      "position_mm": 4.6318155394507965,
+      "rotation_deg": 179.99999456487123,
+      "axis_deg": 1.1689608424497664,
+      "interface_rotation_deg": 179.99999456487123
+    },
+    {
+      "event": "scan",
+      "sim_s": 25.8,
+      "wall_s": 35.60539558698656,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 2: scan & classify",
+      "flip": false,
+      "part": "round_socket",
+      "detected_label": "round",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 2.069009633673971,
+      "rotation_deg": 179.78996207416458,
+      "axis_deg": 1.2224178295571348e-05,
+      "interface_rotation_deg": 1.2224178295571348e-05
+    },
+    {
+      "event": "scan",
+      "sim_s": 25.8,
+      "wall_s": 35.60539558698656,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 2: scan & classify",
+      "flip": false,
+      "part": "d_flat_socket",
+      "detected_label": "unknown",
+      "detected_state": "down",
+      "label_correct": false,
+      "position_mm": 2.8698297554504903,
+      "rotation_deg": 178.82291782537266,
+      "axis_deg": 0.014728116800267912,
+      "interface_rotation_deg": 178.82291782537266
+    },
+    {
+      "event": "scan",
+      "sim_s": 25.8,
+      "wall_s": 35.60539558698656,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 2: scan & classify",
+      "flip": false,
+      "part": "keyed_socket",
+      "detected_label": "unknown",
+      "detected_state": "side",
+      "label_correct": false,
+      "position_mm": 5.419124643808666,
+      "rotation_deg": 179.99999359454753,
+      "axis_deg": 1.3979947735166387,
+      "interface_rotation_deg": 179.99999359454753
+    },
+    {
+      "event": "scan",
+      "sim_s": 25.8,
+      "wall_s": 35.60539558698656,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 2: scan & classify",
+      "flip": false,
+      "part": "square_socket",
+      "detected_label": "square",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 3.4564855263955474,
+      "rotation_deg": 1.3014636401028252,
+      "axis_deg": 2.831646840510158e-06,
+      "interface_rotation_deg": 1.3014636401028252
+    },
+    {
+      "event": "pick_plan",
+      "sim_s": 26.066666666666666,
+      "wall_s": 36.26040558697423,
+      "sample_distance_s": 0.06666666666666643,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_socket",
+      "association_confident": true,
+      "position_mm": 2.069009633673958,
+      "rotation_deg": 179.78996207416458,
+      "axis_deg": 1.2283663699401133e-05,
+      "interface_rotation_deg": 1.2283663699401133e-05
+    },
+    {
+      "event": "pick_plan",
+      "sim_s": 27.466666666666665,
+      "wall_s": 38.11683086998528,
+      "sample_distance_s": 0.06666666666666643,
+      "phase": "assemble round",
+      "flip": true,
+      "part": "round_peg",
+      "association_confident": true,
+      "position_mm": 30.37711371076209,
+      "rotation_deg": 89.99966273858162,
+      "axis_deg": 89.99961012922388,
+      "interface_rotation_deg": 89.99961012922388
+    },
+    {
+      "event": "pick_closed",
+      "sim_s": 29.066666666666666,
+      "wall_s": 40.24247557297349,
+      "sample_distance_s": 0.06666666666666643,
+      "phase": "assemble round",
+      "flip": true,
+      "part": "round_peg",
+      "gap_mm": 50.001922750567545,
+      "position_mm": 47.30438332723365,
+      "rotation_deg": 96.10417207042453,
+      "axis_deg": 90.2197746578595,
+      "interface_rotation_deg": 90.2197746578595,
+      "tcp_error": {
+        "position_mm": 2.7446226558100033,
+        "rotation_deg": 0.2501599601007698,
+        "axis_deg": 0.11540992749817038
+      },
+      "true_T_tcp_part": [
+        [
+          -0.7978868964876926,
+          0.0018293041176478007,
+          -0.6028044100531069,
+          0.03208614453274006
+        ],
+        [
+          0.45302628121099164,
+          0.6615182046664432,
+          -0.597629363174579,
+          -0.0196826854644363
+        ],
+        [
+          0.3976728447670106,
+          -0.7499268770086848,
+          -0.5286454293360092,
+          -0.01167566870255593
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "contact": {
+        "area_mm2": 0.0,
+        "face_angle_deg": 37.071213018811626,
+        "closing_offset_mm": 32.08614453274006,
+        "axis": 0
+      }
+    },
+    {
+      "event": "pick_closed",
+      "sim_s": 30.3,
+      "wall_s": 41.97290124796564,
+      "sample_distance_s": 0.09999999999999787,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_socket",
+      "gap_mm": 65.54204054529959,
+      "position_mm": 6.643346888258419,
+      "rotation_deg": 179.8382957163448,
+      "axis_deg": 0.05617895155600878,
+      "interface_rotation_deg": 0.05617895155600878,
+      "tcp_error": {
+        "position_mm": 1.9916088057213492,
+        "rotation_deg": 0.35543350404472335,
+        "axis_deg": 0.24805654806041336
+      },
+      "true_T_tcp_part": [
+        [
+          0.006892081040945179,
+          0.9999678880968006,
+          -0.004089439754602909,
+          0.008214881274337837
+        ],
+        [
+          -0.9904074637542455,
+          0.007390466070076126,
+          0.1379798479940466,
+          -0.0014198558902104863
+        ],
+        [
+          0.13800563991142642,
+          0.0030992433526409132,
+          0.9904265947400143,
+          -0.030182827642809884
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "event": "pick_lifted",
+      "sim_s": 30.966666666666665,
+      "wall_s": 42.85489416500786,
+      "sample_distance_s": 0.03333333333333499,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_socket",
+      "gap_mm": 65.78970529492193,
+      "position_mm": 8.928184953048232,
+      "rotation_deg": 179.87284233619036,
+      "axis_deg": 0.4531220618444653,
+      "interface_rotation_deg": 0.4531220618444653,
+      "tcp_error": {
+        "position_mm": 2.0835152256461,
+        "rotation_deg": 0.3957224227480361,
+        "axis_deg": 0.26622832918563866
+      },
+      "true_T_tcp_part": [
+        [
+          0.007413145671840177,
+          0.9999624074731824,
+          -0.004497970912973461,
+          0.008777827670391258
+        ],
+        [
+          -0.989720943375357,
+          0.007979507486663122,
+          0.14278930415391325,
+          -0.0017105472557961132
+        ],
+        [
+          0.14281982750347713,
+          0.003393218069181674,
+          0.9897428887254337,
+          -0.03285948035297026
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "slip_since_close": {
+        "position_mm": 2.750614448748581,
+        "rotation_deg": 0.28103553055795377,
+        "axis_deg": 0.2792887065429072
+      }
+    },
+    {
+      "event": "pad_pose",
+      "sim_s": 36.53333333333333,
+      "wall_s": 50.84828837396344,
+      "sample_distance_s": 0.06666666666666998,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_peg",
+      "rest": "up",
+      "position_mm": 145.16239133124827,
+      "rotation_deg": 93.99306308869049,
+      "axis_deg": 89.99992385215187,
+      "interface_rotation_deg": 89.99992385215187
+    },
+    {
+      "event": "scan",
+      "sim_s": 42.7,
+      "wall_s": 59.57651867996901,
+      "sample_distance_s": 0.09999999999999432,
+      "phase": "cycle 3: scan & classify",
+      "flip": false,
+      "part": "dual_peg",
+      "detected_label": "dual",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 0.39484090068617816,
+      "rotation_deg": 0.07167560869724081,
+      "axis_deg": 4.1326525085665395e-05,
+      "interface_rotation_deg": 0.07167560869724081
+    },
+    {
+      "event": "scan",
+      "sim_s": 42.7,
+      "wall_s": 59.57651867996901,
+      "sample_distance_s": 0.09999999999999432,
+      "phase": "cycle 3: scan & classify",
+      "flip": false,
+      "part": "round_peg",
+      "detected_label": "round",
+      "detected_state": "side",
+      "label_correct": true,
+      "position_mm": 21.510754314057465,
+      "rotation_deg": 178.5663945325561,
+      "axis_deg": 178.5663945305838,
+      "interface_rotation_deg": 178.5663945305838
+    },
+    {
+      "event": "scan",
+      "sim_s": 42.7,
+      "wall_s": 59.57651867996901,
+      "sample_distance_s": 0.09999999999999432,
+      "phase": "cycle 3: scan & classify",
+      "flip": false,
+      "part": "d_flat_peg",
+      "detected_label": "d_flat",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 0.24961850005448974,
+      "rotation_deg": 0.22391307649593847,
+      "axis_deg": 1.5765942366712732e-05,
+      "interface_rotation_deg": 0.22391307649593847
+    },
+    {
+      "event": "scan",
+      "sim_s": 42.7,
+      "wall_s": 59.57651867996901,
+      "sample_distance_s": 0.09999999999999432,
+      "phase": "cycle 3: scan & classify",
+      "flip": false,
+      "part": "square_peg",
+      "detected_label": "square",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 0.3691002498085903,
+      "rotation_deg": 179.97139438282815,
+      "axis_deg": 1.2074182697257333e-06,
+      "interface_rotation_deg": 0.028605617199063908
+    },
+    {
+      "event": "scan",
+      "sim_s": 42.7,
+      "wall_s": 59.57651867996901,
+      "sample_distance_s": 0.09999999999999432,
+      "phase": "cycle 3: scan & classify",
+      "flip": false,
+      "part": "keyed_peg",
+      "detected_label": "keyed",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 0.474056010261784,
+      "rotation_deg": 0.09970528761947464,
+      "axis_deg": 1.006584283732318e-05,
+      "interface_rotation_deg": 0.09970528761947464
+    },
+    {
+      "event": "scan",
+      "sim_s": 42.7,
+      "wall_s": 59.57651867996901,
+      "sample_distance_s": 0.09999999999999432,
+      "phase": "cycle 3: scan & classify",
+      "flip": false,
+      "part": "dual_socket",
+      "detected_label": "dual",
+      "detected_state": "side",
+      "label_correct": true,
+      "position_mm": 4.2952610483036855,
+      "rotation_deg": 179.9999686084372,
+      "axis_deg": 1.0060978519195436,
+      "interface_rotation_deg": 179.9999686084372
+    },
+    {
+      "event": "scan",
+      "sim_s": 42.7,
+      "wall_s": 59.57651867996901,
+      "sample_distance_s": 0.09999999999999432,
+      "phase": "cycle 3: scan & classify",
+      "flip": false,
+      "part": "round_socket",
+      "detected_label": "round",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 2.1733316473529545,
+      "rotation_deg": 179.85987283997747,
+      "axis_deg": 6.445849674396954e-06,
+      "interface_rotation_deg": 6.445849674396954e-06
+    },
+    {
+      "event": "scan",
+      "sim_s": 42.7,
+      "wall_s": 59.57651867996901,
+      "sample_distance_s": 0.09999999999999432,
+      "phase": "cycle 3: scan & classify",
+      "flip": false,
+      "part": "keyed_socket",
+      "detected_label": "keyed",
+      "detected_state": "side",
+      "label_correct": true,
+      "position_mm": 5.911625900386903,
+      "rotation_deg": 0.10039114071403057,
+      "axis_deg": 0.10039114052095095,
+      "interface_rotation_deg": 0.10039114071403057
+    },
+    {
+      "event": "scan",
+      "sim_s": 42.7,
+      "wall_s": 59.57651867996901,
+      "sample_distance_s": 0.09999999999999432,
+      "phase": "cycle 3: scan & classify",
+      "flip": false,
+      "part": "d_flat_socket",
+      "detected_label": "d_flat",
+      "detected_state": "down",
+      "label_correct": true,
+      "position_mm": 5.405316100248214,
+      "rotation_deg": 178.83045507836286,
+      "axis_deg": 0.01470254631841435,
+      "interface_rotation_deg": 178.83045507836286
+    },
+    {
+      "event": "scan",
+      "sim_s": 42.7,
+      "wall_s": 59.57651867996901,
+      "sample_distance_s": 0.09999999999999432,
+      "phase": "cycle 3: scan & classify",
+      "flip": false,
+      "part": "square_socket",
+      "detected_label": "square",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 3.465095783050961,
+      "rotation_deg": 1.1179414565549513,
+      "axis_deg": 2.2588727439225506e-06,
+      "interface_rotation_deg": 1.1179414565549513
+    },
+    {
+      "event": "pick_plan",
+      "sim_s": 43.06666666666667,
+      "wall_s": 60.74750332097756,
+      "sample_distance_s": 0.06666666666666998,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_socket",
+      "association_confident": true,
+      "position_mm": 2.173331647352939,
+      "rotation_deg": 179.85987283997747,
+      "axis_deg": 6.037091348628668e-06,
+      "interface_rotation_deg": 6.037091348628668e-06
+    },
+    {
+      "event": "pick_closed",
+      "sim_s": 46.8,
+      "wall_s": 66.06848577898927,
+      "sample_distance_s": 0.0,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_socket",
+      "gap_mm": 65.4540864413529,
+      "position_mm": 8.172702428338647,
+      "rotation_deg": 179.97855085938232,
+      "axis_deg": 0.11584941110202755,
+      "interface_rotation_deg": 0.11584941110202755,
+      "tcp_error": {
+        "position_mm": 1.8522646383095642,
+        "rotation_deg": 0.37654355380736393,
+        "axis_deg": 0.09737570092531735
+      },
+      "true_T_tcp_part": [
+        [
+          -0.0038782548272347102,
+          -0.9999854379847103,
+          0.0037531915585088025,
+          0.007789050796245867
+        ],
+        [
+          0.9905954871211577,
+          -0.003328458237455121,
+          0.13678270047689067,
+          -0.005325797160781645
+        ],
+        [
+          -0.1367682167209652,
+          0.004248372637362597,
+          0.990593968299069,
+          -0.028953185874615595
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "event": "pick_lifted",
+      "sim_s": 47.333333333333336,
+      "wall_s": 66.78327160497429,
+      "sample_distance_s": 0.06666666666666288,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_socket",
+      "gap_mm": 65.66525079663091,
+      "position_mm": 11.68872404302974,
+      "rotation_deg": 179.96919101257993,
+      "axis_deg": 0.32346975054591615,
+      "interface_rotation_deg": 0.32346975054591615,
+      "tcp_error": {
+        "position_mm": 1.8752484185967289,
+        "rotation_deg": 0.38807433278691283,
+        "axis_deg": 0.10140672475089062
+      },
+      "true_T_tcp_part": [
+        [
+          -0.005707806763010851,
+          -0.9999790188923878,
+          0.003063732315533664,
+          0.009682071879256793
+        ],
+        [
+          0.9906348083844282,
+          -0.005236452759891662,
+          0.1364377576568841,
+          -0.0058972707108181505
+        ],
+        [
+          -0.13641885263292075,
+          0.003813800024861918,
+          0.9906439096715797,
+          -0.03466201849881967
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "slip_since_close": {
+        "position_mm": 6.041595879425564,
+        "rotation_deg": 0.11385174319533131,
+        "axis_deg": 0.04398238071882157
+      }
+    },
+    {
+      "event": "pick_plan",
+      "sim_s": 47.56666666666667,
+      "wall_s": 67.44499471900053,
+      "sample_distance_s": 0.03333333333333144,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_peg",
+      "association_confident": true,
+      "position_mm": 21.510754314057507,
+      "rotation_deg": 178.5663945325561,
+      "axis_deg": 178.56639453058355,
+      "interface_rotation_deg": 178.56639453058355
+    },
+    {
+      "event": "pick_closed",
+      "sim_s": 51.266666666666666,
+      "wall_s": 72.38925040798495,
+      "sample_distance_s": 0.06666666666666288,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_peg",
+      "gap_mm": 71.48159084627544,
+      "position_mm": 22.68680589620667,
+      "rotation_deg": 178.9260369097419,
+      "axis_deg": 178.92090190587302,
+      "interface_rotation_deg": 178.92090190587302,
+      "tcp_error": {
+        "position_mm": 4.456225522459161,
+        "rotation_deg": 0.24633832695707916,
+        "axis_deg": 0.2363879543803316
+      },
+      "true_T_tcp_part": [
+        [
+          0.9998346461044377,
+          0.0013031221951553935,
+          -0.018137959819366677,
+          0.009348747356807213
+        ],
+        [
+          0.01347527083325038,
+          0.616661360999654,
+          0.7871131975995805,
+          -0.020888894649879558
+        ],
+        [
+          0.01221068407704409,
+          -0.7872274580090615,
+          0.6165418329519813,
+          -0.011882383511615302
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "contact": {
+        "area_mm2": 323.62312997705163,
+        "face_angle_deg": 1.0419594797403529,
+        "closing_offset_mm": 9.348747356807213,
+        "axis": 0
+      }
+    },
+    {
+      "event": "pick_lifted",
+      "sim_s": 51.96666666666667,
+      "wall_s": 73.34147236897843,
+      "sample_distance_s": 0.03333333333333144,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_peg",
+      "gap_mm": 71.74301309297,
+      "position_mm": 22.676020829012984,
+      "rotation_deg": 178.80103453334803,
+      "axis_deg": 178.79943651087893,
+      "interface_rotation_deg": 178.79943651087893,
+      "tcp_error": {
+        "position_mm": 3.6211704019091426,
+        "rotation_deg": 0.2903994776237815,
+        "axis_deg": 0.29026862548450305
+      },
+      "true_T_tcp_part": [
+        [
+          0.9998186465678391,
+          0.0005290061942849617,
+          -0.019036783951017454,
+          0.011902172524236435
+        ],
+        [
+          0.014622245335082289,
+          0.6191080827578985,
+          0.7851696477542603,
+          -0.017686258495912432
+        ],
+        [
+          0.012201187652093114,
+          -0.7853056131021077,
+          0.6189880692658131,
+          -0.014112579576534223
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "contact": {
+        "area_mm2": 365.2525278469108,
+        "face_angle_deg": 1.091206849597492,
+        "closing_offset_mm": 11.902172524236434,
+        "axis": 0
+      },
+      "slip_since_close": {
+        "position_mm": 4.663757380947055,
+        "rotation_deg": 0.19073751568052738,
+        "axis_deg": 0.1862012292281906
+      }
+    },
+    {
+      "event": "pad_pose",
+      "sim_s": 59.1,
+      "wall_s": 83.53632640698925,
+      "sample_distance_s": 0.10000000000000142,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_socket",
+      "rest": "up",
+      "position_mm": 6.8100695904451545,
+      "rotation_deg": 179.2493576606262,
+      "axis_deg": 5.8388380576627616e-05,
+      "interface_rotation_deg": 5.8388380576627616e-05
+    },
+    {
+      "event": "insert_start",
+      "sim_s": 60.36666666666667,
+      "wall_s": 85.31612338597188,
+      "sample_distance_s": 0.03333333333333144,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_peg",
+      "position_mm": 22.39042821606699,
+      "rotation_deg": 178.8518749743042,
+      "axis_deg": 178.84967735082537,
+      "interface_rotation_deg": 178.84967735082537,
+      "socket_error": {
+        "position_mm": 3.221428699375216,
+        "rotation_deg": 179.2493576606262,
+        "axis_deg": 5.843205877285467e-05,
+        "interface_rotation_deg": 5.843205877285467e-05
+      }
+    },
+    {
+      "event": "insert_hover",
+      "sim_s": 65.13333333333334,
+      "wall_s": 91.88277988595655,
+      "sample_distance_s": 0.06666666666666288,
+      "phase": "assemble round",
+      "flip": false,
+      "part": "round_peg",
+      "position_mm": 22.987154506249173,
+      "rotation_deg": 179.1350106040931,
+      "axis_deg": 179.0940038508893,
+      "interface_rotation_deg": 179.0940038508893,
+      "socket_error": {
+        "position_mm": 3.221428699375216,
+        "rotation_deg": 179.2493576606262,
+        "axis_deg": 5.836340693109827e-05,
+        "interface_rotation_deg": 5.836340693109827e-05
+      }
+    },
+    {
+      "event": "scan",
+      "sim_s": 73.0,
+      "wall_s": 102.94249079399742,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 4: scan & classify",
+      "flip": false,
+      "part": "dual_peg",
+      "detected_label": "dual",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 0.12352667250824086,
+      "rotation_deg": 0.15531039259147106,
+      "axis_deg": 4.3692862126776064e-05,
+      "interface_rotation_deg": 0.15531039259147106
+    },
+    {
+      "event": "scan",
+      "sim_s": 73.0,
+      "wall_s": 102.94249079399742,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 4: scan & classify",
+      "flip": false,
+      "part": "d_flat_peg",
+      "detected_label": "d_flat",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 0.5128916960418535,
+      "rotation_deg": 0.10553725887067543,
+      "axis_deg": 2.231274987221548e-05,
+      "interface_rotation_deg": 0.10553725887067543
+    },
+    {
+      "event": "scan",
+      "sim_s": 73.0,
+      "wall_s": 102.94249079399742,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 4: scan & classify",
+      "flip": false,
+      "part": "square_peg",
+      "detected_label": "square",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 0.29272928080042293,
+      "rotation_deg": 179.95979688166622,
+      "axis_deg": 2.2588727439225506e-06,
+      "interface_rotation_deg": 0.04020311840109552
+    },
+    {
+      "event": "scan",
+      "sim_s": 73.0,
+      "wall_s": 102.94249079399742,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 4: scan & classify",
+      "flip": false,
+      "part": "keyed_peg",
+      "detected_label": "keyed",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 0.302909925657343,
+      "rotation_deg": 0.17429641221501999,
+      "axis_deg": 9.77188602642399e-06,
+      "interface_rotation_deg": 0.17429641221501999
+    },
+    {
+      "event": "scan",
+      "sim_s": 73.0,
+      "wall_s": 102.94249079399742,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 4: scan & classify",
+      "flip": false,
+      "part": "dual_socket",
+      "detected_label": "dual",
+      "detected_state": "side",
+      "label_correct": true,
+      "position_mm": 0.2515057292930917,
+      "rotation_deg": 179.9999966226331,
+      "axis_deg": 0.7629833538608883,
+      "interface_rotation_deg": 179.9999966226331
+    },
+    {
+      "event": "scan",
+      "sim_s": 73.0,
+      "wall_s": 102.94249079399742,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 4: scan & classify",
+      "flip": false,
+      "part": "keyed_socket",
+      "detected_label": "keyed",
+      "detected_state": "side",
+      "label_correct": true,
+      "position_mm": 1.4201334933086411,
+      "rotation_deg": 2.4089894059267536,
+      "axis_deg": 2.4089894059038484,
+      "interface_rotation_deg": 2.4089894059267536
+    },
+    {
+      "event": "scan",
+      "sim_s": 73.0,
+      "wall_s": 102.94249079399742,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 4: scan & classify",
+      "flip": false,
+      "part": "d_flat_socket",
+      "detected_label": "d_flat",
+      "detected_state": "down",
+      "label_correct": true,
+      "position_mm": 2.2221225647693124,
+      "rotation_deg": 179.61966603546088,
+      "axis_deg": 0.014687953766252964,
+      "interface_rotation_deg": 179.61966603546088
+    },
+    {
+      "event": "scan",
+      "sim_s": 73.0,
+      "wall_s": 102.94249079399742,
+      "sample_distance_s": 0.0,
+      "phase": "cycle 4: scan & classify",
+      "flip": false,
+      "part": "square_socket",
+      "detected_label": "square",
+      "detected_state": "up",
+      "label_correct": true,
+      "position_mm": 1.8382177760485445,
+      "rotation_deg": 0.09178695411511736,
+      "axis_deg": 2.091309789151873e-06,
+      "interface_rotation_deg": 0.09178695411511736
+    },
+    {
+      "event": "pick_plan",
+      "sim_s": 73.83333333333333,
+      "wall_s": 105.53089433198329,
+      "sample_distance_s": 0.03333333333333144,
+      "phase": "assemble square",
+      "flip": false,
+      "part": "square_socket",
+      "association_confident": true,
+      "position_mm": 1.8382177760485445,
+      "rotation_deg": 0.0917869541269073,
+      "axis_deg": 2.2588727439225506e-06,
+      "interface_rotation_deg": 0.0917869541269073
+    },
+    {
+      "event": "pick_plan",
+      "sim_s": 74.96666666666667,
+      "wall_s": 107.05562522198306,
+      "sample_distance_s": 0.03333333333333144,
+      "phase": "assemble square",
+      "flip": true,
+      "part": "square_peg",
+      "association_confident": true,
+      "position_mm": 0.2927292808003572,
+      "rotation_deg": 179.95979688166622,
+      "axis_deg": 2.699869328381916e-06,
+      "interface_rotation_deg": 0.040203118414914175
+    },
+    {
+      "event": "pick_closed",
+      "sim_s": 76.33333333333333,
+      "wall_s": 108.97489408298861,
+      "sample_distance_s": 0.06666666666667709,
+      "phase": "assemble square",
+      "flip": true,
+      "part": "square_peg",
+      "gap_mm": 70.96305837640678,
+      "position_mm": 1.6526336999595017,
+      "rotation_deg": 179.79136613732703,
+      "axis_deg": 0.036876005878927746,
+      "interface_rotation_deg": 0.2118677216266079,
+      "tcp_error": {
+        "position_mm": 3.835813592210147,
+        "rotation_deg": 0.6935845470949594,
+        "axis_deg": 0.3179540150083712
+      },
+      "true_T_tcp_part": [
+        [
+          0.9999769574084664,
+          -0.006788021156487541,
+          -0.00010738870181561364,
+          0.0016850458697876824
+        ],
+        [
+          0.00601305256174458,
+          0.8782478767251013,
+          0.4781678742806637,
+          -0.007702021343339194
+        ],
+        [
+          -0.0031514996184651813,
+          -0.47815750053389156,
+          0.8782684535004234,
+          -0.021261005600911598
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "contact": {
+        "area_mm2": 410.02740327637684,
+        "face_angle_deg": 0.3889592686031402,
+        "closing_offset_mm": 1.6850458697876824,
+        "axis": 0
+      }
+    },
+    {
+      "event": "pick_closed",
+      "sim_s": 76.66666666666667,
+      "wall_s": 109.46266443096101,
+      "sample_distance_s": 0.06666666666667709,
+      "phase": "assemble square",
+      "flip": false,
+      "part": "square_socket",
+      "gap_mm": 65.52174702639871,
+      "position_mm": 6.971244042364684,
+      "rotation_deg": 0.05950230206325244,
+      "axis_deg": 0.02664734640940552,
+      "interface_rotation_deg": 0.05950230206325244,
+      "tcp_error": {
+        "position_mm": 1.9657063281108114,
+        "rotation_deg": 0.35235278137748793,
+        "axis_deg": 0.22808551818430534
+      },
+      "true_T_tcp_part": [
+        [
+          -0.0034021439568755747,
+          -0.999958638832402,
+          0.008434879105872624,
+          0.007255719949297634
+        ],
+        [
+          0.9999659618300406,
+          -0.0034653305400103576,
+          -0.0074878402590847154,
+          0.0023530793603267486
+        ],
+        [
+          0.007516760183047623,
+          0.008409117307759402,
+          0.9999363910499635,
+          -0.029033027703024517
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "event": "pick_lifted",
+      "sim_s": 77.26666666666667,
+      "wall_s": 110.31856936996337,
+      "sample_distance_s": 0.06666666666666288,
+      "phase": "assemble square",
+      "flip": false,
+      "part": "square_socket",
+      "gap_mm": 65.78253224845224,
+      "position_mm": 12.348197335814778,
+      "rotation_deg": 0.22634094029510188,
+      "axis_deg": 0.22476963952763032,
+      "interface_rotation_deg": 0.22634094029510188,
+      "tcp_error": {
+        "position_mm": 1.916175212280544,
+        "rotation_deg": 0.3691275051553537,
+        "axis_deg": 0.24642846385152364
+      },
+      "true_T_tcp_part": [
+        [
+          -0.005246879655715107,
+          -0.9999665185935502,
+          0.006279624801211404,
+          0.010486466318531174
+        ],
+        [
+          0.9999709950350141,
+          -0.005281366781424283,
+          -0.005487973902282195,
+          0.0038324368307638967
+        ],
+        [
+          0.005520955130258645,
+          0.006250647976958569,
+          0.9999652244219048,
+          -0.03467293334270871
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "slip_since_close": {
+        "position_mm": 6.66594001264604,
+        "rotation_deg": 0.1984320620962949,
+        "axis_deg": 0.16844123595118665
+      }
+    },
+    {
+      "event": "pad_pose",
+      "sim_s": 82.43333333333334,
+      "wall_s": 117.75606119900476,
+      "sample_distance_s": 0.03333333333333144,
+      "phase": "assemble square",
+      "flip": false,
+      "part": "square_peg",
+      "rest": "lean+y",
+      "position_mm": 1.5699736264700956,
+      "rotation_deg": 179.7936711757584,
+      "axis_deg": 0.42662513600649027,
+      "interface_rotation_deg": 0.4738997613132171
+    },
+    {
+      "event": "pick_plan",
+      "sim_s": 82.6,
+      "wall_s": 118.16824445698876,
+      "sample_distance_s": 0.0,
+      "phase": "assemble square",
+      "flip": false,
+      "part": "square_peg",
+      "association_confident": true,
+      "position_mm": 1.5699485653877354,
+      "rotation_deg": 179.793637771251,
+      "axis_deg": 0.42660136510754354,
+      "interface_rotation_deg": 0.473892907348172
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "status": "complete",
+  "completed_work": "Matched20 comparison; selected previous Astra; completed30 total seeds; symmetry-aware offline GT audits; reports and manifests verified.",
+  "root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra",
+  "selected_policy": "validation/final",
+  "runtime_sim_sha256": "0831d5f88470869a74ba34043768cd23364890f384f69110b63cf39b1de75747",
+  "code_frozen": true,
+  "gpu_queue": [],
+  "comparison20": {
+    "previous_pairs": 26,
+    "parallel_pairs": 25,
+    "possible_pairs": 100,
+    "previous_nonzero_seeds": 20,
+    "parallel_nonzero_seeds": 17,
+    "selected": "previous Astra"
+  },
+  "validation30": {
+    "official_pairs": 38,
+    "possible_pairs": 150,
+    "seeds_with_any_success": 28,
+    "seeds_with_all_five": 0,
+    "unseen10_pairs": 12,
+    "unseen10_nonzero_seeds": 8,
+    "zero_score_seeds": [
+      21,
+      27
+    ]
+  },
+  "gt_orientation_review": [
+    {
+      "seed": 6,
+      "shape": "keyed",
+      "interface_rotation_deg": 9.27554917991875
+    },
+    {
+      "seed": 12,
+      "shape": "d_flat",
+      "interface_rotation_deg": 10.039910716303693
+    },
+    {
+      "seed": 23,
+      "shape": "d_flat",
+      "interface_rotation_deg": 17.568257953411216
+    },
+    {
+      "seed": 24,
+      "shape": "d_flat",
+      "interface_rotation_deg": 6.754394642557732
+    },
+    {
+      "seed": 25,
+      "shape": "keyed",
+      "interface_rotation_deg": 5.6387235255984205
+    }
+  ],
+  "tests": "Selected default28/28 GPU+TensorRT regression passed; includes4 symmetry tests. Archived Parallel C29/29 passed before rejection on score.",
+  "reports": [
+    "docs/PARALLEL_VALIDATION.md",
+    "docs/SYMMETRY_AUDIT.md",
+    "runs/parallel_matched20_comparison.json",
+    "runs/selected_30_summary.json",
+    "runs/selected_30_pose_diagnostics.json"
+  ],
+  "artifacts": {
+    "parallel_experiment_patch": "docs/parallel_changes.patch",
+    "current_diagnostic_patch": "docs/diagnostic_changes.patch",
+    "parallel_snapshot": "validation/parallel_c"
+  },
+  "remaining_limitations": [
+    "No full5-pair completion within120seconds; observed maximum2.",
+    "Grasp/flip-induced rotation, socket tipping, repeated planning failures and recovery remain.",
+    "Official scorer omits yaw;5 of38 official successes have symmetry-aware interface rotation error above5degrees and require geometric/contact review.",
+    "One run per policy and seed; final30 includes20 selection seeds and10 unseen seeds."
+  ],
+  "generalization_review": {
+    "status": "source audit and descriptive coverage completed; generality not established",
+    "policy": "docs/generalization_policy.json",
+    "report": "docs/GENERALIZATION.md",
+    "coverage": "runs/generalization_coverage30.json",
+    "validation_tuning_allowed": true,
+    "per_seed_nonregression_required": false,
+    "runtime_changed": false
+  }
+}

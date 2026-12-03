@@ -1,0 +1,86 @@
+[
+  {
+    "kind": "scan",
+    "opencv_threads": 1,
+    "parallel": false,
+    "median_ms": 356.4231749624014,
+    "detections": 9
+  },
+  {
+    "kind": "scan",
+    "opencv_threads": 1,
+    "parallel": true,
+    "median_ms": 555.864158028271,
+    "detections": 9
+  },
+  {
+    "kind": "aruco",
+    "opencv_threads": 1,
+    "parallel": false,
+    "median_ms": 8.703730010893196,
+    "corners": 28
+  },
+  {
+    "kind": "aruco",
+    "opencv_threads": 1,
+    "parallel": true,
+    "median_ms": 5.915023037232459,
+    "corners": 28
+  },
+  {
+    "kind": "scan",
+    "opencv_threads": 2,
+    "parallel": false,
+    "median_ms": 330.2042569848709,
+    "detections": 9
+  },
+  {
+    "kind": "scan",
+    "opencv_threads": 2,
+    "parallel": true,
+    "median_ms": 576.1312830145471,
+    "detections": 9
+  },
+  {
+    "kind": "aruco",
+    "opencv_threads": 2,
+    "parallel": false,
+    "median_ms": 5.961821996606886,
+    "corners": 28
+  },
+  {
+    "kind": "aruco",
+    "opencv_threads": 2,
+    "parallel": true,
+    "median_ms": 4.6470139641314745,
+    "corners": 28
+  },
+  {
+    "kind": "scan",
+    "opencv_threads": 24,
+    "parallel": false,
+    "median_ms": 318.8606489566155,
+    "detections": 9
+  },
+  {
+    "kind": "scan",
+    "opencv_threads": 24,
+    "parallel": true,
+    "median_ms": 557.2650789981708,
+    "detections": 9
+  },
+  {
+    "kind": "aruco",
+    "opencv_threads": 24,
+    "parallel": false,
+    "median_ms": 10.645023954566568,
+    "corners": 28
+  },
+  {
+    "kind": "aruco",
+    "opencv_threads": 24,
+    "parallel": true,
+    "median_ms": 3.669663972686976,
+    "corners": 28
+  }
+]

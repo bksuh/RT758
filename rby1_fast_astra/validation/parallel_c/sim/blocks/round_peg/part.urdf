@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="round_peg">
+  <link name="body">
+    <collision name="c00">
+      <geometry>
+        <box size="0.072 0.054 0.021" />
+      </geometry>
+      <origin xyz="0.0 0.0 0.0105" />
+    </collision>
+    <collision name="c01">
+      <geometry>
+        <mesh filename="c01.stl" />
+      </geometry>
+    </collision>
+    <collision name="c02">
+      <geometry>
+        <mesh filename="c02.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="body.stl" />
+      </geometry>
+      <material name="peg">
+        <color rgba="0.10 0.40 0.69 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0 -7.533638509e-19 0.01565003166" rpy="0 0 0" />
+      <mass value="0.1209245148" />
+      <inertia ixx="4.26915557042e-05" ixy="3.90429249125e-22" ixz="1.15501986199e-21" iyy="6.09006926642e-05" iyz="1.56757055092e-21" izz="6.77548743785e-05" />
+    </inertial>
+  </link>
+</robot>

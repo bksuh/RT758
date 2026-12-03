@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="round_socket">
+  <link name="body">
+    <collision name="c00">
+      <geometry>
+        <box size="0.084 0.066 0.006" />
+      </geometry>
+      <origin xyz="0.0 0.0 0.003" />
+    </collision>
+    <collision name="c01">
+      <geometry>
+        <box size="0.084 0.012 0.033" />
+      </geometry>
+      <origin xyz="0.0 -0.027000000000000003 0.0225" />
+    </collision>
+    <collision name="c02">
+      <geometry>
+        <box size="0.084 0.012 0.033" />
+      </geometry>
+      <origin xyz="0.0 0.027000000000000003 0.0225" />
+    </collision>
+    <collision name="c03">
+      <geometry>
+        <mesh filename="c03.stl" />
+      </geometry>
+    </collision>
+    <collision name="c04">
+      <geometry>
+        <mesh filename="c04.stl" />
+      </geometry>
+    </collision>
+    <collision name="c05">
+      <geometry>
+        <mesh filename="c05.stl" />
+      </geometry>
+    </collision>
+    <collision name="c06">
+      <geometry>
+        <mesh filename="c06.stl" />
+      </geometry>
+    </collision>
+    <collision name="c07">
+      <geometry>
+        <mesh filename="c07.stl" />
+      </geometry>
+    </collision>
+    <collision name="c08">
+      <geometry>
+        <mesh filename="c08.stl" />
+      </geometry>
+    </collision>
+    <collision name="c09">
+      <geometry>
+        <mesh filename="c09.stl" />
+      </geometry>
+    </collision>
+    <collision name="c10">
+      <geometry>
+        <mesh filename="c10.stl" />
+      </geometry>
+    </collision>
+    <collision name="c11">
+      <geometry>
+        <mesh filename="c11.stl" />
+      </geometry>
+    </collision>
+    <collision name="c12">
+      <geometry>
+        <mesh filename="c12.stl" />
+      </geometry>
+    </collision>
+    <collision name="c13">
+      <geometry>
+        <mesh filename="c13.stl" />
+      </geometry>
+    </collision>
+    <collision name="c14">
+      <geometry>
+        <mesh filename="c14.stl" />
+      </geometry>
+    </collision>
+    <collision name="c15">
+      <geometry>
+        <mesh filename="c15.stl" />
+      </geometry>
+    </collision>
+    <collision name="c16">
+      <geometry>
+        <mesh filename="c16.stl" />
+      </geometry>
+    </collision>
+    <collision name="c17">
+      <geometry>
+        <mesh filename="c17.stl" />
+      </geometry>
+    </collision>
+    <collision name="c18">
+      <geometry>
+        <mesh filename="c18.stl" />
+      </geometry>
+    </collision>
+    <collision name="c19">
+      <geometry>
+        <mesh filename="c19.stl" />
+      </geometry>
+    </collision>
+    <collision name="c20">
+      <geometry>
+        <mesh filename="c20.stl" />
+      </geometry>
+    </collision>
+    <collision name="c21">
+      <geometry>
+        <mesh filename="c21.stl" />
+      </geometry>
+    </collision>
+    <collision name="c22">
+      <geometry>
+        <mesh filename="c22.stl" />
+      </geometry>
+    </collision>
+    <collision name="c23">
+      <geometry>
+        <mesh filename="c23.stl" />
+      </geometry>
+    </collision>
+    <collision name="c24">
+      <geometry>
+        <mesh filename="c24.stl" />
+      </geometry>
+    </collision>
+    <collision name="c25">
+      <geometry>
+        <mesh filename="c25.stl" />
+      </geometry>
+    </collision>
+    <collision name="c26">
+      <geometry>
+        <mesh filename="c26.stl" />
+      </geometry>
+    </collision>
+    <collision name="c27">
+      <geometry>
+        <mesh filename="c27.stl" />
+      </geometry>
+    </collision>
+    <collision name="c28">
+      <geometry>
+        <mesh filename="c28.stl" />
+      </geometry>
+    </collision>
+    <collision name="c29">
+      <geometry>
+        <mesh filename="c29.stl" />
+      </geometry>
+    </collision>
+    <collision name="c30">
+      <geometry>
+        <mesh filename="c30.stl" />
+      </geometry>
+    </collision>
+    <collision name="c31">
+      <geometry>
+        <mesh filename="c31.stl" />
+      </geometry>
+    </collision>
+    <collision name="c32">
+      <geometry>
+        <mesh filename="c32.stl" />
+      </geometry>
+    </collision>
+    <collision name="c33">
+      <geometry>
+        <mesh filename="c33.stl" />
+      </geometry>
+    </collision>
+    <collision name="c34">
+      <geometry>
+        <mesh filename="c34.stl" />
+      </geometry>
+    </collision>
+    <collision name="c35">
+      <geometry>
+        <mesh filename="c35.stl" />
+      </geometry>
+    </collision>
+    <collision name="c36">
+      <geometry>
+        <mesh filename="c36.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="body.stl" />
+      </geometry>
+      <material name="socket">
+        <color rgba="0.80 0.46 0.15 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-1.629130889e-19 1.066288794e-18 0.01895135779" rpy="0 0 0" />
+      <mass value="0.2156894369" />
+      <inertia ixx="0.000117772961269" ixy="-1.94401230294e-21" ixz="3.49865386203e-21" iyy="0.000175178309269" iyz="9.18199829002e-21" izz="0.000236273792957" />
+    </inertial>
+  </link>
+</robot>

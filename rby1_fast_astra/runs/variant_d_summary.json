@@ -1,0 +1,58 @@
+[
+  {
+    "seed": 2,
+    "exit_code": 0,
+    "code_sha256": "56e7107dece4cdbb829549004dd30a55a6240d098a034123297055a0aa978263",
+    "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/variant_d",
+    "wall_limit_s": 120.0,
+    "audit_gt": true,
+    "score": 1,
+    "score_deadline": 1,
+    "control_wall_s": 120.029,
+    "wall_s": 120.535,
+    "sim_s": 77.1,
+    "rtf": 0.64
+  },
+  {
+    "seed": 5,
+    "exit_code": 0,
+    "code_sha256": "56e7107dece4cdbb829549004dd30a55a6240d098a034123297055a0aa978263",
+    "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/variant_d",
+    "wall_limit_s": 120.0,
+    "audit_gt": true,
+    "score": 1,
+    "score_deadline": 1,
+    "control_wall_s": 120.015,
+    "wall_s": 120.549,
+    "sim_s": 80.667,
+    "rtf": 0.669
+  },
+  {
+    "seed": 1,
+    "exit_code": 0,
+    "code_sha256": "56e7107dece4cdbb829549004dd30a55a6240d098a034123297055a0aa978263",
+    "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/variant_d",
+    "wall_limit_s": 120.0,
+    "audit_gt": true,
+    "score": 2,
+    "score_deadline": 2,
+    "control_wall_s": 120.01,
+    "wall_s": 120.504,
+    "sim_s": 80.8,
+    "rtf": 0.671
+  },
+  {
+    "seed": 7,
+    "exit_code": 0,
+    "code_sha256": "56e7107dece4cdbb829549004dd30a55a6240d098a034123297055a0aa978263",
+    "policy_root": "/home/bksuh/Desktop/bksuh/repos/robot_control/rby1_fast_astra/validation/variant_d",
+    "wall_limit_s": 120.0,
+    "audit_gt": true,
+    "score": 2,
+    "score_deadline": 2,
+    "control_wall_s": 120.001,
+    "wall_s": 120.497,
+    "sim_s": 80.733,
+    "rtf": 0.67
+  }
+]

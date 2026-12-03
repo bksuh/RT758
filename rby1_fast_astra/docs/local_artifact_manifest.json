@@ -1,0 +1,86 @@
+{
+  "purpose": "Inventory for restoring the local inference artifacts; not all listed files are Git-tracked.",
+  "environment_symlink": "../rby1_stereo_precision/.venv_ffs",
+  "files": [
+    {
+      "path": "models/fa_multiview.pt",
+      "size_bytes": 85845891,
+      "sha256": "10661e83ae081aa65c8d78b8376d299fcce52fa2c881a2d8fc4f4cba9ade0b5b"
+    },
+    {
+      "path": "models/fast_foundationstereo/c_fast_foundationstereo.onnx",
+      "size_bytes": 103228473,
+      "sha256": "2c79bbb274dc0aef687a8732b987077e9e3aa26ff9dd653141cda48c57dad5d3"
+    },
+    {
+      "path": "models/fast_foundationstereo/c_fast_foundationstereo_480x640_fp16.engine",
+      "size_bytes": 93744100,
+      "sha256": "2a7136242548efd7003ce5d4cadf5262984b06d487e8e97bf8f035f37cbe2d95"
+    },
+    {
+      "path": "models/fast_foundationstereo/c_fast_foundationstereo_480x640_fp16.engine.meta.json",
+      "size_bytes": 93,
+      "sha256": "fb7dc6d16c38c04d8cbf74640079a32964c4fd12280715086fe99ae190334239"
+    },
+    {
+      "path": "models/fast_foundationstereo/cfg.yaml",
+      "size_bytes": 182,
+      "sha256": "d45afe99b176454d5aff416edf16c8da6a99579f8f374b927f37907442a7d6bc"
+    },
+    {
+      "path": "models/fp_trt/refiner.onnx",
+      "size_bytes": 68171605,
+      "sha256": "23a4472f2f04f168819d715544f0c8decf597c317957a86d92d1850f66efa695"
+    },
+    {
+      "path": "models/fp_trt/refiner_fp16.engine",
+      "size_bytes": 35944172,
+      "sha256": "4069646a8dbec13be10aa00b7188ea7ca964827381f536af2715b6839a55fd53"
+    },
+    {
+      "path": "models/fp_trt/scorer.onnx",
+      "size_bytes": 63904760,
+      "sha256": "87ab08604f7e4bef85d1c14dba0617faa12c15ebaa25f79d3493778e19a591fe"
+    },
+    {
+      "path": "models/fp_trt/scorer_fp16.engine",
+      "size_bytes": 33933028,
+      "sha256": "1263cc5c9d01bc7e546fe5282f7e523120550de37ec36d87ed6957a1325b1e83"
+    },
+    {
+      "path": "models/shape_anystate.pt",
+      "size_bytes": 85301899,
+      "sha256": "7d921cf31bbfe35d771e8143d3438fba5d380f24f5279cdcba9d92e1e86c3da3"
+    },
+    {
+      "path": "models/shape_cnn_20261128_epoch33.pt",
+      "size_bytes": 378725,
+      "sha256": "ecc989ae9c4d86b1c1b14f595178b33014431531599629476ff0ccd161bdf743"
+    },
+    {
+      "path": "third_party/FoundationPose/weights/2023-10-28-18-33-37/config.yml",
+      "size_bytes": 708,
+      "sha256": "28a6ba94a33230ee5fc3c51939486281578b0972542bd9e38ca6123e75605686"
+    },
+    {
+      "path": "third_party/FoundationPose/weights/2023-10-28-18-33-37/model_best.pth",
+      "size_bytes": 68220109,
+      "sha256": "774700586ddc435d408fc01c9809c43e151232936369dfbea0f0f964ba471d60"
+    },
+    {
+      "path": "third_party/FoundationPose/weights/2024-01-11-20-02-45/config.yml",
+      "size_bytes": 778,
+      "sha256": "a79db4de3b95885dd5ae86833b37b8698a75dad81e87d1086cd50b2fcd8dda3f"
+    },
+    {
+      "path": "third_party/FoundationPose/weights/2024-01-11-20-02-45/model_best.pth",
+      "size_bytes": 190229389,
+      "sha256": "81924d384bf5c26c646ee4783104982ae3d1e049c181c36641b6a7aeae494c26"
+    },
+    {
+      "path": "third_party/Fast-FoundationStereo/weights/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

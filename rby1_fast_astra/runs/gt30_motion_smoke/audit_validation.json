@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "gt_samples": 785,
+  "policy_events": 11,
+  "gt_hz": 30.0,
+  "max_interval_error_s": 1.8943180357666733e-15,
+  "max_event_time_distance_s": 0.0,
+  "event_types": [
+    "grasp_selection",
+    "insert_hover",
+    "insert_start",
+    "pad_pose",
+    "pick_closed",
+    "pick_lifted",
+    "pick_plan",
+    "scan"
+  ],
+  "wall_limit_s": 40.0,
+  "note": "Logging synchronization smoke only; not included in 120-second benchmark"
+}
