@@ -1,0 +1,27 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Evaluation outputs, videos & logs
+runs/
+*.mp4
+*.log
+_live_tracks.json
+_stereo_depth.png
+
+# GPU-specific TensorRT engines (rebuild per machine via tools/build_stereo_trt.py)
+models/fast_foundationstereo/*.engine
+models/fast_foundationstereo/*.engine.meta.json
+
+# Keep only license + stereo benchmark demo pair from third_party/Fast-FoundationStereo
+third_party/Fast-FoundationStereo/*
+!third_party/Fast-FoundationStereo/LICENSE.txt
+!third_party/Fast-FoundationStereo/demo_data/
+
+# Stray editor / tool databases
+ruvector.db
+.DS_Store
+*.swp
+*.swo

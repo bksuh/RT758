@@ -1,0 +1,1170 @@
+{
+  "schema_version": 1,
+  "units": "metres",
+  "matrix_convention": "T_A_B maps B coordinates into A; column vectors; right-handed frames.",
+  "scope": "Static CAD geometry only. No scene ground truth, pose estimate, grasp plan, controller tolerance or robot motion is stored here.",
+  "body_frame": "URDF body link / STL coordinates: origin at base-bottom centre; +Z points out through pin or socket opening.",
+  "mating_datum": "x=y=0 is the common CAD design datum, not an area centroid. Dual feature midpoint is x=-0.0015 m; do not independently centre each silhouette.",
+  "source_note": "Definitions checked against the current local URDF and STL assets. Dimensions agree with the original mesh-generation design; no runtime import of another project.",
+  "pairs": {
+    "round": {
+      "peg": {
+        "part": "round_peg",
+        "body_bounds_m": [
+          [
+            -0.035999998450279236,
+            -0.027000000700354576,
+            0.0
+          ],
+          [
+            0.035999998450279236,
+            0.027000000700354576,
+            0.050999999046325684
+          ]
+        ],
+        "base_top_z_m": 0.021,
+        "tip_z_m": 0.051,
+        "shaft_end_z_m": 0.04875,
+        "frames": {
+          "shoulder": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.021
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "tip": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.051
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "outward_axis_body": [
+          0,
+          0,
+          1
+        ]
+      },
+      "socket": {
+        "part": "round_socket",
+        "body_bounds_m": [
+          [
+            -0.041999999433755875,
+            -0.032999999821186066,
+            0.0
+          ],
+          [
+            0.041999999433755875,
+            0.032999999821186066,
+            0.039000000804662704
+          ]
+        ],
+        "base_top_z_m": 0.039,
+        "floor_z_m": 0.006,
+        "frames": {
+          "entry": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.039
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "outward_axis_body": [
+          0,
+          0,
+          1
+        ],
+        "insertion_axis_body": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "reference_x_body": [
+        1,
+        0,
+        0
+      ],
+      "rotation_reference": "CAD +X is an arbitrary clocking datum; the circular interface allows any twist. The STL uses a 32-sided approximation.",
+      "features": [
+        {
+          "id": "round",
+          "axis_xy_m": [
+            0.0,
+            0.0
+          ],
+          "shaft_radius_m": 0.015
+        }
+      ],
+      "rotation": {
+        "kind": "continuous",
+        "equivalent_twists_deg": null
+      },
+      "fit": {
+        "pin_length_m": 0.03,
+        "tip_chamfer_length_m": 0.00225,
+        "tip_scale_about_profile_centroid": 0.84,
+        "socket_depth_m": 0.033,
+        "nominal_profile_normal_clearance_m": 0.003,
+        "seated_insertion_depth_m": 0.03,
+        "seated_shoulder_gap_m": 0.0,
+        "seated_tip_floor_gap_m": 0.003,
+        "clearance_note": "3 mm is CAD design clearance per profile face, not a validated pose-error tolerance. Seating contact at the shoulder is intentional."
+      },
+      "canonical_socket_T_peg_seated": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0.06
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "square": {
+      "peg": {
+        "part": "square_peg",
+        "body_bounds_m": [
+          [
+            -0.035999998450279236,
+            -0.027000000700354576,
+            0.0
+          ],
+          [
+            0.035999998450279236,
+            0.027000000700354576,
+            0.050999999046325684
+          ]
+        ],
+        "base_top_z_m": 0.021,
+        "tip_z_m": 0.051,
+        "shaft_end_z_m": 0.04875,
+        "frames": {
+          "shoulder": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.021
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "tip": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.051
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "outward_axis_body": [
+          0,
+          0,
+          1
+        ]
+      },
+      "socket": {
+        "part": "square_socket",
+        "body_bounds_m": [
+          [
+            -0.041999999433755875,
+            -0.032999999821186066,
+            0.0
+          ],
+          [
+            0.041999999433755875,
+            0.032999999821186066,
+            0.039000000804662704
+          ]
+        ],
+        "base_top_z_m": 0.039,
+        "floor_z_m": 0.006,
+        "frames": {
+          "entry": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.039
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "outward_axis_body": [
+          0,
+          0,
+          1
+        ],
+        "insertion_axis_body": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "reference_x_body": [
+        1,
+        0,
+        0
+      ],
+      "rotation_reference": "CAD +X points toward the centre of the +X square side. Interface-equivalent twists are 0/90/180/270 degrees; the rectangular base and grasp are not fourfold symmetric.",
+      "features": [
+        {
+          "id": "square",
+          "axis_xy_m": [
+            0.0,
+            0.0
+          ],
+          "shaft_width_m": 0.027
+        }
+      ],
+      "rotation": {
+        "kind": "discrete",
+        "equivalent_twists_deg": [
+          0,
+          90,
+          180,
+          270
+        ]
+      },
+      "fit": {
+        "pin_length_m": 0.03,
+        "tip_chamfer_length_m": 0.00225,
+        "tip_scale_about_profile_centroid": 0.84,
+        "socket_depth_m": 0.033,
+        "nominal_profile_normal_clearance_m": 0.003,
+        "seated_insertion_depth_m": 0.03,
+        "seated_shoulder_gap_m": 0.0,
+        "seated_tip_floor_gap_m": 0.003,
+        "clearance_note": "3 mm is CAD design clearance per profile face, not a validated pose-error tolerance. Seating contact at the shoulder is intentional."
+      },
+      "canonical_socket_T_peg_seated": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0.06
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "d_flat": {
+      "peg": {
+        "part": "d_flat_peg",
+        "body_bounds_m": [
+          [
+            -0.035999998450279236,
+            -0.027000000700354576,
+            0.0
+          ],
+          [
+            0.035999998450279236,
+            0.027000000700354576,
+            0.050999999046325684
+          ]
+        ],
+        "base_top_z_m": 0.021,
+        "tip_z_m": 0.051,
+        "shaft_end_z_m": 0.04875,
+        "frames": {
+          "shoulder": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.021
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "tip": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.051
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "outward_axis_body": [
+          0,
+          0,
+          1
+        ]
+      },
+      "socket": {
+        "part": "d_flat_socket",
+        "body_bounds_m": [
+          [
+            -0.041999999433755875,
+            -0.032999999821186066,
+            0.0
+          ],
+          [
+            0.041999999433755875,
+            0.032999999821186066,
+            0.039000000804662704
+          ]
+        ],
+        "base_top_z_m": 0.039,
+        "floor_z_m": 0.006,
+        "frames": {
+          "entry": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.039
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "outward_axis_body": [
+          0,
+          0,
+          1
+        ],
+        "insertion_axis_body": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "reference_x_body": [
+        1,
+        0,
+        0
+      ],
+      "rotation_reference": "The flat lies at CAD x=-0.0045 m. CAD +X points away from the flat into the rounded side.",
+      "features": [
+        {
+          "id": "d_flat",
+          "axis_xy_m": [
+            0.0,
+            0.0
+          ],
+          "parent_circle_radius_m": 0.0165,
+          "flat_x_m": -0.0045
+        }
+      ],
+      "rotation": {
+        "kind": "discrete",
+        "equivalent_twists_deg": [
+          0
+        ]
+      },
+      "fit": {
+        "pin_length_m": 0.03,
+        "tip_chamfer_length_m": 0.00225,
+        "tip_scale_about_profile_centroid": 0.84,
+        "socket_depth_m": 0.033,
+        "nominal_profile_normal_clearance_m": 0.003,
+        "seated_insertion_depth_m": 0.03,
+        "seated_shoulder_gap_m": 0.0,
+        "seated_tip_floor_gap_m": 0.003,
+        "clearance_note": "3 mm is CAD design clearance per profile face, not a validated pose-error tolerance. Seating contact at the shoulder is intentional."
+      },
+      "canonical_socket_T_peg_seated": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0.06
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "keyed": {
+      "peg": {
+        "part": "keyed_peg",
+        "body_bounds_m": [
+          [
+            -0.035999998450279236,
+            -0.027000000700354576,
+            0.0
+          ],
+          [
+            0.035999998450279236,
+            0.027000000700354576,
+            0.050999999046325684
+          ]
+        ],
+        "base_top_z_m": 0.021,
+        "tip_z_m": 0.051,
+        "shaft_end_z_m": 0.04875,
+        "frames": {
+          "shoulder": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.021
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "tip": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.051
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "outward_axis_body": [
+          0,
+          0,
+          1
+        ]
+      },
+      "socket": {
+        "part": "keyed_socket",
+        "body_bounds_m": [
+          [
+            -0.041999999433755875,
+            -0.032999999821186066,
+            0.0
+          ],
+          [
+            0.041999999433755875,
+            0.032999999821186066,
+            0.039000000804662704
+          ]
+        ],
+        "base_top_z_m": 0.039,
+        "floor_z_m": 0.006,
+        "frames": {
+          "entry": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.039
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "outward_axis_body": [
+          0,
+          0,
+          1
+        ],
+        "insertion_axis_body": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "reference_x_body": [
+        1,
+        0,
+        0
+      ],
+      "rotation_reference": "CAD +X points toward the protruding key, whose outer face is x=+0.018 m.",
+      "features": [
+        {
+          "id": "keyed",
+          "axis_xy_m": [
+            0.0,
+            0.0
+          ],
+          "main_bounds_xy_m": [
+            [
+              -0.0135,
+              -0.012
+            ],
+            [
+              0.009,
+              0.012
+            ]
+          ],
+          "key_bounds_xy_m": [
+            [
+              0.009,
+              -0.0045
+            ],
+            [
+              0.018,
+              0.0045
+            ]
+          ]
+        }
+      ],
+      "rotation": {
+        "kind": "discrete",
+        "equivalent_twists_deg": [
+          0
+        ]
+      },
+      "fit": {
+        "pin_length_m": 0.03,
+        "tip_chamfer_length_m": 0.00225,
+        "tip_scale_about_profile_centroid": 0.84,
+        "socket_depth_m": 0.033,
+        "nominal_profile_normal_clearance_m": 0.003,
+        "seated_insertion_depth_m": 0.03,
+        "seated_shoulder_gap_m": 0.0,
+        "seated_tip_floor_gap_m": 0.003,
+        "clearance_note": "3 mm is CAD design clearance per profile face, not a validated pose-error tolerance. Seating contact at the shoulder is intentional."
+      },
+      "canonical_socket_T_peg_seated": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0.06
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "dual": {
+      "peg": {
+        "part": "dual_peg",
+        "body_bounds_m": [
+          [
+            -0.035999998450279236,
+            -0.027000000700354576,
+            0.0
+          ],
+          [
+            0.035999998450279236,
+            0.027000000700354576,
+            0.050999999046325684
+          ]
+        ],
+        "base_top_z_m": 0.021,
+        "tip_z_m": 0.051,
+        "shaft_end_z_m": 0.04875,
+        "frames": {
+          "shoulder": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.021
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "tip": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.051
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "outward_axis_body": [
+          0,
+          0,
+          1
+        ]
+      },
+      "socket": {
+        "part": "dual_socket",
+        "body_bounds_m": [
+          [
+            -0.041999999433755875,
+            -0.032999999821186066,
+            0.0
+          ],
+          [
+            0.041999999433755875,
+            0.032999999821186066,
+            0.039000000804662704
+          ]
+        ],
+        "base_top_z_m": 0.039,
+        "floor_z_m": 0.006,
+        "frames": {
+          "entry": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.039
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "outward_axis_body": [
+          0,
+          0,
+          1
+        ],
+        "insertion_axis_body": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "reference_x_body": [
+        1,
+        0,
+        0
+      ],
+      "rotation_reference": "CAD +X points from the small pin/hole (-0.015,0) to the large one (+0.012,0). Unequal radii and offsets forbid a 180-degree swap.",
+      "features": [
+        {
+          "id": "small",
+          "axis_xy_m": [
+            -0.015,
+            0.0
+          ],
+          "shaft_radius_m": 0.00675
+        },
+        {
+          "id": "large",
+          "axis_xy_m": [
+            0.012,
+            0.0
+          ],
+          "shaft_radius_m": 0.0105
+        }
+      ],
+      "rotation": {
+        "kind": "discrete",
+        "equivalent_twists_deg": [
+          0
+        ]
+      },
+      "fit": {
+        "pin_length_m": 0.03,
+        "tip_chamfer_length_m": 0.00225,
+        "tip_scale_about_profile_centroid": 0.84,
+        "socket_depth_m": 0.033,
+        "nominal_profile_normal_clearance_m": 0.003,
+        "seated_insertion_depth_m": 0.03,
+        "seated_shoulder_gap_m": 0.0,
+        "seated_tip_floor_gap_m": 0.003,
+        "clearance_note": "3 mm is CAD design clearance per profile face, not a validated pose-error tolerance. Seating contact at the shoulder is intentional."
+      },
+      "canonical_socket_T_peg_seated": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0.06
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  "asset_sha256": {
+    "round_peg/body.stl": "6d190d64848a18b08acc2bbb78528e2f588ab419dc59a2cffbb27faea29eb7c8",
+    "round_peg/c01.stl": "ba96f44bae8d4cb8c918cfd39bb9234c8ef8e2ad3142b97fc5e54f55fc7ebf7d",
+    "round_peg/c02.stl": "f8f9491b89ee03def519ac7cc906b35e008d32bed0f18e19245ed00c0d11627c",
+    "round_peg/part.urdf": "6f7710be487ca82e0793a62d33470ea318ffaaf3b5ef7a2124d44111b6ec05ae",
+    "round_socket/body.stl": "d5d5b205d06be7e0f0d55dfc2d30fd6a9195d5dbdbf4d12bf0897ddaeddba744",
+    "round_socket/c03.stl": "1d21ab9c5f181c0f59d79344f69b3ce4515a2d3f038ac4077078780f63862f37",
+    "round_socket/c04.stl": "0e021e3ffbed17b5faacb6165fe2425c5643b8d08929e4cada13b1e179af2bb6",
+    "round_socket/c05.stl": "8c2a9407384066952f80d3d8a3e9664fd462ca3c05fb38c3319041e5e45dfa39",
+    "round_socket/c06.stl": "43fda131d8a9b7595be05d3a8cef8475f54a3b4437fbef185362b555b51b3f82",
+    "round_socket/c07.stl": "1f0914d4403db495c77307331e29c59eba1803d1122f77ef54d1b16c9612f63e",
+    "round_socket/c08.stl": "14bd4d13617459ec240ceb445174be04ad1219ec6db346fd514c5b5454bdea19",
+    "round_socket/c09.stl": "ab84b9fce4873eee8e982c8cf12387f9597adde103430ff2b9759da1096b4c6d",
+    "round_socket/c10.stl": "ca75afbff209d37e96fbd5d9931e0122c0e1044f19499381b97962ef5b40035d",
+    "round_socket/c11.stl": "3f8f32bd4989c6681f22d09f2915395e2e9efb14b737a08ae55d3ee4f11e06ad",
+    "round_socket/c12.stl": "1c361c7b5c5fa7aae43f2e13d12da949003063dde713987e8cd9cc801eec675b",
+    "round_socket/c13.stl": "bed194aa66614ed9c40aeddb49376ba2a19a43a36110b99ef5ad09153650f18f",
+    "round_socket/c14.stl": "da3776f7df9a72c5025235e0e95f0f6ce95f05ea4fe25a35cf0c88bcc0a5214b",
+    "round_socket/c15.stl": "81b766db8b1870a34e3e9dfd3c35868968cfc195c9a2557533572bfa3c25f85a",
+    "round_socket/c16.stl": "aa87043be39720a79315f698863504a10976acdba5925e4b52c38dfb7b1df242",
+    "round_socket/c17.stl": "651b562f5692a855ed18d90ccb88c25b4fbf768471a1a40b126acf8ee82bf263",
+    "round_socket/c18.stl": "6c9fa12b13f7d55e30f634cb44e93c8a450d8dd2a5a3d7e3772f5419c811233b",
+    "round_socket/c19.stl": "7ee45b4a23a8cc1ab8b6ddd91da36996118e36051ea561ea11513f4530a9eaff",
+    "round_socket/c20.stl": "70559818f7851765fc09adbd00249f66f12668138f1e1d22b3aae4690459ef75",
+    "round_socket/c21.stl": "aa10bce5fc0d18bf0a185a5ab7431edb20ff5dbcae5f4e7bc5f2676372b4eaa4",
+    "round_socket/c22.stl": "49a1c3ad1fb11157829afaf300f37584a45c6787c638936eaf2edeb31b47f4d2",
+    "round_socket/c23.stl": "6311f0d1ebfda2494dda2e809808697b887855c9baddef78f79167af07f1ac44",
+    "round_socket/c24.stl": "a1690c8d3731d4b68191c46b5ba1a1777590392ffb26afa00a9fe40625bd68c6",
+    "round_socket/c25.stl": "df0043d19a03934a3a2e441480177ae9e6539abff02d2d53dd5ef5a749bfab4c",
+    "round_socket/c26.stl": "fe237720eef33da83f8a21b447cffde9e94807b003a381d5f41698e43236c179",
+    "round_socket/c27.stl": "e15b0b4718e3c1cc51e2889ad4cad72e220d0fb4b50c27cbae21faaa681650ed",
+    "round_socket/c28.stl": "422e3477d74b202d80260456260c40e730c378ed2864be2095b826051f1d9bf6",
+    "round_socket/c29.stl": "2ef74499c4a5a639e20db306c7781a3cba4e8ea1be0efa5dc725fd3b251592d2",
+    "round_socket/c30.stl": "b066d2bc82f7078b90ebba594c560247eb18843b6ff558ac8e9c66c7ff3afa28",
+    "round_socket/c31.stl": "8502d88566b01a806a501290688e37d0650759b5ec376cb636dc17e87200b56f",
+    "round_socket/c32.stl": "62357d87b29d2c452a64db39286ea5e53d168ba1527c4edc53f6731454c2728f",
+    "round_socket/c33.stl": "6b0265500efbd98844575d78704cfff83bd9e3b0391e01e44372db6ec74f67cf",
+    "round_socket/c34.stl": "abd87c0a77a0e0d24648a6c2fd38e5298bde196280c417f99cabe8bfa61c6bfc",
+    "round_socket/c35.stl": "fb920138094c3933ade831585ced6fcbca98778648e95b8263ab00d7e602c7fa",
+    "round_socket/c36.stl": "ddb0d1e931a2891174b22c834cdc7c97e8b9453fc71468d42f49c79bfd94c34d",
+    "round_socket/part.urdf": "266820fa5c793ff8143366bc8cc2be58ff51da807d0aba14ab1325e066b819ff",
+    "square_peg/body.stl": "e71a2d9f90d344e66798e67309064bee5fa398d7aae252edc37d443630d6f685",
+    "square_peg/c02.stl": "ab99114388eb618b1118e221ac7676d52cd84386618c2b43ade186d6eef9cb6c",
+    "square_peg/part.urdf": "df69e19f687eb50fa93cbea46e87759a7d037a22b946328f0df6129f0df30d38",
+    "square_socket/body.stl": "cfed7bb8777fcd2960983c5aa2b8b3fa5a878b06595cff1576d1f20a720c4da8",
+    "square_socket/c03.stl": "a3e2879c5c7d781945ba5dec12e7b08f474debcc1109ff89cbfa968d94105d5e",
+    "square_socket/c04.stl": "9ad96ca8fb96f83b10341761d155cf62f094638b602cd4761e839594a336a433",
+    "square_socket/c05.stl": "0ee1753a84b12623599d222ee1b19efd4c86ff6fbd9f969a2fe7d1edec98bf16",
+    "square_socket/c06.stl": "67dd50a97ca7471175b1019bef4dbe0aaae37fd711f7885f498c53e4916b3d3a",
+    "square_socket/part.urdf": "8cb9b7a1bb904d57666f1f2f7b904e518f6d08cff55c8af81d2151150dd6d55f",
+    "d_flat_peg/body.stl": "46b0f9144e84d826de32592ec56fe099fff24aa8258e7d68e2bbe38ea172e711",
+    "d_flat_peg/c01.stl": "31e5c15e7ad365f67fb2d7a8e309ff51d02358f1ead9ae88c2dd2d209421234b",
+    "d_flat_peg/c02.stl": "f135e6d71f64b13ef929755266dd8116249913ef3900af41420cecc066181983",
+    "d_flat_peg/part.urdf": "7d80c07ec26a86ca8a01ee445cfde69277930993b96d6ce30d35c17de0d0e95e",
+    "d_flat_socket/body.stl": "03c91985aefa6e754d07dbecbb9175575bb86f8818a55e244a1e3f5ea374f3e9",
+    "d_flat_socket/c03.stl": "70cccc4e29329c5f11997a3e83ec1d8b4a79b40f85bed2bafd39b8712f2037ec",
+    "d_flat_socket/c04.stl": "7ba444dd8f354a5dac05352b55c83cc299f8b4721b9c6f8e6fab01d33d8ec4af",
+    "d_flat_socket/c05.stl": "00908c8ca6a822512559cb45adf18798fdc3e7386e7c0f85abcde4d33d0491b7",
+    "d_flat_socket/c06.stl": "d59bde19289610d6e964f4de169017398b8b31b017588b5437250b2c0b9fcaa9",
+    "d_flat_socket/c07.stl": "65283365a04cdbac6eb0002da4e21dcfb9979263d303ba49cc1c601246693bd0",
+    "d_flat_socket/c08.stl": "710c9d1024aab72335bfbdce652e8448eaa064c2d0301737672cba913fc096a8",
+    "d_flat_socket/c09.stl": "02a8056286fbc5a2a0decb079443ed6a7a71a523ee2ea6f11b08f552540861ad",
+    "d_flat_socket/c10.stl": "a4cccd6dc62e1f4be9cafc2f12ac5842fb50f2a9e44121e56191938e7b11c7f2",
+    "d_flat_socket/c11.stl": "607f1f1e5e18f0c3b54ffd3bccd765964261e1cb17292e18a48d6455de93a3e4",
+    "d_flat_socket/c12.stl": "242519c98174d62a00046d3cbc7889fb4a60bd23845ef5f7af6dc0bf71b5b223",
+    "d_flat_socket/c13.stl": "ac93b816117bc4b0eb7bb738d13d8e7d362341bffcb892e867c08c00cb87ea38",
+    "d_flat_socket/c14.stl": "34c97e62c34469a12bf642ed81f249eaabd49dc1f79eee47a50794ebe49757dc",
+    "d_flat_socket/c15.stl": "2ab1ea8ff6eaa957618f6dd8d070592701ea224dbc6e0217419684c3256fd812",
+    "d_flat_socket/c16.stl": "f79fd078fb04be5bc246c8bc9dbcacf125773c669784da835a3d1e26b201c33f",
+    "d_flat_socket/c17.stl": "3098592ddebd0cc806f23c1341fbab8e93b2f00565a80c92b0056b57b2c9fda8",
+    "d_flat_socket/c18.stl": "f3175f488fd94fe872fbb8c19c0678274648300748ac903304b09c4d3cf6af8b",
+    "d_flat_socket/c19.stl": "8d1e70a7af2743f15b9b82cea4b2b65de8eb9e036929034ad454c68bc96abcd3",
+    "d_flat_socket/c20.stl": "fb2af11f9c044d4c9ac0304e8d0de8ac6470f1040bad301fe4b17097cbbb97d2",
+    "d_flat_socket/c21.stl": "1e26600f07c3e22280744191b414b1629791d94adb0789eba505107720c37a58",
+    "d_flat_socket/c22.stl": "f729e1063a3cdb14bb1443327860d836e436c8b3cbff5886f10019aa68f4968c",
+    "d_flat_socket/c23.stl": "6e72b433e02667c763545462654f7a25255c2b5d83ff2cebf783916c1b37103a",
+    "d_flat_socket/c24.stl": "448fb69a9aec42aa1a863da8c5e7dcfdfd5e1b1b1ad667546b701b2df7248ad3",
+    "d_flat_socket/c25.stl": "5a17e989d70c772121a01414b02c0b089effba18e5c9360f54336ec65ff1a3fe",
+    "d_flat_socket/part.urdf": "ae27b548a2603ee70d9a6e5f5ebf3d084cdf56b33168f91bd0db234e64bea4f3",
+    "keyed_peg/body.stl": "648dfea4a499492838c127e155ed6dafed4df211c169300ea175a826eab24e3f",
+    "keyed_peg/c03.stl": "00b7030a50ccdbc1e0dc3038322688e921e328ce4c6dc3ddb15732b2cde09617",
+    "keyed_peg/c04.stl": "cf9a5c9bc0a4d6074e9a446774b63d002a463ec89a1dbb640bb959ba0afea564",
+    "keyed_peg/part.urdf": "e9648206a75037b7919a6663e1d816f580ae71129b80e97731e77e0d739efbe9",
+    "keyed_socket/body.stl": "c483145e5552abec242cf722bd3b1140ba79c4fd585193764ee1d22bf3c7e305",
+    "keyed_socket/c03.stl": "f595b2c23c51230f9a2f36c35f93c963c3b7a01157e86deccac37071e9eeb9d5",
+    "keyed_socket/c04.stl": "e41c4549b35bb1011118b74e85f829343aa12c90c05af5e92a143b39625aa2e8",
+    "keyed_socket/c05.stl": "e03241382e0573f5cb1a680d688d3bf30c02aaa72dfc2ecde045488551747d2e",
+    "keyed_socket/c06.stl": "d67b81a9ea5afed7916527a07f31345aa0d50a48aa142c443fb02402bb4470ae",
+    "keyed_socket/c07.stl": "8560575360072dabd0b3f00c6e08e37fe2b486f88a359de29b079f3fba6e0c90",
+    "keyed_socket/c08.stl": "a999d5f9786e0bb29b73d77db7703154f45f94e2204bb123fbb330610ec9228f",
+    "keyed_socket/part.urdf": "add061a0822f3aaee7d3c521ba8a06e79557516781c87609c657aa57b79289d2",
+    "dual_peg/body.stl": "902b448ff6969a5271fc6c7eb8b14ad6ebab1e7187bb6466f4113962e07f4348",
+    "dual_peg/c01.stl": "6a8e8fe26b3aa12e921daf52fa97bd8b3fbb9d0f1eab8c647a999fb608d8db20",
+    "dual_peg/c02.stl": "47f025fdbf8f90526fdc04416a91541c6b439ab65b0bf8d8167e995d1344eb99",
+    "dual_peg/c03.stl": "ed414d9a20225cafe48c4a38b8384e43a0b6c69866f13bba63ce9e4c954c7896",
+    "dual_peg/c04.stl": "2914d96fe60386486eae11e76fc6ad2cdffa14b0158cd42c61652e76c5ea4674",
+    "dual_peg/part.urdf": "ac2025848fc32d473d219191ea91144d130039e1af9c1850846d54df18b7bcfa",
+    "dual_socket/body.stl": "c9b73c37d2587114ec7a023b256d1aa51fb4f82a62cc385ad65880ecfec8cf4d",
+    "dual_socket/c03.stl": "077dfff7ed260f76275427a524a72db1b9232cf61f0010e8e52b43f702c1b863",
+    "dual_socket/c04.stl": "32c2c788d738b78b2bd68955e642e49016e15c4c53843f6842686a488649a172",
+    "dual_socket/c05.stl": "46e3eb52c561eab2e82172962946aa3945aa31e246c183f8086cb7d0a92d1cba",
+    "dual_socket/c06.stl": "829d7136912f54c17494793e1ff6f4d329c5ef76473d91e80e0697890271a0e9",
+    "dual_socket/c07.stl": "818225945ed7f642097083446ecf7611af83458db8f5f3503a33924539e7f5ad",
+    "dual_socket/c08.stl": "d9592aa80427a057649ee90e836c001e6580c2ca20cba7f2d0c1f85b71839479",
+    "dual_socket/c09.stl": "1fd846139818a1663f900c28571a740cd0eb6246316e108e34a40d613ac7dab6",
+    "dual_socket/c10.stl": "9c06b81167e6b2770eb10cf97eb0bead45471b1985500cf42a31560b30231268",
+    "dual_socket/c11.stl": "48ff0f9e158a2639d3e81e2b66cd59d6312cb8e9d9e1745787e08563ae1f9396",
+    "dual_socket/c12.stl": "536728554fb403eeb2cb3d1973b7b842afb7be913fc16e280440714e2c68b72a",
+    "dual_socket/c13.stl": "61b6a71826c285b0cae7ce772a5f006dc6036f71b3b66442561ae19d369b9f06",
+    "dual_socket/c14.stl": "388ac552fd2d6c1b6fc718924cce743efa431107da1c5d357f094fee0f5d9178",
+    "dual_socket/c15.stl": "38b1be7659db3c6c771b861296be0f976bf8d6586126a5df128eabb9343b8e2f",
+    "dual_socket/c16.stl": "b72d9e0f47ac62ed33a645f625fcaddcc689070e27fada6d46b1010dcce3fee2",
+    "dual_socket/c17.stl": "339b169111243bb53447550c292a46ef9cf07a57ca37e25541456687ecb65316",
+    "dual_socket/c18.stl": "952f6ec2d85f5c8260be22cb7a373f9ea4c5e5d8488700a972d67b8e70d11c6d",
+    "dual_socket/c19.stl": "47337041a285a62c9c2f7faa1a35db567a44f26859d34422818a35f1e1ec1deb",
+    "dual_socket/c20.stl": "9c23b30cabd7915ac28013d6761bc60ad92db6ede1bde625f76d604ebffb99b6",
+    "dual_socket/c21.stl": "adb8cee3052560ebccf085d94e984f547b9c6522ce2f7afbcb739dd1121aef00",
+    "dual_socket/c22.stl": "95729a755a4b36c17b3575754216c5e10e02ca33cf4b0f16a171dd9d1670ff28",
+    "dual_socket/c23.stl": "f962329db38e4d1c47a3af88790d9941cd9d8ca477547e39c0e56621c04980dc",
+    "dual_socket/c24.stl": "a6a53dd75ef2d074b05b187c95876c47bb651cd354acc30962f76e6d8adfcb46",
+    "dual_socket/c25.stl": "dfd351a43d5f2fc1b388eb520c630bd6392589038a5c24327218cd3793f5b069",
+    "dual_socket/c26.stl": "bd2f9b50ead71ed035d90164d7b9caaa027e9f85837a3d0e606b822a795b303f",
+    "dual_socket/c27.stl": "a235299b3c7c7cc9154271549ff29e0b23e32e803ee859b00c23e6b211b1345b",
+    "dual_socket/c28.stl": "71c6503bd07045c53a859c14b876e99634e4dd1d4da0a3eb406933aab67cecf4",
+    "dual_socket/c29.stl": "b95fb3121e19a295541383f9b5a097f568ab89ed3626a6541d14ee08c721425e",
+    "dual_socket/c30.stl": "4508c980a871e684f6f30aa0af2fc106a56b385ec9c586adcad3b4a6d93c5387",
+    "dual_socket/c31.stl": "4824ae8b3adb67b6037afb18ebd9b7065864aa2304d8bcc2fb2ce60d7f8135dd",
+    "dual_socket/c32.stl": "5ac09bc17ed107749d08f46e9afe5e94048f15f2d62dbce0690fbf407a0b93e7",
+    "dual_socket/c33.stl": "fc8b656976c44b466c961459f8a3ca9895547cf519b51406976597099e7b6791",
+    "dual_socket/c34.stl": "e870f645e31b094b8007013d3792317afca107cf1df15d0530e39ad31773ef82",
+    "dual_socket/c35.stl": "090f3d758d90c88054bfcc355e2bce83d4b5e8c93b8087241564e1d26c1b95d2",
+    "dual_socket/c36.stl": "a3e9d1fe022ed0b1390596eb8a3a886872e17631786797d61c2f91abd8e41e7e",
+    "dual_socket/c37.stl": "ede0ec07505065feabd29d31276d3c554df3e6db2b96e5f36fb6a25fbdeee662",
+    "dual_socket/c38.stl": "e72b97a52508a35a96a4dadbd8453323e24458d4985cca59e8b34866e37becf8",
+    "dual_socket/c39.stl": "98a65e383efb8d90baa2113418ff9712d9134775479c6ab77b01654e7f506986",
+    "dual_socket/c40.stl": "f81d30cdaf88b60b371aece297a435d63bed93aad78a214677bf16e365fb7836",
+    "dual_socket/c41.stl": "19f008e64575f80a05c5edb5ed601c9d6fcc3af26c37171ab78706073dfacde5",
+    "dual_socket/c42.stl": "6b2e6e6fadaf2161ab9971af7f14bbe53e67e6d54a6569095b1c31d7caa77d5a",
+    "dual_socket/c43.stl": "f06aa57b4890af85f4de339dff9c5a569acceee2279a9f79e618396b97012da4",
+    "dual_socket/c44.stl": "e46510a46e40c407a5f7b3d55d4a9729b25dc105dc72c146de0c1d4dcc6ea28c",
+    "dual_socket/c45.stl": "5ad88ad3a2df4945356b313c6d7f4c5bacc0321427f12503399d95c4bdbfbb72",
+    "dual_socket/c46.stl": "d0d9acb920f1b5c289fd205e6b8c936bc9d01018edc2138553a7ed254221713a",
+    "dual_socket/c47.stl": "7994160ede011254323bf1c12c333ff3b974f6768e7d5ba922e9119b07d31365",
+    "dual_socket/c48.stl": "95de50654eb1de4ff415ac967eebcb15555b5ad973cea12363ca39d91b84dcab",
+    "dual_socket/c49.stl": "783c594c1555a93deed88262e6bc9762d8ca930d69c4782fddaa15ddc83b6319",
+    "dual_socket/c50.stl": "165639de5e9f49acb7e94600df7f2604d9d86301d8925681091f885ee3bc6aa0",
+    "dual_socket/c51.stl": "0095d0d5ebd61304226ba16a4fadb3dc888fe2fca88de1ee690332feac483cf6",
+    "dual_socket/c52.stl": "305f11c71acc4a3dfdd7fb0d96b9c1b9d5d751e073af285e5ceaeddef7a90a20",
+    "dual_socket/c53.stl": "b7f4e9c812ddf5156ecbe6f0aa0ad1f13976614040a3bad4afc6258cbc430b14",
+    "dual_socket/c54.stl": "287736e8d1e50798026325a2f3918b17a5c53cd7f165fd99757bbd69a5a26d57",
+    "dual_socket/c55.stl": "9ae787d1b5340e737ff20433c2ba7ad033218ad6ac071836a027e474dbb32aaa",
+    "dual_socket/c56.stl": "dfb696c259f1d4a9e5a8fc7f49ddfc3a265a9dfc5971afe9fa687e53fecbc8e7",
+    "dual_socket/c57.stl": "736464dca813ebac406dd0cb18c8c5bb1d4f2c581ec626770252d3fcbae14a87",
+    "dual_socket/c58.stl": "35e84cd8902c8d6f83bfcce92b04d0a14c8bbe3978e05c64dfc5d3c515f54d06",
+    "dual_socket/c59.stl": "601202ab7404ef223438b7eff478b5ea36b5973537c176bc058ebe5169bfa141",
+    "dual_socket/c60.stl": "27a22fb9877764a757c9ef8f0a6d22ec121601c8d5c602dc2ac6f23a79fe6afc",
+    "dual_socket/c61.stl": "30925de78ecfc9083600726ce0a628d6c8dd81235ddd70e50a075681d2612975",
+    "dual_socket/c62.stl": "13e1840d0c157647cddb57ccfb9eb078c77804c33fe561ae93d901d2b03fce0c",
+    "dual_socket/c63.stl": "58bf74ffbbad4d97a1e7f6a7144a265d7e8189bb0954fcd7c05459b47cd1411c",
+    "dual_socket/c64.stl": "5670cbe84a9e7db8eec8a3fc2deae0c02e7e13ea179571597dfe04bfc941f6fe",
+    "dual_socket/c65.stl": "fd97c94d4254f886ec5aaa6269b658ac1be46050bc85da8729c74b0640b905d8",
+    "dual_socket/c66.stl": "d161c6a7b183831a2bb725da20d421c64012ee5fc95f9148fd24e2c281b034d4",
+    "dual_socket/c67.stl": "3e9fb96272150d0ff478ca3eacf1d3776c6fd2fbc196de3b5f29c74737e7a1f3",
+    "dual_socket/part.urdf": "ada34dadd8b47861c5743ab922cdc32c29972aef8d7df939eae98d91e4701274"
+  }
+}
