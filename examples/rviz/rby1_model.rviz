@@ -1,0 +1,65 @@
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+    - Class: rviz_default_plugins/RobotModel
+      Name: RBY1
+      Enabled: true
+      Alpha: 0.35
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/TF
+      Name: camera frames
+      Enabled: true
+      Marker Scale: 0.06
+      Show Names: true
+      Show Axes: true
+      Show Arrows: false
+      Frames:
+        All Enabled: false
+        wrist_right_cam:
+          Value: true
+        wrist_left_cam:
+          Value: true
+        ee_right:
+          Value: true
+        ee_left:
+          Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: table and box
+      Enabled: true
+      Topic:
+        Value: /rby1/scene_markers
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Image
+      Name: servo debug - wrist camera
+      Enabled: true
+      Topic:
+        Value: /rby1/servo_debug/wrist_right
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Image
+      Name: servo debug - stereo
+      Enabled: true
+      Topic:
+        Value: /rby1/servo_debug/stereo_right
+        Reliability Policy: Reliable
+  Global Options:
+    Fixed Frame: world
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Interact
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 0.45
+      Focal Point: {X: 0.5, Y: -0.2, Z: 0.85}
+      Pitch: 0.35
+      Yaw: 0.9
+    Saved: ~

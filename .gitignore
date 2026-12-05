@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Native build artifacts (e.g. Cython output that should never be committed)
+*.so
+*.c
+
+# User-provided gripper assets
+assets/gripper/*/
+!assets/gripper/rb_gripper/
+!assets/gripper/rb_gripper/**
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment / secrets
+.env
+*.env
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# course slides (not ours to publish)
+/week*.pdf
+final/.abort
+
+# large / generated (shared separately)
+/recordings/
+/videos/
+/*.mp4
+final/models/
+final/*.pt
+
+# Local Astra assets and runtime
+/runtime/
+/models/
+/third_party/
+/.venv*/
+/runs/
+__pycache__/
+
+# Local tool state and linked environments (round14 release)
+ruvector.db
+/.venv*
