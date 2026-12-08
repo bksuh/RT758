@@ -1,0 +1,9 @@
+segment-anything
+ultralytics
+torchprofile
+omegaconf
+onnxsim
+torchmetrics
+transformers>=5.0
+timm
+einops

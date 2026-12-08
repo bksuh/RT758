@@ -1,0 +1,4 @@
+tensorrt
+onnx
+onnxscript
+opencv-contrib-python-headless
